@@ -1,1 +1,1 @@
-Plug-ins
+Plugins
