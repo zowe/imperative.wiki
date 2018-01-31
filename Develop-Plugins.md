@@ -10,8 +10,6 @@ Every plug-in installed in an Imperative CLI Framework application increases the
 
 The Plugin Management Facility (PMF) maintains plug-ins in a command line interface (CLI) implemented under Imperative CLI Framework. 
 
-### PMF Typescript Example 
-
 The following TypeScript interface demonstrates how the PMF functions:
 
 ```TypeScript
@@ -118,49 +116,8 @@ export class Main implements PluginMain {
 
 ***NOTE:** The typings could have been omitted and the primary plug-in class is not required to be Main. The PMF expects types to have been implemented, but it still needs to verify that they are present. 
 
-### Simple JavaScript Plugin
 
-The following code example shows the same basic sample plug-in written in JavaScript. You can use this code example to begin writing your own plug-ins:
-
-```JavaScript
-const { someFunction } = require('cli');
-const { anotherFunction } = require('npm-package');
-
-exports.Main = function() {
-    console.log('..CONSTRUCTING PLUGIN...');
-    
-    // This could have also been done with 
-    // exports.Main.prototype.init, but this seems cleaner.
-    this.init = () => {
-        someFunction();
-        anotherFunction();
-
-        return [
-            {
-                name       : 'new-group',
-                type       : 'group',
-                description: 'Group description',
-                children   : [
-                    {
-                        name       : 'foo',
-                        type       : 'command',
-                        description: 'Adds a foo'
-                    },
-                    {
-                        name       : 'bar',
-                        type       : 'command',
-                        description: 'Adds a bar'
-                    },
-                    // ...
-                ]
-            }
-        ];
-    }
-}
-```
-***NOTE:** The init function of a plug-in defines the commands and groups that a plug-in adds. A plugin cannot specify groups that already exist in the base CLI or other installed plugins. 
-
-# Sample Plug-in
+# Get sSample Plug-in
 This sample plugin is created as a tutorial for developing plugin(s) to be installed to CLI created from Imperative framework.
 
 ## Requirements
