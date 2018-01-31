@@ -57,53 +57,6 @@ export interface PluginRequire {
 
 Plugins.json is the file that Imperative CLI Framework uses to manage and load installed plug-ins.
 
-The following is an example of the plugins.json file format:
-
-```TypeScript 
-/**
- * This type defines the format of the input JSON of
- * plugin.json
- */
-interface PluginJSON {
-    /**
-     * Each plugin should be a key in this object. It can 
-     * be assumed that no two plugins will have the same
-     * name as that will break the require structure.
-     */
-    [key: string]: PluginInfo
-}
-
-/**
- * This interface defines the information saved within each
- * plugin.
- */
-interface PluginInfo {
-    /**
-     * This is the resolved package name. At this point, any
-     * name or path resolving has been done so we will
-     * always be able to reload the plugin with this info
-     * if needed.
-     *
-     * Relative paths have been converted to absolute paths.
-     *
-     * Anything that is not a path is considered to be a
-     * normal npm package
-     */
-    packageName: string;
-
-    /**
-     * The installed plugin version. Should be in the
-     * semantic versioning format.
-     */
-    version: string;
-
-    /**
-     * The registry where the plugin was installed from.
-     */
-    registry?: string;
-}
-``` 
-
 ## Plug-in Code Structure
 
 In this section we provide examples of plug-in code structure that you can use to start building your plug-ins.
