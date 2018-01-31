@@ -130,6 +130,9 @@ export class Main implements PluginMain {
 We provide a sample plug-in that you can use as a starting point when developing an Imperative CLI Framework. Refer to the README.md in the Sample Plugin GitHub repository for more information:
 
 LINK TO SAMPLE PLUGIN
+https://github-isl-01.ca.com/brightside/imperative-plugins
+https://github-isl-01.ca.com/brightside/imperative-plugins/blob/US437291-InitializePlugins/README.md 
+
 
 We also provide a sample CLI application that you can use to test that your plug-ins work with a basic Imperative CLI Framework application. Refer to the README.md in the Sample CLI GitHub repository for more information:
 
