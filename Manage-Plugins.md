@@ -78,10 +78,10 @@ where:
 [Config Group]: #config-group
 [Plugin Command Group]: #plugin-command-group
 [install]: #Install-Command
-[Develop Plug-ins]: ./Develop%20Plugins.md
-[Enable Plug-ins]: ./Enable%20Plug-ins.md
+[plugin.json file]: #plugins-json-file 
+[Develop Plug-ins]: https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Develop-Plugins
+[Enable Plug-ins]: https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Enable-Plugins
 
 [npm semver]: https://docs.npmjs.com/misc/semver
 [npm save prefix]: https://docs.npmjs.com/misc/config#save-prefix
 
-[plugin.json file]: #plugins-json-file 
