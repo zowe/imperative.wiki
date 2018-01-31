@@ -1,10 +1,10 @@
-When you develop a CLI application with Imperative CLI Framework you can give consumers of the application the ability to add plug-ins. Plug-ins are enabled by default in a new application, but you can manually switch the feature on or off.
+An application that you build with Imperative CLI Framework can have the ability to accept plug-ins. If you enable the plug-ins feature, consumers of your application can develop their own plug-ins with the Imperative CLI Framework or install third-party plugins. Plug-ins are enabled by default in a new application, but you can manually switch the feature on or off.
 
 ## Plugin Management Facility (PMF)
 
-The PMF maintains plug-ins in a command line interface (CLI) implemented under Imperative CLI Framework. 
+The Plugin Management Facility (PMF) is responsible for managing plug-ins in a command line interface (CLI) implemented under Imperative CLI Framework. 
 
-When you initialize the CLI, you set a parameter to enable or disable the PMF. The parameter that you set adds a [Plugin Command Group] to your application that allows users to install and manage plug-ins.
+When you initialize a CLI application, you set a parameter to enable or disable the PMF. The parameter that you set adds a [Plugin Command Group] to your application that allows users to install and manage plug-ins.
 
 ## Enable the Plugin Management Facility (PMF)
 
@@ -31,4 +31,4 @@ try {
     // Handle error
 }
 ```
-[Plugin Command Group]: ./Install%20and%20Configure%20Plugins.md#plugin-command-group
+[Plugin Command Group]: ./Manage%Plugins.md#plugin-command-group
