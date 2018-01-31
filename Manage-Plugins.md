@@ -12,53 +12,6 @@ You can use commands in the [plugin command group] to interact with the PMF, if 
 
 Plugins.json is the file that Imperative CLI Framework uses to manage and load installed plug-ins. You use the commands in the [plugin command group] to manage this file through the PMF.
 
-The following is an example of the plugins.json file format:
-
-```TypeScript
-/**
- * This type defines the format of the input JSON of
- * plugin.json
- */
-interface PluginJSON {
-    /**
-     * Each plugin should be a key in this object. It can 
-     * be assumed that no two plugins will have the same
-     * name as that will break the require structure.
-     */
-    [key: string]: PluginInfo
-}
-
-/**
- * This interface defines the information saved within each
- * plugin.
- */
-interface PluginInfo {
-    /**
-     * This is the resolved package name. At this point, any
-     * name or path resolving has been done so we will
-     * always be able to reload the plugin with this info
-     * if needed.
-     *
-     * Relative paths have been converted to absolute paths.
-     *
-     * Anything that is not a path is considered to be a
-     * normal npm package
-     */
-    packageName: string;
-
-    /**
-     * The installed plugin version. Should be in the
-     * semantic versioning format.
-     */
-    version: string;
-
-    /**
-     * The registry where the plugin was installed from.
-     */
-    registry?: string;
-}
-```
-
 ## Plug-in Lifecycle
 
 Imperative CLI Framework processes plug-ins in the following way:
@@ -70,7 +23,6 @@ Imperative CLI Framework processes plug-ins in the following way:
 4. The Imperative CLI Framework retrieves a list of installed plug-ins from the [plugin.json file] in the configuration directory of the base CLI. If no plug-ins are installed, the process skips to the last step.
 5. The Imperative CLI Framework reads each plug-in found in the JSON file.
 6. The CLI parses the commands and executes handlers. 
-
 
 ## Plugin Command Group
 
