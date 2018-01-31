@@ -31,4 +31,4 @@ try {
     // Handle error
 }
 ```
-[Plugin Command Group]: ./Manage%Plugins.md#plugin-command-group
+[Plugin Command Group]: https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Manage-Plugins
