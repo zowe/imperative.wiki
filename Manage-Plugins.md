@@ -1,6 +1,3 @@
-
-# Manage Plugins
-
 This document explains how to install, configure, and manage plug-ins for an application that is built on the Imperative CLI Framework. 
 
 Your CLI application must have plug-ins enabled at the time of initialization if you want to install, configure, and manage plugins with the commands in this section. For more information about how a CLI developer can enable or disable plug-ins, see [Enable Plug-ins].
