@@ -1,16 +1,19 @@
-You can develop new plug-ins for an application that is built on the Imperative CLI Framework. Plug-ins allow you to add new functionality to an application in the form of new command groups, commands, actions, objects, and options. We provide  best practices and examples in this section to help you start developing plug-ins. 
-* The Plugin Management Facility (PMF)
-* Plugin Code Structure
-* Get Started with the Sample Plugin
+You can develop plug-ins for an application that is built on the Imperative CLI Framework to add new functionality. Plug-ins add functionality to a CLI app in the form of new command groups, commands, actions, objects, and options. We provide  best practices and examples in this section to help you start developing plug-ins:
+* [The Plugin Management Facility (PMF)]
+* [Plugin Code Structure]
+* [Get Started with the Sample Plugin]
 
-
-***Note:** The Imperative CLI Framework is written in TypeScript, and the code examples we provide are written in TypeScript. We recommend that you develop plug-ins in TypeScript, but you can also develop in JavaScript. Regardless of the language you develop with, the architecture you define must be robust and plug-ins must be well structured.*
+***Note:** We recommend that you develop plug-ins in TypeScript. The Imperative CLI Framework and the code examples we provide are written in TypeScript. Alternatively, you can develop plug-ins in JavaScript. Regardless of the language you develop with, the architecture you define must be robust and plug-ins must be well structured.*
 
 ## The Plugin Management Facility (PMF)
 
 The Plugin Management Facility (PMF) is the mechanism that Imperative CLI Framework uses to maintain and validate plug-ins in an application.
 
-When a user installs an Imperative CLI Framework plug-in to an application, the PMF stores the plug-in code in a file named `plugins.json`. The PMF processes the plugins.json file every time a user issues a command (which initializes the CLI) in the application. During initialization, the PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with each other.
+### Plug-in Validation
+
+When a user installs an Imperative CLI Framework plug-in to an application, the PMF stores the plug-in code in a file named `plugins.json`. The PMF processes the plugins.json file every time a user issues a command (which initializes the CLI) in the application. During installation and command initialization, the PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or other plug-ins. The PMF presents error messages during installation or command initialization if a plug-in does not integrate with existing functionality.
+
+***Note:** What were we saying about when error messages do and do not appear? Let's mention that. Anything else?*
 
 ### Example of the PMF (TypeScript)
 
@@ -55,22 +58,24 @@ export interface PluginRequire {
 
 ## Plug-in Code Structure
 
-In this section we explain a basic code structure of an Imperative CLI Framework plug-in. Take care that your code follows a well defined structure so that the plug-in does not interfere with existing CLI functionality. 
+Before you develop a plug-in, review the basic code structure of an Imperative CLI Framework plug-in. Take care that your code follows a well defined structure so that the plug-in does not interfere with existing CLI functionality. 
 
-***Note:** Every plug-in installed in an Imperative CLI Framework application increases the load time of the CLI. Consider the size and complexity of your plug-ins during development to minimize load times.*
+***Note:** Every plug-in installed in an Imperative CLI Framework application increases the load time of the application. Consider the size and complexity of your plug-ins during development to minimize load times.*
 
 ### Code Requirements
-The following are required in your plug-in code
+The following are required in your plug-in code:
 
-* A `Main` class. The PMF expects the `Main` class to be exported so that a `require(plugin).Main` can function. 
+* A class named `Main`. The PMF expects the `Main` class to be exported so that `require(plugin).Main` can function. 
 
-* A method named `init`, which returns a JSON definition object.
+* A method named `init`. This method returns a JSON definition object containing the plugin command-tree structure.
 
 * What else?
 
+**any other tips for code structure?**
+
 ### Example Plugin (TypeScript)
 
-The following code example shows a basic sample plug-in written in TypeScript. This example contains the required pieces of code that we listed under Code Requirements. Use this example as reference when creating your own plug-ins.
+The following code example shows a basic sample plug-in written in TypeScript. This example includes the required pieces of code that we listed under Code Requirements. Use this example as reference when creating your own plug-ins:
 
 ```TypeScript
 import { 
@@ -116,15 +121,24 @@ export class Main implements PluginMain {
 }
 ```
 
-***NOTE:** The init function of a plug-in defines the commands and groups that a plug-in adds. A plugin cannot specify groups that already exist in the base CLI or other installed plug-ins. 
+***Note:** The init function of a plug-in defines the commands and groups that a plug-in adds. A plugin cannot specify groups that already exist in the base CLI or other installed plug-ins.*
 
-***NOTE:** The typings could have been omitted and the primary plug-in class is not required to be Main. The PMF expects types to have been implemented, but it still needs to verify that they are present. 
+***Note:** The typings could have been omitted and the primary plug-in class is not required to be Main. The PMF expects types to have been implemented, but it still needs to verify that they are present.* 
 
 
 # Get Started with the Sample Plug-in
-The sample plugin is created as a tutorial for developing plugin(s) to be installed to CLI created from Imperative framework.
+We provide a sample plug-in that you can use as a starting point when developing an Imperative CLI Framework. Refer to the README.md in the Sample Plugin GitHub repository for more information:
 
 LINK TO SAMPLE PLUGIN
 
-LINK TO SAMPLE CLI (and explain why sample cli and plugin might be useful.)
+We also provide a sample CLI application that you can use to test that your plug-ins work with a basic Imperative CLI Framework application. Refer to the README.md in the Sample CLI GitHub repository for more information:
 
+LINK TO SAMPLE CLI
+
+
+
+[The Plugin Management Facility (PMF)]: #The-Plugin-Management-Facility-(PMF)
+[Plugin Code Structure]: #Plug-in-Code-Structure
+[Get Started with the Sample Plugin]: #Get-Started-with-the-Sample-Plug-in
+
+ 
