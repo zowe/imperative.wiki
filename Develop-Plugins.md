@@ -79,13 +79,13 @@ The following code example shows a basic sample plug-in written in TypeScript. T
 
 ```TypeScript
 import { 
-    CommandDefinition
-    PluginMain 
+    ICommandDefinition
+    IPluginMain 
 } from 'imperative-cli';                       // Imperative CLI Framework
 import { someFunction } from 'cli';            // Function provided by a base CLI
 import { anotherFunction } from 'npm-package'; // A function provided from a plugin specific package.
 
-export class Main implements PluginMain {
+export class Main implements IPluginMain {
     constructor() {
         // Do some plugin initialization here
         // Ideally, not much heavy lifting happens here to
@@ -93,7 +93,7 @@ export class Main implements PluginMain {
         console.log('...CONSTRUCTING PLUGIN...');
     }
 
-    init(): CommandDefinition[] {
+    init(): ICommandDefinition[] {
         someFunction();
         anotherFunction();
 
@@ -117,6 +117,10 @@ export class Main implements PluginMain {
                 ]
             }
         ];
+    }
+
+    healthCheck() {
+        return true;
     }
 }
 ```
