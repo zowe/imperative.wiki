@@ -18,7 +18,7 @@ When a user installs an Imperative CLI Framework plug-in to an application (see 
 ### Example of the PMF (TypeScript)
 
 ```TypeScript
-import { CommandDefinition } from 'imperative-cli';
+import { ICommandDefinition } from 'imperative-cli';
 
 /**
  * Expected interface methods implemented on the Main
@@ -26,21 +26,21 @@ import { CommandDefinition } from 'imperative-cli';
  * as `export class Main implements PluginMain`. Nothing
  * is enforcing this though.
  */
-export interface PluginMain {
+export interface IPluginMain {
     /**
      * This is called by the PMF and is responsible for
      * returning JSON that can add commands.
      */
-    init: () => CommandDefinition[];
+    init: () => ICommandDefinition[];
 }
 
 /**
- * This allows a class typed as PluginConstructor to be
+ * This allows a class typed as IPluginConstructor to be
  * initialized with the `new` keyword and that it will be
- * of type PluginMain.
+ * of type IPluginMain.
  */
-export interface PluginConstructor {
-    new (): PluginMain;
+export interface IPluginConstructor {
+    new (): IPluginMain;
 }
 
 
@@ -48,11 +48,11 @@ export interface PluginConstructor {
  * The format of the package root file. This is what needs
  * to be provided when require(plugin) is performed.
  */
-export interface PluginRequire {
+export interface IPluginRequire {
     /**
      * The main plugin class
      */
-    Main: PluginConstructor;
+    Main: IPluginConstructor;
 }
 ```
 
