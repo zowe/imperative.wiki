@@ -69,7 +69,7 @@ The following are required in your plug-in code:
 
 * A method named `init`. This method returns a JSON definition object containing the plugin command-tree structure.
 
-* What else?
+* A method named 'healthCheck'.  This method returns a Boolean status contains the health check status of the plugin.
 
 **any other tips for code structure?**
 
