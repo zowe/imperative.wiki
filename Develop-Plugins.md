@@ -79,7 +79,7 @@ The following are required in your plug-in code:
 
 * A class named `Main`. The PMF expects the `Main` class to be exported so that `require(plugin).Main` can function. 
 
-* A method named `init`. This method returns a JSON definition object containing the plugin command-tree structure.
+* A method named `init`. This method returns a JSON definition object containing the plugin command-tree structure. The init function must return an array of command group definitions, representing the set of groups and commands that the plugin provides. 
 
 * A method named `healthCheck`.  This method returns a Boolean status that shows the health-check status of the plugin.
 
