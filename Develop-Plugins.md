@@ -21,7 +21,7 @@ To avoid conflicts during plug-in validation, ensure that your plug-in meets the
 
 ### Required Structural Interface for a Plug-in
 
-The PMF enforces the following interface requirements on every plug-in:
+The PMF (located in [IPluginMain.ts](https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/plugins/src/doc/IPluginMain.ts)) enforces the following interface requirements on every plug-in:
 
 ```TypeScript
 import { ICommandDefinition } from 'imperative-cli';
@@ -71,7 +71,7 @@ Before you begin development, review the basic code structure of an Imperative C
 ### Code Requirements
 The following are required in your plug-in code:
 
-* A class named `Main`. The PMF expects the `Main` class to be exported so that `require(plugin).Main` can function. 
+* A class named `Main` that implements `IPluginMain`.
 
 * A method named `init`. This method returns a JSON definition object containing the plugin command-tree structure. The init function must return an array of command group definitions, representing the set of groups and commands that the plugin provides. 
 
