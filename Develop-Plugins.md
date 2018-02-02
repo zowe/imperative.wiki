@@ -21,9 +21,13 @@ Examples of plugin validation issues include:
 - A plugin command does not have a 'description' property.
 - A plugin command does not have a 'handler' property.
 
-### Example of the PMF (TypeScript)
+~~### Example of the PMF (TypeScript)~~
 
-The following code example illustrates how plug-ins are processed with the PMF:
+### Required structural interface for a plugin (TypeScript)
+
+~~The following code example illustrates how plug-ins are processed with the PMF:~~
+
+The PMF enforces the following interface requirements on every plugin:
 
 ```TypeScript
 import { ICommandDefinition } from 'imperative-cli';
