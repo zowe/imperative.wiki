@@ -38,6 +38,19 @@ export interface IPluginMain {
      * returning JSON that can add commands.
      */
     init: () => ICommandDefinition[];
+
+    /**
+     * The compatibleBaseCliVersion public variable contains an NPM semantic
+     * versioning comparator string that identifies the version(s) of the base CLI
+     * with which the plugin is compatible. For a description of this string see:
+     *     https://www.npmjs.com/package/semver
+     *
+     * The compatibleBaseCliVersion variable must be defined by a plugin.
+     * The existence of the compatibleBaseCliVersion variable is confirmed
+     * both when a plugin is installed, and when its base CLI's command tree
+     * is created.
+     */
+    readonly compatibleBaseCliVersion: string;
 }
 
 /**
