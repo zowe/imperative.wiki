@@ -34,8 +34,16 @@ import { ICommandDefinition } from 'imperative-cli';
  */
 export interface IPluginMain {
     /**
-     * This is called by the PMF and is responsible for
-     * returning JSON that can add commands.
+     * The init function returns a command tree definition
+     * representing the set of commands implemented by the plugin.
+     *
+     * The init function must be defined by a plugin.
+     * The existence of the init function is confirmed and its
+     * returned command tree is validated both when a plugin is
+     * installed, and when its base CLI's command tree is created.
+     *
+     * @returns {ICommandDefinition[]}
+     *   The command tree definition for the plugin.
      */
     init: () => ICommandDefinition[];
 
