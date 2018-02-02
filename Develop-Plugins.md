@@ -11,7 +11,7 @@ The Plugin Management Facility (PMF) is the mechanism that Imperative CLI Framew
 
 ### Plug-in Validation
 
-When a user installs an Imperative CLI Framework plug-in to an application (see [Manage Plugins]), the PMF stores the plug-in code in a file named `plugins.json`. The PMF processes the `plugins.json` file every time a user issues a command (which initializes the CLI) in the application. During plug-in installation and CLI initialization, the PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or other plug-ins. The PMF presents error messages during installation or initialization if a plug-in does not integrate with existing functionality.
+When a user installs an Imperative CLI Framework plug-in to an application (see [Manage Plugins]), the PMF ~~stores~~ registers the plug-in ~~code~~ in a file named `plugins.json`. The PMF processes the `plugins.json` file every time a user issues a command (which initializes the CLI) in the application. During plug-in installation and CLI initialization, the PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or other plug-ins. The PMF presents error messages during installation or initialization if a plug-in does not integrate with existing functionality.
 
 ***Note:** Gene, could you provide some notes on when you do and do not receive error messages/conflicts?
 
