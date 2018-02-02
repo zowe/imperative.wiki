@@ -11,15 +11,13 @@ The Plugin Management Facility (PMF) is the mechanism that Imperative CLI Framew
 
 ### Plug-in Validation
 
-When a user installs an Imperative CLI Framework plug-in to an application (see [Manage Plugins]), the PMF ~~stores~~ registers the plug-in ~~code~~ in a file named `plugins.json`. The PMF processes the `plugins.json` file every time a user issues a command (which initializes the CLI) in the application. During plug-in installation and CLI initialization, the PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or other plug-ins. The PMF presents error messages during installation ~~or~~ and records errors during initialization if a plug-in does not integrate with existing functionality.
+When a user installs an Imperative CLI Framework plug-in to an application (see [Manage Plugins]), the PMF registers the plug-in in a file named `plugins.json`. The PMF processes the `plugins.json` file every time a user issues a command (which initializes the CLI) in the application. During plug-in installation and CLI initialization, the PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or other plug-ins. The PMF presents error messages during installation and records errors during initialization if a plug-in does not integrate with existing functionality.
 
 To avoid conflicts during plug-in validation, ensure that your plug-in meets the following requirements:
 - The name of the plug-in command groups do not conflict with existing command group names in the application.
 - The plug-in has a class named Main.
-- The plug-in commands do not have a 'description' property.
-- A plug-in commands do not have a 'handler' property.
-
-~~### Example of the PMF (TypeScript)~~
+- The plug-in commands have a 'description' property.
+- A plug-in commands have a 'handler' property.
 
 ### Required Structural Interface for a Plug-in
 
