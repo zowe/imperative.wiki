@@ -13,21 +13,17 @@ The Plugin Management Facility (PMF) is the mechanism that Imperative CLI Framew
 
 When a user installs an Imperative CLI Framework plug-in to an application (see [Manage Plugins]), the PMF ~~stores~~ registers the plug-in ~~code~~ in a file named `plugins.json`. The PMF processes the `plugins.json` file every time a user issues a command (which initializes the CLI) in the application. During plug-in installation and CLI initialization, the PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or other plug-ins. The PMF presents error messages during installation ~~or~~ and records errors during initialization if a plug-in does not integrate with existing functionality.
 
-***Note:** Gene, could you provide some notes on when you do and do not receive error messages/conflicts?
-
-Examples of plugin validation issues include:
-- The name of the plugin's group conflicts with existing group names.
-- The plugin does not have a class named Main.
-- A plugin command does not have a 'description' property.
-- A plugin command does not have a 'handler' property.
+To avoid conflicts during plug-in validation, ensure that your plug-in meets the following requirements:
+- The name of the plug-in command groups do not conflict with existing command group names in the application.
+- The plug-in has a class named Main.
+- The plug-in commands do not have a 'description' property.
+- A plug-in commands do not have a 'handler' property.
 
 ~~### Example of the PMF (TypeScript)~~
 
-### Required structural interface for a plugin (TypeScript)
+### Required Structural Interface for a Plug-in
 
-~~The following code example illustrates how plug-ins are processed with the PMF:~~
-
-The PMF enforces the following interface requirements on every plugin:
+The PMF enforces the following interface requirements on every plug-in:
 
 ```TypeScript
 import { ICommandDefinition } from 'imperative-cli';
@@ -81,10 +77,7 @@ The following are required in your plug-in code:
 
 * A method named `init`. This method returns a JSON definition object containing the plugin command-tree structure. The init function must return an array of command group definitions, representing the set of groups and commands that the plugin provides. 
 
-* A method named `healthCheck`.  This method returns a Boolean status that shows the health-check status of the plugin.
-
-
-***Note:** What else is useful to know about code structure?
+* A method named `healthCheck`. This method returns a Boolean status that shows the health-check status of the plugin.
 
 
 ### Example Plugin (TypeScript)
@@ -92,56 +85,46 @@ The following are required in your plug-in code:
 The following code example shows a basic sample plug-in written in TypeScript. This example includes the required pieces of code that we listed under Code Requirements. Use this example as reference when creating your own plug-ins:
 
 ```TypeScript
-import { 
-    ICommandDefinition
-    IPluginMain 
-} from 'imperative-cli';                       // Imperative CLI Framework
-import { someFunction } from 'cli';            // Function provided by a base CLI
-import { anotherFunction } from 'npm-package'; // A function provided from a plugin specific package.
+import { SamplePlugin } from './sample-plugin';
+import { IPluginMain, ICommandDefinition } from 'imperative-cli';
+import chalk from 'chalk';
+import {join} from "path";
 
 export class Main implements IPluginMain {
-    constructor() {
-        // Do some plugin initialization here
-        // Ideally, not much heavy lifting happens here to
-        // allow for a much faster initialization process
-        console.log('...CONSTRUCTING PLUGIN...');
-    }
+  constructor(){
+    console.log(chalk.magentaBright('Constructed the test-plugin'));
+  }
 
-    init(): ICommandDefinition[] {
-        someFunction();
-        anotherFunction();
+  // what version of our base CLI does this plugin require?
+  readonly compatibleBaseCliVersion = "^1.0.0";
 
-        return [
-            {
-                name       : 'new-group',
-                type       : 'group',
-                description: 'Group description',
-                children   : [
-                    {
-                        name       : 'foo',
-                        type       : 'command',
-                        description: 'Adds a foo'
-                    },
-                    {
-                        name       : 'bar',
-                        type       : 'command',
-                        description: 'Adds a bar'
-                    },
-                    // ...
-                ]
-            }
-        ];
-    }
+  /**
+   * This function is required by the IPluginMain interface for plugin created for CLI built on top of the Imperative framework.
+   * Init function is automatically being called when plugin is installed.
+   * @return {IcommandDefinition[]} array of command definitions to be added to the command group in the CLI.
+   */
+  init(): ICommandDefinition[] {
+    console.log("test plugin init")
 
-    healthCheck() {
-        return true;
-    }
+    let cmdDefs: ICommandDefinition[] = new Array();
+    cmdDefs.push(SamplePlugin.instance.commandDefinition);
+
+    return cmdDefs;
+  }
+
+  /**
+   * This is a method that is expected to be implemented by the main program. Used to check the health of a plugin. If
+   * the health of your plugin is bad, please throw an error instead of returning false.
+   * @returns {boolean}
+   */
+  healthCheck(){
+    // throw new Error('Broken');
+    return true;
+  }
 }
 ```
 
 ***Note:** The `init` function of a plug-in defines the commands and groups that the plug-in adds to an application. A plug-in cannot introduce command groups that already exist in the base CLI or other installed plug-ins.*
-
-***Note:** The typings could have been omitted and the primary plug-in class is not required to be Main. The PMF expects types to have been implemented, but it still needs to verify that they are present.* 
 
 # Get Started with the Sample Plug-in
 We provide a sample plug-in that you can use as a starting point for developing your own plug-ins. Refer to the README.md in the Sample Plugin GitHub repository for more information on how to build the sample plug-in and install it to a CLI application:
