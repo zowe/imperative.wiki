@@ -1,5 +1,3 @@
-Logging
-
 Imperative CLI Framework uses [log4js](https://www.npmjs.com/package/log4js) as a framework for logging. Applications that you build using the framework create an instance of [log4js](https://www.npmjs.com/package/log4js) that you can use after you call `Imperative.init()`.
 
 Applications that use the Imperative CLI Framework and the logging API can direct their logs to be written to the same log file that is used by the Imperative CLI Framework or to a custom log file that contains information that is relevant to the application and is isolated from the imperative log files. You can control the log file names to use, the level of logging, and to which log files the data is written using the logging configuration. The level of logging (for example, TRACE, DEBUG, INFO, and so on) are also controllable programmatically.
