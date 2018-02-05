@@ -17,8 +17,8 @@ When a user installs an Imperative CLI Framework plug-in to an application (see 
 To avoid conflicts during plug-in validation, ensure that your plug-in meets the following requirements:
 - The name of the plug-in command groups do not conflict with existing command group names in the application.
 - The plug-in has a class named `Main`.
-- The plug-in commands have a 'description' property.
-- The plug-in commands have a 'handler' property.
+- The plug-in commands have a `description` property.
+- The plug-in commands have a `handler` property.
 
 ### Required Structural Interface for a Plug-in
 
@@ -146,7 +146,7 @@ export class Main implements IPluginMain {
 
 ***Note:** The `init` function of a plug-in defines the commands and groups that the plug-in adds to an application. A plug-in cannot introduce command groups that already exist in the base CLI or other installed plug-ins.*
 
-## Example Command Definitions (TypeScript)
+### Example Command Definitions (TypeScript)
 The following code example shows command definitions for a new command in a plug-in. You must define a `name`, `type`, `description`, and `handler` for each new command:
 
 ```TypeScript
