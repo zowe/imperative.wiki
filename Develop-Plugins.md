@@ -144,7 +144,7 @@ export class Main implements IPluginMain {
 }
 ```
 
-***Note:** The `init` function of a plug-in defines the commands and groups that the plug-in adds to an application. A plug-in cannot introduce command groups that already exist in the base CLI or other installed plug-ins.*
+**Note:** The `init` function of a plug-in defines the commands and groups that the plug-in adds to an application. A plug-in cannot introduce command groups that already exist in the base CLI or other installed plug-ins.
 
 ### Example Command Definitions (TypeScript)
 The following code example shows command definitions for a new command in a plug-in. You must define a `name`, `type`, `description`, and `handler` for each new command:
