@@ -1,5 +1,7 @@
 Progress Bars
 
+##Implement Progress Bars that Display as Commands Execute
+
 With Imperative CLI Framework, CLI developers can implement progress bars that display as commands execute. This capability lets users know the status of long-running commands. The following list describes a few examples of long-running commands:
 
 * The process of executing multiple web requests in a row in sequence
