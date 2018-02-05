@@ -50,7 +50,7 @@ To set up Imperative CLI Framework, configure the following configuration files:
     apiName?: string;
 ```
 * `IImperativeLogsConfig.ts` (Imperative CLI Framework Logs): The following example illustrates how to configure the `IImperativeLogsConfig.ts` configuration file:
-   ```
+```
    export interface IImperativeLogsConfig {
 
     /**
@@ -74,7 +74,7 @@ To set up Imperative CLI Framework, configure the following configuration files:
 
     [key: string]: any;
 }
-   ```
+```
    
 START HERE
 
