@@ -75,18 +75,18 @@ To set up Imperative CLI Framework, configure the following configuration files:
     [key: string]: any;
 }
    ```
+   
 * `IImperativeConfig.ts` (Imperative CLI Framework for your command line application): The following example illustrates how to configure Imperative CLI Framework for your command line application:
-   ```
+```
    import {ICommandDefinition} from "../../../cmd";
-import {IImperativeProfileConfig} from "./IImperativeProfileConfig";
-import {IImperativeLogsConfig} from "./IImperativeLogsConfig";
+   import {IImperativeProfileConfig} from "./IImperativeProfileConfig";import {IImperativeLogsConfig} from "./IImperativeLogsConfig";
 
 /**
  * All of the configuration required to set up your Imperative CLI app
  */
 export interface IImperativeConfig {
     /**
-     * Boolean flag control wheather plugins are enable or disable.
+     * Boolean flag control whether plugins are enable or disable.
      * This option is assumed to be true by default.
      */
     allowPlugins?: boolean;
@@ -189,7 +189,7 @@ export interface IImperativeConfig {
     secondaryTextColor?: string;
 }
 
-   ```
+```
 # Logging Using the Logging API
 The following examples illustrate how to configure logging using the logging API.
 
