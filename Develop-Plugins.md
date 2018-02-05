@@ -16,9 +16,9 @@ When a user installs an Imperative CLI Framework plug-in to an application (see 
 
 To avoid conflicts during plug-in validation, ensure that your plug-in meets the following requirements:
 - The name of the plug-in command groups do not conflict with existing command group names in the application.
-- The plug-in has a class named Main.
+- The plug-in has a class named `Main`.
 - The plug-in commands have a 'description' property.
-- A plug-in commands have a 'handler' property.
+- The plug-in commands have a 'handler' property.
 
 ### Required Structural Interface for a Plug-in
 
@@ -97,7 +97,7 @@ The following are required in your plug-in code:
 
 * A method named `init`. This method returns a JSON definition object containing the plugin command-tree structure. The init function must return an array of command group definitions, representing the set of groups and commands that the plugin provides. 
 
-* A method named `healthCheck`. This method returns a Boolean status that shows the health-check status of the plugin.
+* A method named `healthCheck`. This method returns a Boolean status that shows the health-check status of the plugin. 
 
 
 ### Example Plugin (TypeScript)
@@ -146,6 +146,24 @@ export class Main implements IPluginMain {
 
 ***Note:** The `init` function of a plug-in defines the commands and groups that the plug-in adds to an application. A plug-in cannot introduce command groups that already exist in the base CLI or other installed plug-ins.*
 
+## Example Command Definitions (TypeScript)
+The following code example shows command definitions for a new command in a plug-in. You must define a `name`, `type`, `description`, and `handler` for each new command:
+
+```TypeScript
+import {ICommandDefinition} from "imperative-cli";
+import {join} from "path";
+
+/**
+ * This file contains the command definition of the 'bar' command 
+ * for 'sample-plugin' plugin.
+ */
+export const barDefinition: ICommandDefinition = {
+  name: "bar",
+  type: "command",
+  description: "dummy bar command",
+  handler: join(__dirname, "bar.handler")
+};
+``` 
 # Get Started with the Sample Plug-in
 We provide a sample plug-in that you can use as a starting point for developing your own plug-ins. Refer to the README.md in the Sample Plugin GitHub repository for more information on how to build the sample plug-in and install it to a CLI application:
 
