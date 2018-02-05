@@ -76,8 +76,7 @@ To set up Imperative CLI Framework, configure the following configuration files:
 }
    ```
    
-* `IImperativeConfig.ts` (Imperative CLI Framework for your command line application): The following example illustrates how to configure Imperative CLI Framework for your command line application:
-
+START HERE
 
 
 
