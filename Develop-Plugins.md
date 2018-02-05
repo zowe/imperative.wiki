@@ -4,7 +4,7 @@ You can develop plug-ins for an application that is built on the Imperative CLI 
 * [Get Started with the Sample Plugin]
 
 
-***Note:** We recommend that you develop plug-ins in TypeScript. The Imperative CLI Framework and the code examples we provide are written in TypeScript. Alternatively, you can develop plug-ins in JavaScript. Regardless of the language you develop with, the architecture you define must be robust and plug-ins must be well structured.*
+**Note:** We recommend that you develop plug-ins in TypeScript. The Imperative CLI Framework and the code examples we provide are written in TypeScript. Alternatively, you can develop plug-ins in JavaScript. Regardless of the language you develop with, the architecture you define must be robust and plug-ins must be well structured.
 
 ## The Plugin Management Facility (PMF)
 
@@ -88,7 +88,7 @@ export interface IPluginRequire {
 
 Before you begin development, review the basic code structure of an Imperative CLI Framework plug-in. Take care that your code follows a well defined structure so that the plug-in does not interfere with existing CLI functionality. 
 
-***Note:** Every plug-in installed in an Imperative CLI Framework application increases the load time of the application. Consider the size and complexity of your plug-ins during development to minimize load times.*
+**Note:** Every plug-in installed in an Imperative CLI Framework application increases the load time of the application. Consider the size and complexity of your plug-ins during development to minimize load times.
 
 ### Code Requirements
 The following are required in your plug-in code:
