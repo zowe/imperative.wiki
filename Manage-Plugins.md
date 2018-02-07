@@ -10,7 +10,9 @@ You can use commands in the [plugin command group] to interact with the PMF, if 
 
 ## Plugins.JSON 
 
-Plugins.json is the file that Imperative CLI Framework uses to manage and load installed plug-ins. Every plug-in has a package.json file. The The code structure for a  plug-in is located in a package.json file. You use the commands in the [plugin command group] to instruct the PMF to install the contents of package.json into plugins.json.
+`Plugins.json` is the file that Imperative CLI Framework uses to manage and load installed plug-ins. Every plug-in has a `package.json` file that contains the code structure of the plug-in. 
+
+You use the commands in the [plugin command group] to instruct the PMF to install the contents of `package.json` into plugins.json.
 
 ## Plug-in Lifecycle
 
