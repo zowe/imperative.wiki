@@ -1,4 +1,4 @@
-Imperative CLI Framework contains a user profile configuration mechanism that lets your application store and use command execution and configuration information. 
+Imperative CLI Framework contains a user profile mechanism that lets your CLI application store and use command execution and configuration information. Profiles improve your application because users can re-use configuration details instead of specifying the information on every command.
 
 You can implement one or more profile types in the CLIs that you develop with Imperative CLI Framework. When you add plug-ins to your CLI, the plug-ins can also introduce additional profile types to your CLI.
 
