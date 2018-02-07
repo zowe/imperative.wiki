@@ -10,13 +10,17 @@ You can develop plug-ins for an application that is built on the Imperative CLI 
 The Plugin Management Facility (PMF) is the mechanism that Imperative CLI Framework uses to maintain and validate plug-ins in an application.
 
 ### How Plug-in Validation Works
-When a user installs an Imperative CLI Framework plug-in to an application (see [Manage Plugins]), the PMF registers the plug-in in a file named `plugins.json`. The PMF processes the `plugins.json` file every time a user issues a command (which initializes the CLI) in the application. 
+When a user installs an Imperative CLI Framework plug-in to an application (see [Manage Plugins]), the PMF registers the plug-in in a file named `plugins.json`. The PMF processes the `plugins.json` file and performs validation every time a user issues a command (which initializes the CLI) in the application. 
 
-When a user issues a command, the PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or with other plug-ins. The PMF presents error messages during this validation and records errors during initialization when a plug-in does not integrate with existing functionality. 
+When the CLI is initialized, the PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or with other plug-ins. The PMF presents error messages during validation when a plug-in does not integrate with existing functionality. 
 
-### How to Manually Validate your Plug-in 
+**Important!** Validation does NOT occur when you run a `cli plugin install` command to install the plug-in. You must validate your plug-in manually after an install to ensure that it integrates with a CLI.
 
-To avoid conflicts during plug-in validation, ensure that your plug-in meets the following requirements:
+### How to Validate your Plug-in Manually 
+After you install a plug-in to a CLI application, we recommend that you issue the following command to run validation against your plug-in:
+`cli plugin validate pluginName`
+
+The command response provides you with details or errors about how your plug-in integrates with the application. To avoid conflicts during plug-in validation, refer to [##Plug-in_Code_Structure].
 
 
 ## Required Structural Interface for a Plug-in
