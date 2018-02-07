@@ -110,9 +110,9 @@ The following are required in your plug-in code:
 * A method named `healthCheck`. This method returns a Boolean status that shows the health-check status of the plugin. 
 
 
-### Example Plugin (TypeScript)
+### Example Plug-in Code (TypeScript)
 
-The following code example shows a basic sample plug-in written in TypeScript. The example includes the required pieces of code that we listed under Code Requirements. Use this example as reference when creating your own plug-ins:
+The following code example shows a basic sample plug-in written in TypeScript. Alternatively you can see examples in our [Sample Plug-in GitHub Repository](https://github-isl-01.ca.com/brightside/imperative-plugins). The examples includes the required pieces of code that we listed under Plug-in Code Structure:
 
 ```TypeScript
 import { SamplePlugin } from './sample-plugin';
