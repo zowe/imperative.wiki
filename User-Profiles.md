@@ -18,7 +18,12 @@ The framework loads user profiles into the `profiles` management object. The obj
 
 ### Secure Credential Storage
 
-IN PROGRESS - add info about KeyTar
+IN PROGRESS 
+
+* Discuss why securely storing profile data is important
+* Discuss how our security works
+* Add info about KeyTar and link to keytar repo/doc
+* Add procedure for how to override and use your own credential manager
 
 ## Configure Profiles
 To include your profiles with your CLI implementation, configure your CLI document's `profiles` property.
