@@ -7,7 +7,7 @@ You can develop plug-ins for an application that is built on the Imperative CLI 
 
 ## The Plugin Management Facility (PMF)
 
-The Plugin Management Facility (PMF) is the mechanism that Imperative CLI Framework uses to maintain and validate plug-ins in an application.
+The Plugin Management Facility (PMF) is the mechanism that Imperative CLI Framework uses to maintain and validate plug-ins in an application. It is important to understand this mechanism before you develop Imperative CLI Framework plug-ins. 
 
 ### How Plug-in Validation Works
 When a user installs an Imperative CLI Framework plug-in to an application (see [Manage Plugins]), the PMF registers the plug-in in a file named `plugins.json`. The PMF processes the `plugins.json` file and performs validation every time a user issues a command (which initializes the CLI) in the application. 
