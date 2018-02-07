@@ -3,24 +3,23 @@ You can develop plug-ins for an application that is built on the Imperative CLI 
 * [Plugin Code Structure]
 * [Get Started with the Sample Plugin]
 
-
 **Important!** We recommend that you develop plug-ins in TypeScript. The Imperative CLI Framework and the code examples that we provide are written in TypeScript. Alternatively, you can develop plug-ins in JavaScript. Regardless of the language you develop with, the architecture that you define must be robust and plug-ins must be well structured.
 
 ## The Plugin Management Facility (PMF)
 
 The Plugin Management Facility (PMF) is the mechanism that Imperative CLI Framework uses to maintain and validate plug-ins in an application.
 
-### Plug-in Validation
+### How Plug-in Validation Works
+When a user installs an Imperative CLI Framework plug-in to an application (see [Manage Plugins]), the PMF registers the plug-in in a file named `plugins.json`. The PMF processes the `plugins.json` file every time a user issues a command (which initializes the CLI) in the application. 
 
-When a user installs an Imperative CLI Framework plug-in to an application (see [Manage Plugins]), the PMF registers the plug-in in a file named `plugins.json`. The PMF processes the `plugins.json` file every time a user issues a command (which initializes the CLI) in the application. During plug-in installation and CLI initialization, the PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or other plug-ins. The PMF presents error messages during installation and records errors during initialization when a plug-in does not integrate with existing functionality.
+When a user issues a command, the PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or with other plug-ins. The PMF presents error messages during this validation and records errors during initialization when a plug-in does not integrate with existing functionality. 
+
+### How to Manually Validate your Plug-in 
 
 To avoid conflicts during plug-in validation, ensure that your plug-in meets the following requirements:
-- The name of the plug-in command groups do not conflict with existing command group names in the application.
-- The plug-in has a class named `Main`.
-- The plug-in commands have a `description` property.
-- The plug-in commands have a `handler` property.
 
-### Required Structural Interface for a Plug-in
+
+## Required Structural Interface for a Plug-in
 
 The PMF (located in [IPluginMain.ts](https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/plugins/src/doc/IPluginMain.ts)) enforces the following interface requirements on every plug-in:
 
@@ -84,6 +83,11 @@ export interface IPluginRequire {
 }
 ```
 
+
+## Develop a Plug-in Command Tree
+
+The plugins.json file points to a package.json file for the plug-in. You must develop your plug-in in a package.json so that the PMF can identify the commands that you define.
+
 ## Plug-in Code Structure
 
 Before you begin development, review the basic code structure of an Imperative CLI Framework plug-in. Ensure that your code follows a well-defined structure so that the plug-in does not interfere with existing CLI functionality. 
@@ -92,6 +96,10 @@ Before you begin development, review the basic code structure of an Imperative C
 
 ### Code Requirements
 The following are required in your plug-in code:
+
+- The name of the plug-in command groups do not conflict with existing command group names in the application.
+- The plug-in commands have a `description` property.
+- The plug-in commands have a `handler` property.
 
 * A class named `Main` that implements `IPluginMain`.
 
