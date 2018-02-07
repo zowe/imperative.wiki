@@ -22,7 +22,7 @@ IN PROGRESS
 
 * Discuss why securely storing profile data is important
 * Discuss how our security works
-* Add info about KeyTar and link to keytar repo/doc
+* Add info about KeyTar and link to keytar repo/doc https://github.com/atom/node-keytar
 * Add procedure for how to override and use your own credential manager
 
 ## Configure Profiles
