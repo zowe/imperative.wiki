@@ -20,8 +20,7 @@ When the CLI is initialized, the PMF verifies that the structure of each plug-in
 After you install a plug-in to a CLI application, we recommend that you issue the following command to run validation against your plug-in:
 `cli plugin validate pluginName`
 
-The command response provides you with details or errors about how your plug-in integrates with the application. To avoid conflicts during plug-in validation, refer to [##Plug-in_Code_Structure].
-
+The command response provides you with details or error messages about how your plug-in integrates with the application. To avoid conflicts during plug-in validation, meet the requirements listed in Plug-in Code Structure.
 
 ## Required Structural Interface for a Plug-in
 
@@ -90,15 +89,14 @@ export interface IPluginRequire {
 
 ## Develop a Plug-in Command Tree
 
-The plugins.json file points to a package.json file for the plug-in. You must develop your plug-in in a package.json so that the PMF can identify the commands that you define.
+You develop your plug-in in a file named `package.json` so that the PMF can identify your plug-in. When a user installs your plug-in, the commands you define are loaded into `plugins.json` in the application.
 
-## Plug-in Code Structure
+### Plug-in Code Structure
 
 Before you begin development, review the basic code structure of an Imperative CLI Framework plug-in. Ensure that your code follows a well-defined structure so that the plug-in does not interfere with existing CLI functionality. 
 
 **Important!** Every plug-in installed in an Imperative CLI Framework application increases the load time of the application. Consider the size and complexity of your plug-ins during development to minimize load times.
 
-### Code Requirements
 The following are required in your plug-in code:
 
 - The name of the plug-in command groups do not conflict with existing command group names in the application.
