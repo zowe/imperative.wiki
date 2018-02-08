@@ -3,23 +3,23 @@ You can develop plug-ins for an application that is built on the Imperative CLI 
 * [Plugin Code Structure]
 * [Get Started with the Sample Plugin]
 
-
 **Notes:** 
-* We recommend that you develop plug-ins in TypeScript. The Imperative CLI Framework and the code examples we provide are written in TypeScript. Alternatively, you can develop plug-ins in JavaScript. Regardless of the language you develop with, the architecture you define must be robust and plug-ins must be well structured.*
+* We recommend that you develop plug-ins in TypeScript. The Imperative CLI Framework and the code examples we provide are written in TypeScript. Alternatively, you can develop plug-ins in JavaScript. Regardless of the language you develop with, the architecture you define must be robust and plug-ins must be well structured.
 
-* Every plug-in installed in an Imperative CLI Framework application increases the load time of the application. Consider the size and complexity of your plug-ins during development to minimize load times.*
+* Every plug-in installed in an Imperative CLI Framework application increases the load time of the application. Consider the size and complexity of your plug-ins during development to minimize load times.
 
 ## The Plugin Management Facility (PMF)
 
-The Plugin Management Facility (PMF) is the mechanism that Imperative CLI Framework uses to maintain and validate plug-ins in an application. It is important to understand this mechanism before you develop Imperative CLI Framework plug-ins. 
+The Plugin Management Facility (PMF) is the mechanism that Imperative CLI Framework uses to maintain and validate plug-ins in an application. Understand this mechanism before you develop Imperative CLI Framework plug-ins. 
 
 ### How Plug-in Validation Works
-When a user installs an Imperative CLI Framework plug-in to an application (see [Manage Plugins]), the PMF registers the plug-in in a file named `plugins.json`. The PMF processes the `plugins.json` file and performs validation every time a user issues a command (which initializes the CLI) in the application. 
+When a user installs an Imperative CLI Framework plug-in to an application (see [Manage Plugins]), the PMF registers the plug-in in a file named `plugins.json`. The PMF processes the file and performs validation every time a user issues a command (which initializes the CLI) in the application. 
 
-When the CLI is initialized, the PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or with other plug-ins. The PMF presents error messages during validation when a plug-in does not integrate with existing functionality. 
+During validation, the PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or with other plug-ins. The PMF presents error messages during validation when a plug-in does not integrate with existing functionality. 
 
-To avoid conflicts during plug-in validation, review the requirements 
+To avoid conflicts during plug-in validation, review the requirements listed in [Plugin](#Plug-in-Code-Structure-and-Requirements)
 
+**Important!** The PMF does NOT validate the plug-in during installation with the `cli plugin install` command. You must manually validate a plug-in after installation to ensure that it integrates with the application. 
 
 ### How to Validate your Plug-in Manually 
 After you install a plug-in to a CLI application, we recommend that you issue the following command to run validation against your plug-in:
@@ -91,23 +91,32 @@ export interface IPluginRequire {
 }
 ```
 
-## Plug-in Code Structure and Requirements
+## Coding Your Plug-in
 
-## Develop a Plug-in Command Tree
+The following files are required for your plug-in:
 
-You develop your plug-in in a file named `package.json` so that the PMF can identify your plug-in. When a user installs your plug-in, the commands you define are loaded into `plugins.json` in the application.
+* A `package.json` file that defines your plug-in. You develop your plug-in command tree in in this file so that the PMF can identify your plug-in. When a user installs your plug-in, the contents of this file are loaded into `plugins.json` in the application.
 
-The following are required in your plug-in code:
-* A package.json file that defines your plug-in.
-* A command handler (Typescript) file that enables the functionality for each command.
+* A command `handler.ts` (Typescript) file that enables the functionality for each command in your plug-in.
 
-### Develop a Plug-in Package 
+### Develop a Plug-in Package
 
-Package.json contains 
+Review the following about package.json to understand the required code structure: 
+
+**Describe your Plug-in**:
 * name
 * version
 * description
 * main
+
+**Describe your command groups:**
+* name
+* rootCommandDescription
+* pluginBaseCliVersion
+* pluginHealthCheck
+
+
+**Describe your commands, actions, and options:**
 * A method named `healthCheck`. This method returns a Boolean status that shows the health-check status of the plugin. 
 
 #### Example of Plug-in Package (JSON)
@@ -146,12 +155,15 @@ The following code example shows a basic sample plug-in in JSON format. The exam
 }
 ```
 
-**Note:** A plug-in cannot introduce command groups that already exist in the base CLI or other installed plug-ins.*
+**Note:** A plug-in cannot introduce command groups that already exist in the base CLI or other installed plug-ins.
 
 ### Develop a Plug-in Handler 
 
+Review the following about handler.ts files to understand the required code structure: 
+
+
 #### Example Plug-in Handler (TypeScript)
-The following code example shows a basic sample plug-in handler written in TypeScript The example includes the required pieces of code that we listed under [Code Requirements](#Code-Requirements). Use this example as reference when creating your own plug-ins: 
+The following code example shows a basic sample plug-in handler written in TypeScript. Use this example as reference when creating your own plug-ins: 
 
 ```TypeScript
 example of handler here
