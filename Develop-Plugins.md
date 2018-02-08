@@ -3,18 +3,17 @@ You can develop plug-ins for an application that is built on the Imperative CLI 
 * [Coding Your Plug-in] 
 * [Get Started with the Sample Plugin]
 
-test
 
 **Notes:** 
 * We recommend that you develop plug-ins in TypeScript. The Imperative CLI Framework and the code examples we provide are written in TypeScript. Alternatively, you can develop plug-ins in JavaScript. Regardless of the language you develop with, the architecture you define must be robust and plug-ins must be well structured.
 
 * Every plug-in installed in an Imperative CLI Framework application increases the load time of the application. Consider the size and complexity of your plug-ins during development to minimize load times.
 
-## The Plugin Management Facility (PMF)
+# The Plugin Management Facility (PMF)
 
 The Plugin Management Facility (PMF) is the mechanism that Imperative CLI Framework uses to maintain and validate plug-ins in an application. Understand this mechanism before you develop Imperative CLI Framework plug-ins. 
 
-### How Plug-in Validation Works
+## How Plug-in Validation Works
 When a user installs an Imperative CLI Framework plug-in to an application (see [Manage Plugins]), the PMF registers the plug-in in a file named `plugins.json`. The PMF processes the file and performs validation every time a user issues a command (which initializes the CLI) in the application. 
 
 During validation, the PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or with other plug-ins. The PMF presents error messages during validation when a plug-in does not integrate with existing functionality. 
@@ -23,13 +22,13 @@ To avoid conflicts during plug-in validation, review the requirements listed in 
 
 **Important!** The PMF does NOT validate the plug-in during installation with the `cli plugin install` command. You must manually validate a plug-in after installation to ensure that it integrates with the application. 
 
-### How to Validate your Plug-in Manually 
+## How to Validate your Plug-in Manually 
 After you install a plug-in to a CLI application, we recommend that you issue the following command to run validation against your plug-in:
 `cli plugin validate pluginName`
 
 The command response provides you with details or error messages about how your plug-in integrates with the application. To avoid conflicts during plug-in validation, meet the requirements listed in Plug-in Code Structure.
 
-## Required Structural Interface for a Plug-in
+# Required Structural Interface for a Plug-in
 
 The PMF (located in [IPluginMain.ts](https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/plugins/src/doc/IPluginMain.ts)) enforces the following interface requirements on every plug-in:
 
@@ -93,7 +92,7 @@ export interface IPluginRequire {
 }
 ```
 
-## Coding Your Plug-in
+# Coding Your Plug-in
 
 The following files are required for your plug-in to function:
 
@@ -101,29 +100,29 @@ The following files are required for your plug-in to function:
 
 * `handler.ts` - A Typescript file that enables the functionality for each command in your plug-in.
 
-### Develop a Plug-in Package
+## Develop a Plug-in Package
 
 Review the following elements of `package.json` to understand the required code structure: 
 
-#### Define the Plug-in:
+### Define the Plug-in:
 * `name`
 * `version`
 * `description`
 * `main`
 
-#### Define Command Groups:
+### Define Command Groups:
 * `name`
 * `rootCommandDescription`
 * `pluginBaseCliVersion`
 * `pluginHealthCheck`
 
-#### Define Commands, Actions, and Options:
+### Define Commands, Actions, and Options:
 * `healthCheck` - This method returns a Boolean status that shows the health-check status of the plugin.
 
-#### Define other plug-in properties:
+### Define other plug-in properties:
 * `configurationModule` - 
 
-#### Example of Plug-in Package (JSON)
+### Example of Plug-in Package (JSON)
 
 The following code example shows a basic sample plug-in in JSON format. The example includes the required pieces of code that we listed under [Code Requirements](#Code-Requirements). Use this example as reference when creating your own plug-ins:
 
@@ -161,12 +160,12 @@ The following code example shows a basic sample plug-in in JSON format. The exam
 
 **Note:** A plug-in cannot introduce command groups that already exist in the base CLI or other installed plug-ins.
 
-### Develop a Plug-in Handler 
+## Develop a Plug-in Handler 
 
 Review the following about handler.ts files to understand the required code structure: 
 
 
-#### Example Plug-in Handler (TypeScript)
+### Example Plug-in Handler (TypeScript)
 The following code example shows a basic sample plug-in handler written in TypeScript. Use this example as reference when creating your own plug-ins: 
 
 ```TypeScript
