@@ -31,7 +31,7 @@ Imperative CLI Framework processes plug-ins in the following way when a user iss
 ## How to Validate a Plug-in Manually
 
 After you install a plug-in to a CLI application, we recommend that you issue the following command to run validation against the plug-in: 
-`cli plugin install [plugin...] [--registry <registry>] [--file <config>]`
+`cli plugin validate`
 
 The command response provides you with details or error messages about how a plug-in integrates with the application.
 
