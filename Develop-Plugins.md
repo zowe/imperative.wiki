@@ -1,4 +1,4 @@
-You can develop plug-ins for an application that is built on the Imperative CLI Framework to add new functionality. Plug-ins add functionality to a CLI app in the form of new command groups, commands, actions, objects, and options. We provide  best practices and examples in this section to help you start developing plug-ins:
+You can develop plug-ins for an application that is built on the Imperative CLI Framework to add new functionality. Plug-ins add functionality to a CLI application in the form of new command groups, commands, actions, objects, and options. We provide best practices and examples in this section to help you start developing plug-ins:
 * [The Plugin Management Facility (PMF)]
 * [Plugin Code Structure]
 * [Get Started with the Sample Plugin]
@@ -11,16 +11,23 @@ You can develop plug-ins for an application that is built on the Imperative CLI 
 
 ## The Plugin Management Facility (PMF)
 
-The Plugin Management Facility (PMF) is the mechanism that Imperative CLI Framework uses to maintain and validate plug-ins in an application.
+The Plugin Management Facility (PMF) is the mechanism that Imperative CLI Framework uses to maintain and validate plug-ins in an application. It is important to understand this mechanism before you develop Imperative CLI Framework plug-ins. 
 
-### Plug-in Validation
+### How Plug-in Validation Works
+When a user installs an Imperative CLI Framework plug-in to an application (see [Manage Plugins]), the PMF registers the plug-in in a file named `plugins.json`. The PMF processes the `plugins.json` file and performs validation every time a user issues a command (which initializes the CLI) in the application. 
 
-When a user installs an Imperative CLI Framework plug-in to an application (see [Manage Plugins]), the PMF registers the plug-in in a file named `plugins.json`. The PMF processes the `plugins.json` file every time a user issues a command (which initializes the CLI) in the application. During plug-in installation and CLI initialization, the PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or other plug-ins. The PMF presents error messages during installation and records errors during initialization if a plug-in does not integrate with existing functionality.
+When the CLI is initialized, the PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or with other plug-ins. The PMF presents error messages during validation when a plug-in does not integrate with existing functionality. 
 
 To avoid conflicts during plug-in validation, review the requirements 
 
 
-### Required Structural Interface for a Plug-in
+### How to Validate your Plug-in Manually 
+After you install a plug-in to a CLI application, we recommend that you issue the following command to run validation against your plug-in:
+`cli plugin validate pluginName`
+
+The command response provides you with details or error messages about how your plug-in integrates with the application. To avoid conflicts during plug-in validation, meet the requirements listed in Plug-in Code Structure.
+
+## Required Structural Interface for a Plug-in
 
 The PMF (located in [IPluginMain.ts](https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/plugins/src/doc/IPluginMain.ts)) enforces the following interface requirements on every plug-in:
 
@@ -86,7 +93,9 @@ export interface IPluginRequire {
 
 ## Plug-in Code Structure and Requirements
 
-Before you begin development, review the basic code structure of an Imperative CLI Framework plug-in. Take care that your code follows a well defined structure so that the plug-in does not interfere with existing CLI functionality. 
+## Develop a Plug-in Command Tree
+
+You develop your plug-in in a file named `package.json` so that the PMF can identify your plug-in. When a user installs your plug-in, the commands you define are loaded into `plugins.json` in the application.
 
 The following are required in your plug-in code:
 * A package.json file that defines your plug-in.
@@ -149,11 +158,11 @@ example of handler here
 ```
 
 # Get Started with the Sample Plug-in
-We provide a sample plug-in that you can use as a starting point for developing your own plug-ins. Refer to the README.md in the Sample Plugin GitHub repository for more information on how to build the sample plug-in and install it to a CLI application:
+We provide a **sample plug-in** that you can use as a starting point for developing your own plug-ins. See the README.md file in the Sample Plugin GitHub repository for more information on how to build the sample plug-in and install it to a CLI application:
 
 * [Sample Plug-in GitHub Repository](https://github-isl-01.ca.com/brightside/imperative-plugins)
 
-We also provide a sample CLI application that you can use to test that your plug-ins work with a basic Imperative CLI Framework application. Refer to the README.md in the Sample CLI GitHub repository for more information:
+We also provide a **sample CLI application** that you can use to test that your plug-ins work with a basic Imperative CLI Framework application. See the README.md file in the Sample CLI GitHub repository for more information:
 
 * [Sample CLI Application GitHub Repository](https://github-isl-01.ca.com/brightside/imperative-sample)
 

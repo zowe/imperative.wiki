@@ -8,13 +8,15 @@ The Plugin Management Facility (PMF) maintains plug-ins in a command line interf
 
 You can use commands in the [plugin command group] to interact with the PMF, if the PMF is enabled.
 
-## Plugins JSON File
+## Plugins.JSON 
 
-Plugins.json is the file that Imperative CLI Framework uses to manage and load installed plug-ins. You use the commands in the [plugin command group] to manage this file through the PMF.
+`Plugins.json` is the file that Imperative CLI Framework uses to manage and load installed plug-ins. Every plug-in has a `package.json` file that contains the code structure of the plug-in. 
+
+You use the commands in the [plugin command group] to instruct the PMF to install the contents of `package.json` into `plugins.json`.
 
 ## Plug-in Lifecycle
 
-Imperative CLI Framework processes plug-ins in the following way:
+Imperative CLI Framework processes plug-ins in the following way when a user issues a command:
 
 1. You invoke the CLI through the command line by typing  `cli <command>`.     
 ***Note:** For the remainder of this document, assume that the you invoke the base CLI by entering `cli` at the command line.*
@@ -22,7 +24,15 @@ Imperative CLI Framework processes plug-ins in the following way:
 3. The Imperative CLI Framework adds the [plugin command group] to the CLI.
 4. The Imperative CLI Framework retrieves a list of installed plug-ins from the [plugin.json file] in the configuration directory of the base CLI. If no plug-ins are installed, the process skips to the last step.
 5. The Imperative CLI Framework reads each plug-in found in the JSON file.
-6. The CLI parses the commands and executes handlers. 
+6. The CLI parses the commands and executes handlers and performs validation on the plug-in.
+
+**Important!** Validation does NOT occur when you run a `cli plugin install` command to install the plug-in. You must validate your plug-in manually after an install to ensure that it integrates with a CLI.
+
+## How to Validate a Plug-in Manually
+
+After you install a plug-in to a CLI application, we recommend that you issue the following command to run validation against the plug-in: `cli plugin validate pluginName`
+
+The command response provides you with details or error messages about how a plug-in integrates with the application.
 
 ## Plugin Command Group
 
