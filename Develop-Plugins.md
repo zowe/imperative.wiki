@@ -3,7 +3,6 @@ You can develop plug-ins for an application that is built on the Imperative CLI 
 * [Coding Your Plug-in] 
 * [Get Started with the Sample Plugin]
 
-
 **Notes:** 
 * We recommend that you develop plug-ins in TypeScript. The Imperative CLI Framework and the code examples we provide are written in TypeScript. Alternatively, you can develop plug-ins in JavaScript. Regardless of the language you develop with, the architecture you define must be robust and plug-ins must be well structured.
 
@@ -18,16 +17,16 @@ The Plugin Management Facility (PMF) is the mechanism that Imperative CLI Framew
 To avoid conflicts during plug-in validation, understand how validation works and review the requirements listed in [Plugin](#Plug-in-Code-Structure-and-Requirements).
 
 1. A user runs a `cli plugin install ` command to install the plug-in to an application.
-2. The PMF registers the plug-in in plugins.json.
+2. The PMF registers the plug-in in `plugins.json`.
 3. A user issues a command from the command line that initializes the application.
 4. The PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or with other plug-ins. The PMF The PMF presents error messages during validation when a plug-in does not integrate with existing functionality. 
 
 
-**Important!** The PMF does NOT validate the plug-in during installation with the `cli plugin install` command. You must manually validate a plug-in after installation to ensure that it integrates with the application. 
+**Important!** The PMF does NOT validate the plug-in during installation with the `cli plugin install <pluginName>` command. You must manually validate a plug-in after installation to ensure that it integrates with the application. 
 
 ## How to Validate your Plug-in Manually 
 After you install a plug-in to a CLI application, we recommend that you issue the following command to run validation against your plug-in:
-`cli plugin validate pluginName`
+`cli plugin validate <pluginName>`
 
 The command response provides you with details or error messages about how your plug-in integrates with the application. 
 
@@ -38,6 +37,8 @@ The following files are required for your plug-in to function:
 * `package.json` - The JSON file that defines your plug-in. When a user installs your plug-in, the PMF loads the contents of this file into `plugins.json` in the application.
 
 * `handler.ts` - A Typescript file that enables the functionality for each command in your plug-in.
+
+* What else?
 
 ## Develop a Plug-in Package
 
