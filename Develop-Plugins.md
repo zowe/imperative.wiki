@@ -4,7 +4,10 @@ You can develop plug-ins for an application that is built on the Imperative CLI 
 * [Get Started with the Sample Plugin]
 
 
-***Note:** We recommend that you develop plug-ins in TypeScript. The Imperative CLI Framework and the code examples we provide are written in TypeScript. Alternatively, you can develop plug-ins in JavaScript. Regardless of the language you develop with, the architecture you define must be robust and plug-ins must be well structured.*
+**Notes:** 
+* We recommend that you develop plug-ins in TypeScript. The Imperative CLI Framework and the code examples we provide are written in TypeScript. Alternatively, you can develop plug-ins in JavaScript. Regardless of the language you develop with, the architecture you define must be robust and plug-ins must be well structured.*
+
+* Every plug-in installed in an Imperative CLI Framework application increases the load time of the application. Consider the size and complexity of your plug-ins during development to minimize load times.*
 
 ## The Plugin Management Facility (PMF)
 
@@ -14,11 +17,8 @@ The Plugin Management Facility (PMF) is the mechanism that Imperative CLI Framew
 
 When a user installs an Imperative CLI Framework plug-in to an application (see [Manage Plugins]), the PMF registers the plug-in in a file named `plugins.json`. The PMF processes the `plugins.json` file every time a user issues a command (which initializes the CLI) in the application. During plug-in installation and CLI initialization, the PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or other plug-ins. The PMF presents error messages during installation and records errors during initialization if a plug-in does not integrate with existing functionality.
 
-To avoid conflicts during plug-in validation, ensure that your plug-in meets the following requirements:
-- The name of the plug-in command groups do not conflict with existing command group names in the application.
-- The plug-in has a class named `Main`.
-- The plug-in commands have a `description` property.
-- The plug-in commands have a `handler` property.
+To avoid conflicts during plug-in validation, review the requirements 
+
 
 ### Required Structural Interface for a Plug-in
 
@@ -84,86 +84,70 @@ export interface IPluginRequire {
 }
 ```
 
-## Plug-in Code Structure
+## Plug-in Code Structure and Requirements
 
 Before you begin development, review the basic code structure of an Imperative CLI Framework plug-in. Take care that your code follows a well defined structure so that the plug-in does not interfere with existing CLI functionality. 
 
-***Note:** Every plug-in installed in an Imperative CLI Framework application increases the load time of the application. Consider the size and complexity of your plug-ins during development to minimize load times.*
-
-### Code Requirements
 The following are required in your plug-in code:
+* A package.json file that defines your plug-in.
+* A command handler (Typescript) file that enables the functionality for each command.
 
-* A class named `Main` that implements `IPluginMain`.
+### Develop a Plug-in Package 
 
-* A method named `init`. This method returns a JSON definition object containing the plugin command-tree structure. The init function must return an array of command group definitions, representing the set of groups and commands that the plugin provides. 
-
+Package.json contains 
+* name
+* version
+* description
+* main
 * A method named `healthCheck`. This method returns a Boolean status that shows the health-check status of the plugin. 
 
+#### Example of Plug-in Package (JSON)
 
-### Example Plugin (TypeScript)
+The following code example shows a basic sample plug-in in JSON format. The example includes the required pieces of code that we listed under [Code Requirements](#Code-Requirements). Use this example as reference when creating your own plug-ins:
 
-The following code example shows a basic sample plug-in written in TypeScript. The example includes the required pieces of code that we listed under Code Requirements. Use this example as reference when creating your own plug-ins:
-
-```TypeScript
-import { SamplePlugin } from './sample-plugin';
-import { IPluginMain, ICommandDefinition } from 'imperative-cli';
-import chalk from 'chalk';
-import {join} from "path";
-
-export class Main implements IPluginMain {
-  constructor(){
-    console.log(chalk.magentaBright('Constructed the test-plugin'));
-  }
-
-  // what version of our base CLI does this plugin require?
-  readonly compatibleBaseCliVersion = "^1.0.0";
-
-  /**
-   * This function is required by the IPluginMain interface for plugin created for CLI built on top of the Imperative framework.
-   * Init function is automatically being called when plugin is installed.
-   * @return {IcommandDefinition[]} array of command definitions to be added to the command group in the CLI.
-   */
-  init(): ICommandDefinition[] {
-    console.log("test plugin init")
-
-    let cmdDefs: ICommandDefinition[] = new Array();
-    cmdDefs.push(SamplePlugin.instance.commandDefinition);
-
-    return cmdDefs;
-  }
-
-  /**
-   * This is a method that is expected to be implemented by the main program. Used to check the health of a plugin. If
-   * the health of your plugin is bad, please throw an error instead of returning false.
-   * @returns {boolean}
-   */
-  healthCheck(){
-    // throw new Error('Broken');
-    return true;
-  }
+```JSON
+{
+    "name": "imperative-sample-plugin",
+    "version": "1.0.1",
+    "description": "Some description",
+    "main": "lib/index.js",
+    "imperative": {
+        "name": "PluginGroupName",
+        "rootCommandDescription": "Plugin commands to do great things",
+        "pluginBaseCliVersion": "^1.0.0",
+        "pluginHealthCheck": "./lib/sample-plugin/healthCheck",
+        "definitions": [
+            {
+                "name": "foo",
+                "type": "command",
+                "description": "dummy foo command",
+                "handler": "./lib/sample-plugin/cmd/foo/foo.handler"
+            },
+            {
+                "name": "bar",
+                "type": "command",
+                "description": "dummy bar command",
+                "handler": "./lib/sample-plugin/cmd/bar/bar.handler"
+            }
+        ],
+        "configurationModule": "lib/imperative/configuration.js",
+        ... other imperative properties ...
+    },
+    ... other NPM properties ...
 }
 ```
 
-***Note:** The `init` function of a plug-in defines the commands and groups that the plug-in adds to an application. A plug-in cannot introduce command groups that already exist in the base CLI or other installed plug-ins.*
+**Note:** A plug-in cannot introduce command groups that already exist in the base CLI or other installed plug-ins.*
 
-### Example Command Definitions (TypeScript)
-The following code example shows command definitions for a new command in a plug-in. You must define a `name`, `type`, `description`, and `handler` for each new command:
+### Develop a Plug-in Handler 
+
+#### Example Plug-in Handler (TypeScript)
+The following code example shows a basic sample plug-in handler written in TypeScript The example includes the required pieces of code that we listed under [Code Requirements](#Code-Requirements). Use this example as reference when creating your own plug-ins: 
 
 ```TypeScript
-import {ICommandDefinition} from "imperative-cli";
-import {join} from "path";
+example of handler here
+```
 
-/**
- * This file contains the command definition of the 'bar' command 
- * for 'sample-plugin' plugin.
- */
-export const barDefinition: ICommandDefinition = {
-  name: "bar",
-  type: "command",
-  description: "dummy bar command",
-  handler: join(__dirname, "bar.handler")
-};
-``` 
 # Get Started with the Sample Plug-in
 We provide a sample plug-in that you can use as a starting point for developing your own plug-ins. Refer to the README.md in the Sample Plugin GitHub repository for more information on how to build the sample plug-in and install it to a CLI application:
 
