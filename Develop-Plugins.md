@@ -14,7 +14,7 @@ The Plugin Management Facility (PMF) is the mechanism that Imperative CLI Framew
 
 ## How Plug-in Validation Works
 
-To avoid conflicts during plug-in validation, understand how validation works and review the requirements listed in [Plugin](#Plug-in-Code-Structure-and-Requirements).
+To avoid conflicts during plug-in validation, understand how validation works and review the requirements listed in [Coding Your Plug-in](#coding-your-plug-in).
 
 1. A user runs a `cli plugin install ` command to install the plug-in to an application.
 2. The PMF registers the plug-in in `plugins.json`.
