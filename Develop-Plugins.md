@@ -1,6 +1,6 @@
 You can develop plug-ins for an application that is built on the Imperative CLI Framework to add new functionality. Plug-ins add functionality to a CLI application in the form of new command groups, commands, actions, objects, and options. We provide best practices and examples in this section to help you start developing plug-ins:
 * [The Plugin Management Facility (PMF)]
-* [Plugin Code Structure]
+* [Coding Your Plug-in]
 * [Get Started with the Sample Plugin]
 
 **Notes:** 
@@ -93,31 +93,33 @@ export interface IPluginRequire {
 
 ## Coding Your Plug-in
 
-The following files are required for your plug-in:
+The following files are required for your plug-in to function:
 
-* A `package.json` file that defines your plug-in. You develop your plug-in command tree in in this file so that the PMF can identify your plug-in. When a user installs your plug-in, the contents of this file are loaded into `plugins.json` in the application.
+* `package.json` - The JSON file that defines your plug-in. When a user installs your plug-in, the PMF loads the contents of this file into `plugins.json` in the application.
 
-* A command `handler.ts` (Typescript) file that enables the functionality for each command in your plug-in.
+* `handler.ts` - A Typescript file that enables the functionality for each command in your plug-in.
 
 ### Develop a Plug-in Package
 
-Review the following about package.json to understand the required code structure: 
+Review the following elements of `package.json` to understand the required code structure: 
 
-**Describe your Plug-in**:
-* name
-* version
-* description
-* main
+#### Define the Plug-in:
+* `name`
+* `version`
+* `description`
+* `main`
 
-**Describe your command groups:**
-* name
-* rootCommandDescription
-* pluginBaseCliVersion
-* pluginHealthCheck
+#### Define Command Groups:
+* `name`
+* `rootCommandDescription`
+* `pluginBaseCliVersion`
+* `pluginHealthCheck`
 
+#### Define Commands, Actions, and Options:
+* `healthCheck` - This method returns a Boolean status that shows the health-check status of the plugin.
 
-**Describe your commands, actions, and options:**
-* A method named `healthCheck`. This method returns a Boolean status that shows the health-check status of the plugin. 
+#### Define other plug-in properties:
+* `configurationModule` - 
 
 #### Example of Plug-in Package (JSON)
 
@@ -181,5 +183,6 @@ We also provide a **sample CLI application** that you can use to test that your 
 
 [The Plugin Management Facility (PMF)]: #The-Plugin-Management-Facility-(PMF)
 [Plugin Code Structure]: #Plug-in-Code-Structure
+[Coding Your Plug-in]: #Coding-Your-Plug-in
 [Get Started with the Sample Plugin]: #Get-Started-with-the-Sample-Plug-in
 [Manage Plugins]: https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Manage-Plugins
