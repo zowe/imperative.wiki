@@ -1,7 +1,9 @@
 You can develop plug-ins for an application that is built on the Imperative CLI Framework to add new functionality. Plug-ins add functionality to a CLI application in the form of new command groups, commands, actions, objects, and options. We provide best practices and examples in this section to help you start developing plug-ins:
 * [The Plugin Management Facility (PMF)]
-* [Coding Your Plug-in]
+* [Coding Your Plug-in] 
 * [Get Started with the Sample Plugin]
+
+test
 
 **Notes:** 
 * We recommend that you develop plug-ins in TypeScript. The Imperative CLI Framework and the code examples we provide are written in TypeScript. Alternatively, you can develop plug-ins in JavaScript. Regardless of the language you develop with, the architecture you define must be robust and plug-ins must be well structured.
