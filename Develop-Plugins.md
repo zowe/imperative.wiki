@@ -46,7 +46,7 @@ Review the following elements of `package.json` to understand the required code 
 
 ### Example of Plug-in Package (JSON)
 
-The following code example shows a basic sample plug-in in JSON format. Use this example as reference when creating your own plug-ins:
+The following code example shows a basic sample `package.json`. Use this example as reference when creating your own plug-ins:
 
 ```JSON
 {
@@ -90,8 +90,8 @@ A plug-in requires the following code to define the Node Package Manager (NPM) p
 See LINK TO NPM DOC for more information about these parameters. 
 
 ### Define Command Groups:
-* `name` - define this
-* `rootCommandDescription` - define this
+* `name` - The name of a new command group.
+* `rootCommandDescription` - A description of the command group. 
 * `pluginBaseCliVersion` - define this
 * `pluginHealthCheck` - define this
 

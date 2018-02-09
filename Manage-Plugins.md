@@ -14,19 +14,16 @@ You can use commands in the [plugin command group] to interact with the PMF, if 
 
 You use the commands in the [plugin command group] to instruct the PMF to install the contents of `package.json` into `plugins.json`.
 
-## Plug-in Lifecycle
+## How Plug-in Validation Works
 
-Imperative CLI Framework processes plug-ins in the following way when a user issues a command:
+Before you install a plug-in, understand how the PMF verifies that the plug-in integrates with the application. 
 
-1. You invoke the CLI through the command line by typing  `cli <command>`.     
-***Note:** For the remainder of this document, assume that the you invoke the base CLI by entering `cli` at the command line.*
-2. The base application is initialized with a [plugin.json file]. If your CLI does not have plug-ins enabled, the process skips to the last step.
-3. The Imperative CLI Framework adds the [plugin command group] to the CLI.
-4. The Imperative CLI Framework retrieves a list of installed plug-ins from the [plugin.json file] in the configuration directory of the base CLI. If no plug-ins are installed, the process skips to the last step.
-5. The Imperative CLI Framework reads each plug-in found in the JSON file.
-6. The CLI parses the commands and executes handlers and performs validation on the plug-in.
+1. You issue a `cli plugin install ` command to install the plug-in to an application.
+2. The PMF registers the plug-in in `plugins.json`.
+3. A user issues a command from the command line that initializes the application.
+4. The PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or with other plug-ins. The PMF The PMF presents error messages during validation when a plug-in does not integrate with existing functionality. 
 
-**Important!** Validation does NOT occur when you run a `cli plugin install` command to install the plug-in. You must validate your plug-in manually after an install to ensure that it integrates with a CLI.
+**Important!** The PMF does NOT validate the plug-in during installation with the `cli plugin install <pluginName>` command. You must manually validate a plug-in after installation to ensure that it integrates with the application. 
 
 ## How to Validate a Plug-in Manually
 
@@ -48,7 +45,6 @@ cli plugin <command>
 ```
 
 ### Plugin Group Commands
-
 
 The plugin group contains the following commands for managing the installed CLI plug-ins:
 - `install` - Installs plug-ins.
