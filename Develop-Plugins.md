@@ -1,7 +1,7 @@
-You can develop plug-ins for an application that is built on the Imperative CLI Framework to add new functionality. Plug-ins add functionality to a CLI application in the form of new command groups, commands, actions, objects, and options. We provide best practices and examples in this section to help you start developing plug-ins:
+We provide best practices and examples in this section to help you start developing plug-ins:
 * [The Plugin Management Facility (PMF)]
 * [Coding Your Plug-in] 
-* [Get Started with the Sample Plugin]
+* [Get Started with the Sample Plug-in](#get-started-with-the-sample-plug-in)
 
 **Notes:** 
 * We recommend that you develop plug-ins in TypeScript. Alternatively, you can develop plug-ins in JavaScript. Regardless of the language you develop with, the architecture you define must be robust and plug-ins must be well structured.
@@ -81,23 +81,28 @@ The following code example shows a basic sample `package.json`. Use this example
 ```
 ### Define the Plug-in NPM Package:
 
-A plug-in requires the following code to define the Node Package Manager (NPM) package:
+A plug-in requires the following parameters to define the Node Package Manager (NPM) package:
 * `name`
 * `version`
 * `description`
 * `main`
 
-See LINK TO NPM DOC for more information about these parameters. 
+See [NPM documentation on package.json](https://docs.npmjs.com/files/package.json) for more information about these parameters. 
 
 ### Define Command Groups:
+A plug-in requires the following parameters to define the command group:
+
 * `name` - The name of a new command group.
-* `rootCommandDescription` - A description of the command group. 
-* `pluginBaseCliVersion` - define this
-* `pluginHealthCheck` - define this
+* `rootCommandDescription` - A description of the command group for use in auto-generated help text.
+* `pluginBaseCliVersion` - The version of the CLI application that your plug-in is compatible with.
+* `pluginHealthCheck` - The URI of the health check file for the command group. 
 
 ### Define Commands, Actions, and Options:
-
-* `healthCheck` - This method returns a Boolean status that shows the health-check status of the plugin.
+A plug-in requires the following parameters to define a command, action, or option:
+* `name`
+* `type`
+* `description`
+* `handler`
 
 ### Define Other NPM Properties:
 * `configurationModule` - define this
