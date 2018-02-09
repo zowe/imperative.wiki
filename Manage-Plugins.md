@@ -2,19 +2,19 @@ This document explains how to install, configure, and manage plug-ins for an app
 
 Your CLI application must have plug-ins enabled at the time of initialization if you want to install, configure, and manage plugins with the commands in this section. For more information about how a CLI developer can enable or disable plug-ins, see [Enable Plug-ins].
 
-## Plugin Management Facility (PMF)
+# Plugin Management Facility (PMF)
 
 The Plugin Management Facility (PMF) maintains plug-ins in a command line interface (CLI) implemented under Imperative CLI Framework. The developer of your CLI application must enable the PMF.
 
 You can use commands in the [plugin command group] to interact with the PMF, if the PMF is enabled.
 
-## Plugins.JSON 
+# Plugins.JSON 
 
 `Plugins.json` is the file that Imperative CLI Framework uses to manage and load installed plug-ins. Every plug-in has a `package.json` file that contains the code structure of the plug-in. 
 
 You use the commands in the [plugin command group] to instruct the PMF to install the contents of `package.json` into `plugins.json`.
 
-## How Plug-in Validation Works
+# How Plug-in Validation Works
 
 Before you install a plug-in, understand how the PMF verifies that the plug-in integrates with the application. 
 
@@ -32,7 +32,7 @@ After you install a plug-in to a CLI application, we recommend that you issue th
 
 The command response provides you with details or error messages about how a plug-in integrates with the application.
 
-## Plugin Command Group
+# Plugin Command Group
 
 When your CLI has plug-ins enabled, a command group named `plugin` is added to the base CLI by the Imperative CLI Framework. The purpose of the plugin command group is to allow you to manage plug-in packages for your application. 
 
@@ -44,7 +44,7 @@ The following is syntax is the format of a command in the plugin command group:
 cli plugin <command>
 ```
 
-### Plugin Group Commands
+## Plugin Group Commands
 
 The plugin group contains the following commands for managing the installed CLI plug-ins:
 - `install` - Installs plug-ins.
@@ -61,13 +61,13 @@ Additional Commands:
 - `add` - Scans the node_modules for a pre-installed plug-in.
 - `clean` - Removes all plug-in related items.
 
-#### Install Command
+### Install Command
 
 The `install` command allows you to install new plug-ins to a base application. After a successful installation, the plugins.json file contains the new plug-in.
 
 A plug-in is a Node Package Manager (npm) package, but it can be stored in npm, in a different registry, or in a folder on your PC.
 
-##### Install Command Usage
+#### Install Command Usage
 
 The `install` command has the following syntax:
 ```commandline
