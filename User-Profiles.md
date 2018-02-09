@@ -2,7 +2,7 @@ Imperative CLI Framework contains a user profile mechanism that lets your CLI ap
 
 You can implement one or more profile types in the CLIs that you develop with Imperative CLI Framework. When you add plug-ins to your CLI, the plug-ins can also introduce additional profile types to your CLI.
 
-* [The Profile Mechanism](#The_Profile_Mechanism)
+* [The Profile Mechanism](#the_profile_mechanism)
 * [Configure Profiles](#Configure_Profiles)
 * [Configure Commands to Use Profiles](#Configure_Commands_to_Use_Profiles)
 * [Configure Command Groups to Use Profiles](#Configure_Command_Groups_to_Use_Profiles)
