@@ -4,7 +4,7 @@ You can develop plug-ins for an application that is built on the Imperative CLI 
 * [Get Started with the Sample Plugin]
 
 **Notes:** 
-* We recommend that you develop plug-ins in TypeScript. The Imperative CLI Framework and the code examples we provide are written in TypeScript. Alternatively, you can develop plug-ins in JavaScript. Regardless of the language you develop with, the architecture you define must be robust and plug-ins must be well structured.
+* We recommend that you develop plug-ins in TypeScript. Alternatively, you can develop plug-ins in JavaScript. Regardless of the language you develop with, the architecture you define must be robust and plug-ins must be well structured.
 
 * Every plug-in installed in an Imperative CLI Framework application increases the load time of the application. Consider the size and complexity of your plug-ins during development to minimize load times.
 
@@ -36,7 +36,7 @@ The following files are required for your plug-in to function:
 
 * `package.json` - The JSON file that defines your plug-in. When a user installs your plug-in, the PMF loads the contents of this file into `plugins.json` in the application.
 
-* `handler.ts` - A Typescript file that enables the functionality for each command in your plug-in.
+* `handler.ts` - A TypeScript file that enables the functionality for each command in your plug-in.
 
 * What else?
 
