@@ -8,27 +8,28 @@ When you initialize a CLI application, you set a parameter to enable or disable 
 
 # Enable the Plugin Management Facility (PMF)
 
-The PMF is enabled by default in the `allowPlugins` parameter. You can choose to disable the PMF completely when you do not want to allow plugins in your CLI. If you set `allowPlugins` to false, the PMF is not initialized. 
+The PMF is enabled by default in the `allowPlugins` parameter in the ImperativeConfig.ts [configuration.ts]  file. 
 
-The following code example illustrates how to disable plug-ins:
+You can choose to disable the PMF completely when you do not want to allow plugins in your CLI. If you set `allowPlugins` to false, the PMF is not initialized. 
+
+[configuration.ts] 
+The following example illustrates how to disable plug-ins in :
 
 ```TypeScript
-import { Imperative } from 'imperative-cli';
+import {ICommandDefinition} from "../../../cmd";
+import {IImperativeProfileConfig} from "./IImperativeProfileConfig";
+import {IImperativeLogsConfig} from "./IImperativeLogsConfig";
 
-try {
-    await Imperative.init({
-        definitions: [],
-        name: 'cli',
-
-        // allowPlugins is the parameter that turns the PMF on or off.
-        // In this scenario, the PMF is completely disabled.
-        // Omitting this parameter is the same as specifying allowPlugins: true
-        allowPlugins: false
-    });
-
-    // Other code...
-} catch (e: Error) {
-    // Handle error
-}
+/**
+ * All of the configuration required to set up your Imperative CLI app
+ */
+export interface IImperativeConfig {
+    /**
+     * Boolean flag control wheather plugins are enable or disable.
+     * This option is assumed to be true by default.
+     */
+    allowPlugins?: boolean;
 ```
 [Plugin Command Group]: https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Manage-Plugins
+
+[configurationts file in the sample CLI]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/DE343673-PluginInitSecurity/packages/imperative/src/doc/IImperativeConfig.ts
