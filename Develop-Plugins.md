@@ -1,7 +1,7 @@
 We provide best practices and examples in this section to help you start developing plug-ins:
-* [The Plugin Management Facility (PMF)]
-* [Coding Your Plug-in] 
-* [Get Started with the Sample Plug-in](#get-started-with-the-sample-plug-in)
+- [The Plugin Management Facility (PMF)]
+- [Coding Your Plug-in] 
+- [Get Started with the Sample Plug-in](#get-started-with-the-sample-plug-in)
 
 **Notes:** 
 * We recommend that you develop plug-ins in TypeScript. Alternatively, you can develop plug-ins in JavaScript. Regardless of the language you develop with, the architecture you define must be robust and plug-ins must be well structured.
