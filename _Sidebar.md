@@ -10,6 +10,6 @@
   * [REST Client](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/REST-Client)
   * [Progress Bars](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Progress-Bars)
 * [Plugins](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Plugins)
-  * [Enable Plug-ins](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Enable-Plugins)
+  * [Enable](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Enable-Plugins)
   * [Manage](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Manage-Plugins)
   * [Develop](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Develop-Plugins)
