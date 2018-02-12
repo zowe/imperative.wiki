@@ -5,7 +5,7 @@ You can implement one or more profile types in an application that you develop w
 - [The Profile Mechanism](#the-profile-mechanism)
     - [Secure Credential Storage](#secure-credential-storage)
         - [keytar Keychain Manager](#keytar-keychain-manager)
-        - [Implement a Custom Secure Credential Store](#implement-a-custom-secure-credential-store)
+        - [Implement a Custom Secure Credential Manager](#implement-a-custom-secure-credential-manager)
 - [Configure Profiles](#configure-profiles)
 - [Configure Commands to Use Profiles](#configure-commands-to-use-profiles)
 - [Configure Command Groups to Use Profiles](#configure-command-groups-to-use-profiles)
@@ -25,7 +25,7 @@ Applications based on Imperative CLI Framework can manage sensitive data, such a
 
 ### keytar Keychain Manager
 
-Imperative CLI Framework uses the keytar Node module to manage sensitive data in your application. Ensure that keytar meets standards for security at your site:
+Imperative CLI Framework uses the keytar Node module to manage sensitive data in your application. Ensure that keytar meets security standards for your organization:
 
 https://github.com/atom/node-keytar 
 
@@ -35,13 +35,22 @@ keytar is used to store data in the following situations:
 * something
 * brightside
 
-### Implement a Custom Secure Credential Store
+To implement keytar in your application, complete the following steps: 
+1. step 1
+2. step 2
+3. step 3 
 
-If keytar does not meet your security needs, you can implement a custom credential storage mechanism with the software of your choice.
+### Implement a Custom Secure Credential Manager
+
+If keytar does *not* meet the security requirements for your organization, implement a custom credential storage mechanism with the software of your choice.
 
 1. step 1
 2. step 2
 3. step 3
+
+What methods a class needs to implement?
+what are the methods used for? 
+How do you provide a security class?
 
 # Configure Profiles
 To include your profiles with your CLI implementation, configure your CLI document's `profiles` property.
