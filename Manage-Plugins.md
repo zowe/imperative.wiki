@@ -2,19 +2,24 @@ This section explains how to install, configure, and manage plug-ins for an appl
 
 Your CLI application must have plug-ins enabled at the time of initialization if you want to install, configure, and manage plugins with the commands in this section. For more information about how a CLI developer can enable or disable plug-ins, see [Enable Plug-ins].
 
+ - [Plugin Management Facility (PMF)](#plugin-management-facility-pmf)
+ - [Plugins.json File](#pluginsjson)
+ - [How Plug-in Validation Works]
+ - [Plugin Command Group]
+
 # Plugin Management Facility (PMF)
 
 The Plugin Management Facility (PMF) maintains plug-ins implemented under Imperative CLI Framework. The developer of your CLI application must enable the PMF.
 
 You can use commands in the [plugin command group] to interact with the PMF, if the PMF is enabled.
 
-# Plugins.JSON 
+## Plugins.json
 
 `Plugins.json` is the file that Imperative CLI Framework uses to manage and load installed plug-ins. Every plug-in has a `package.json` file that contains the code structure of the plug-in. 
 
 You use the commands in the [plugin command group] to instruct the PMF to install the contents of `package.json` into `plugins.json`.
 
-# How Plug-in Validation Works
+## How Plug-in Validation Works
 
 Before you install a plug-in, understand how the PMF verifies that the plug-in integrates with the application. 
 
@@ -47,10 +52,9 @@ cli plugin <command>
 ## Plugin Group Commands
 
 The plugin group contains the following commands for managing the installed CLI plug-ins:
-- `install` - Installs plug-ins.
-- `uninstall` - Uninstalls plug-ins.
-- `update`- Updates plug-ins.
-- `list` - Lists installed plug-ins.
+- [`install`](#install-command) - Installs plug-ins.
+- [`uninstall`](#uninstall-command) - Uninstalls plug-ins.
+- [`list`](#list-command) - Lists installed plug-ins.
 
 Additional Commands:
 - `health` - Prints the health of plug-in(s).
@@ -81,6 +85,24 @@ where:
 - `[--file <config>]` allows you to specify which configuration file to use. For example, you could share plug-ins with your team in a custom configuration file. The configuration file should be in the format of a `plugin.json` file.
     - If you use this parameter, you should not specify any plug-ins in the command.
     - If you do not use this parameter and you do not specify any plugins on the command line,  this parameter will default to the location of the original `plugins.json` file. This is useful if you want to restore your plug-ins after a re-install of the base CLI. 
+
+
+### Uninstall Command
+The `uninstall` command allows you to uninstall plug-ins from a base application. After a successful uninstall, the plugins.json file no longer contains the plug-in.
+
+#### Uninstall Command Usage
+The `uninstall` command has the following syntax:
+```commandline
+cli plugin uninstall [plugin...] [--registry <registry>] [--file <config>]
+```
+### List Command 
+The `list` command allows you to generate a list of plug-ins that are currently installed to the application.
+
+#### List Command Usage
+The `list` command has the following syntax:
+```commandline
+cli plugin list [plugin...] [--registry <registry>] [--file <config>]
+```
 
 [Config Group]: #config-group
 [Plugin Command Group]: #plugin-command-group
