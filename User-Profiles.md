@@ -4,6 +4,7 @@ You can implement one or more profile types in an application that you develop w
 
 - [The Profile Mechanism](#the-profile-mechanism)
     - [Secure Credential Storage](#secure-credential-storage)
+        - [keytar Keychain Manager](#keytar-keychain-manager)
         - [Implement a Custom Secure Credential Store](#implement-a-custom-secure-credential-store)
 - [Configure Profiles](#configure-profiles)
 - [Configure Commands to Use Profiles](#configure-commands-to-use-profiles)
@@ -20,14 +21,27 @@ The framework loads user profiles into the `profiles` management object. The obj
 
 ## Secure Credential Storage
 
-IN PROGRESS 
+Applications based on Imperative CLI Framework can manage sensitive data, such as user credentials for logon to mainframe applications. We provide a secure credential storage mechanism to ensure that user information is protected in your application. 
+
+### keytar Keychain Manager
+
+Imperative CLI Framework uses the keytar Node module to manage sensitive data in your application. Ensure that keytar meets standards for security at your site:
+
+https://github.com/atom/node-keytar 
+
+keytar is used to store data in the following situations:
+* A user creates a profile
+* something
+* something
+* brightside
 
 ### Implement a Custom Secure Credential Store
 
-* Discuss why securely storing profile data is important
-* Discuss how our security works
-* Add info about KeyTar and link to keytar repo/doc https://github.com/atom/node-keytar
-* Add procedure for how to override and use your own credential manager
+If keytar does not meet your security needs, you can implement a custom credential storage mechanism with the software of your choice.
+
+1. step 1
+2. step 2
+3. step 3
 
 # Configure Profiles
 To include your profiles with your CLI implementation, configure your CLI document's `profiles` property.
