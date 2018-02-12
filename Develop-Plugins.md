@@ -99,17 +99,16 @@ A plug-in requires the following parameters to define the command group:
 
 ### Define Commands, Actions, and Options:
 A plug-in requires the following parameters to define a command, action, or option:
-* `name`
-* `type`
-* `description`
-* `handler`
+* `name`- 
+* `type`- 
+* `description`-
+* `handler`-
 
 ### Define Other NPM Properties:
 * `configurationModule` - define this
 
 ## Develop a Plug-in Handler 
-Review the following about handler.ts files to understand the required code structure: 
-
+Review the following about `handler.ts` files to understand the required code structure: 
 
 ### Example Plug-in Handler (TypeScript)
 The following code example shows a basic sample plug-in handler written in TypeScript. Use this example as reference when creating your own plug-ins: 
