@@ -13,4 +13,3 @@
   * [Enable](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Enable-Plugins)
   * [Manage](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Manage-Plugins)
   * [Develop](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Develop-Plugins)
-* [Quickstart](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Quickstart)
