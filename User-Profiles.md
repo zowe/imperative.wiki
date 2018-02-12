@@ -21,7 +21,7 @@ The framework loads user profiles into the `profiles` management object. The obj
 
 ## Secure Credential Storage
 
-Applications based on Imperative CLI Framework can manage sensitive data, such as user credentials for logon to mainframe applications. We provide a secure credential storage mechanism to ensure that user information is protected in your application. 
+Applications based on Imperative CLI Framework manage sensitive data, such as mainframe user credentials. When a user creates a profile, the application must retain the information in that profile for future use. We provide a secure credential storage mechanism based on keytar to ensure that user information is protected in your application. 
 
 ### keytar Keychain Manager
 
@@ -30,7 +30,7 @@ Imperative CLI Framework uses the keytar Node module to manage sensitive data in
 https://github.com/atom/node-keytar 
 
 keytar is used to store data in the following situations:
-* A user creates a profile
+* A user creates a profile in the application.
 * something
 * something
 * brightside
