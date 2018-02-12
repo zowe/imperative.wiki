@@ -3,9 +3,7 @@ This section explains how to install, configure, and manage plug-ins for an appl
 Your CLI application must have plug-ins enabled at the time of initialization if you want to install, configure, and manage plugins with the commands in this section. For more information about how a CLI developer can enable or disable plug-ins, see [Enable Plug-ins].
 
  - [Plugin Management Facility (PMF)](#plugin-management-facility-pmf)
- - [Plugins.json File](#pluginsjson)
- - [How Plug-in Validation Works]
- - [Plugin Command Group]
+ - [Plugin Command Group](#Plugin-command-group)
 
 # Plugin Management Facility (PMF)
 
@@ -49,14 +47,11 @@ The following is syntax is the format of a command in the plugin command group:
 cli plugin <command>
 ```
 
-## Plugin Group Commands
-
 The plugin group contains the following commands for managing the installed CLI plug-ins:
-- [`install`](#install-command) - Installs plug-ins.
-- [`uninstall`](#uninstall-command) - Uninstalls plug-ins.
-- [`list`](#list-command) - Lists installed plug-ins.
-
-Additional Commands:
+- [`install`](#install-command) - Install plug-ins.
+- [`uninstall`](#uninstall-command) - Uninstall plug-ins.
+- [`update`](#update-command) - Update plug-ins.
+- [`list`](#list-command) - List installed plug-ins.
 - `health` - Prints the health of plug-in(s).
 - `version` - Prints the version of a specific plug-in.
 - `configure` - Allows for global plug-in configuration. 
@@ -65,13 +60,13 @@ Additional Commands:
 - `add` - Scans the node_modules for a pre-installed plug-in.
 - `clean` - Removes all plug-in related items.
 
-### Install Command
+## Install Command
 
 The `install` command allows you to install new plug-ins to a base application. After a successful installation, the plugins.json file contains the new plug-in.
 
 A plug-in is a Node Package Manager (npm) package, but it can be stored in npm, in a different registry, or in a folder on your PC.
 
-#### Install Command Usage
+### Usage
 
 The `install` command has the following syntax:
 ```commandline
@@ -86,23 +81,35 @@ where:
     - If you use this parameter, you should not specify any plug-ins in the command.
     - If you do not use this parameter and you do not specify any plugins on the command line,  this parameter will default to the location of the original `plugins.json` file. This is useful if you want to restore your plug-ins after a re-install of the base CLI. 
 
-
-### Uninstall Command
+## Uninstall Command
 The `uninstall` command allows you to uninstall plug-ins from a base application. After a successful uninstall, the plugins.json file no longer contains the plug-in.
 
-#### Uninstall Command Usage
+### Usage
 The `uninstall` command has the following syntax:
 ```commandline
 cli plugin uninstall [plugin...] [--registry <registry>] [--file <config>]
 ```
-### List Command 
+where:
+
+## Update Command
+The `uninstall` command allows you to uninstall plug-ins from a base application. After a successful uninstall, the plugins.json file no longer contains the plug-in.
+
+### Usage
+The `uninstall` command has the following syntax:
+```commandline
+cli plugin uninstall [plugin...] [--registry <registry>] [--file <config>]
+```
+where: 
+
+## List Command 
 The `list` command allows you to generate a list of plug-ins that are currently installed to the application.
 
-#### List Command Usage
+### Usage
 The `list` command has the following syntax:
 ```commandline
 cli plugin list [plugin...] [--registry <registry>] [--file <config>]
 ```
+where: 
 
 [Config Group]: #config-group
 [Plugin Command Group]: #plugin-command-group
