@@ -5,7 +5,7 @@ Your CLI application must have plug-ins enabled at the time of initialization if
  - [Plugin Management Facility (PMF)](#plugin-management-facility-pmf)
  - [Plugin Command Group](#Plugin-command-group)
 
-# Plugin Management Facility (PMF)
+# How Plug-ins Work
 
 The Plugin Management Facility (PMF) maintains plug-ins implemented under Imperative CLI Framework. The developer of your CLI application must enable the PMF.
 
@@ -92,10 +92,10 @@ cli plugin uninstall [plugin...] [--registry <registry>] [--file <config>]
 where:
 
 ## Update Command
-The `uninstall` command allows you to uninstall plug-ins from a base application. After a successful uninstall, the plugins.json file no longer contains the plug-in.
+The `update` command allows you to uninstall plug-ins from a base application. After a successful uninstall, the plugins.json file no longer contains the plug-in.
 
 ### Usage
-The `uninstall` command has the following syntax:
+The `update` command has the following syntax:
 ```commandline
 cli plugin uninstall [plugin...] [--registry <registry>] [--file <config>]
 ```

@@ -12,6 +12,8 @@ We provide best practices and examples in this section to help you start develop
 
 The Plugin Management Facility (PMF) is the mechanism that Imperative CLI Framework uses to maintain and validate plug-ins in an application. Understand this mechanism before you develop Imperative CLI Framework plug-ins. 
 
+The PMF is located in [IImperativeConfig.ts](./imperative/src/doc/IImperativeConfig.ts)
+
 ## How Plug-in Validation Works
 
 To avoid conflicts during plug-in validation, understand how validation works and review the requirements listed in [Coding Your Plug-in](#coding-your-plug-in).

@@ -2,7 +2,7 @@ An Imperative CLI Framework application can have the ability to accept plug-ins.
 
 # Plugin Management Facility (PMF)
 
-The Plugin Management Facility (PMF) is responsible for managing plug-ins in an Imperative CLI Framework.  application. 
+The Plugin Management Facility (PMF) manages plug-ins in an Imperative CLI Framework application. 
 
 When you initialize a CLI application, you set a parameter to enable or disable the PMF. The parameter that you set adds a [Plugin Command Group] to your application that allows users to install and manage plug-ins.
 
