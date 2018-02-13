@@ -14,7 +14,7 @@ To use the Imperative CLI Framework, add Imperative CLI as a dependency, and cal
 
 You create command definition documents that define the (command) syntax that your project requires. The configuration object also lets you define other settings that you want to specify for your project. For example, you can specify the configuration profiles that you want to let users to create and use, define the highlighting colors in the project UI, format custom help text, and so on.
 
-The command definition document lets you describe the desired command syntax and any settings that you want to specify, such as any configuration profiles they might want to allow users to create and use, highlighting colors, custom help text formatting, and so on.
+The command definition document lets you describe the desired command syntax and any settings that you want to specify, such as any configuration profiles that you want to allow users to create and use, highlighting colors, custom help text formatting, and so on.
 
 You define the command syntax for your project in the Command definition document in a tree-like structure. You construct the definitions fields with an array of the definition trees. Each entry in the array is assumed to be a child tree of the root command. You can nest commands in the trees arbitrarily deep, which can be useful for organizing complex CLIs or CLIs whose syntax is similar to natural language.
 
