@@ -4,7 +4,8 @@ You can implement one or more profile types in an application that you develop w
 
 - [The Profile Mechanism](#the-profile-mechanism)
     - [Secure Credential Storage](#secure-credential-storage)
-        - [keytar Keychain Manager](#keytar-keychain-manager)
+        - [Keychain Manager - keytar](#keychain-manager---keytar)
+        - [Default Implementation](#default-implementation)
         - [Implement a Custom Secure Credential Manager](#implement-a-custom-secure-credential-manager)
 - [Configure Profiles](#configure-profiles)
 - [Configure Commands to Use Profiles](#configure-commands-to-use-profiles)
@@ -21,36 +22,41 @@ The framework loads user profiles into the `profiles` management object. The obj
 
 ## Secure Credential Storage
 
-Applications based on Imperative CLI Framework manage sensitive data, such as mainframe user credentials. When a user creates a profile, the application must retain the information in that profile for future use. We provide a secure credential storage mechanism based on keytar to ensure that user information is protected in your application. 
+Applications based on Imperative CLI Framework manage sensitive data, for example mainframe usernames and passwords. When a user creates a profile, the application must retain the information in that profile for future use. We provide a secure credential storage mechanism based on the keytar Node module to ensure that user information is protected in your application. 
 
-### keytar Keychain Manager
+### Keychain Manager - keytar
 
-Imperative CLI Framework uses the keytar Node module to manage sensitive data in your application. Ensure that keytar meets security standards for your organization:
+Ensure that the keytar Node module meets security standards for your organization:
 
-https://github.com/atom/node-keytar 
+* https://github.com/atom/node-keytar 
 
-keytar is used to store data in the following situations:
-* A user creates a profile in the application.
-* something
-* something
-* brightside
+Linux users must provide additional configuration with libsecret before keytar can function with Imperative CLI Framework. If you use Linux, issue one of the following commands to install libsecret to configure keytar:
 
-To implement keytar in your application, complete the following steps: 
-1. step 1
-2. step 2
-3. step 3 
+* Debian/Ubuntu: `sudo apt-get install libsecret-1-dev`
+* Red Hat-based: `sudo yum install libsecret-devel`
+* Arch Linux: `sudo pacman -S libsecret`
+
+**Note:** keytar is an optional dependency of Imperative CLI Framework.
+
+### Default Implementation
+
+Imperative CLI Framework implements keytar functionality in the following files:
+
+* [DefaultCredentialManager.ts]() - The keytar security implementation. 
+
+* [CredentialManagerFactory.ts]() - A wrapper class that controls access to the credential manager. All calls to the credential manager must be done through this classs. 
+
+* [ICredentialManagerConstructor.ts]() - This interface verifies that a credential manager class adheres to required arguments. If you implement a custom credential manager, refer to the code comments and ensure that your credential manager satisfies this interface.
 
 ### Implement a Custom Secure Credential Manager
 
-If keytar does *not* meet the security requirements for your organization, implement a custom credential storage mechanism with the software of your choice.
+If keytar does *not* meet the security requirements for your organization, you can override the default implementation with a credential storage mechanism of your choice.
 
-1. step 1
-2. step 2
-3. step 3
+You override the default security manager in the file [IImperativeOverrides.ts]().
 
-What methods a class needs to implement?
-what are the methods used for? 
-How do you provide a security class?
+There are two primary ways to override the default manager:
+1. Provide a new class directly. The class must adhere to the requirements listed in [ICredentialManagerConstructor.ts]().
+2. Specify the absolute or relative location of a class module. [IImperativeOverrides.ts]() contains examples for the format of a module file.
 
 # Configure Profiles
 To include your profiles with your CLI implementation, configure your CLI document's `profiles` property.
