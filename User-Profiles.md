@@ -21,49 +21,6 @@ An application that is built using the Imperative CLI Framework records the firs
 
 The framework loads user profiles into the `profiles` management object. The object is passed to handlers for usage in a command. The profiles are available only after the `init` for the implementation, which lets your CLI use a globally loaded (global) profile.
 
-## Secure Credential Storage
-
-Applications based on Imperative CLI Framework manage sensitive data, for example mainframe usernames and passwords. When a user creates a profile, the application must retain the information in that profile for future use. We provide a secure credential storage mechanism to ensure that user information is protected in your application. 
-
-
-### Keychain Manager - keytar
-
-Imperative CLI Framework uses the keytar Node module to implement security. Ensure that keytar meets security standards for your organization: 
-
-https://github.com/atom/node-keytar 
-
-**Note:** keytar is an optional dependency of Imperative CLI Framework.
-
-#### Considerations for Linux Users 
-
-Linux users must provide additional configuration with the libsecret Node module before keytar can function with Imperative CLI Framework. If you use Linux, issue one of the following commands to install libsecret:
-
-* Debian/Ubuntu: `sudo apt-get install libsecret-1-dev`
-* Red Hat-based: `sudo yum install libsecret-devel`
-* Arch Linux: `sudo pacman -S libsecret`
-
-**Note:** keytar is an optional dependency of Imperative CLI Framework.
-
-### Default Implementation
-
-Imperative CLI Framework implements keytar functionality in the following files:
-
-* [DefaultCredentialManager.ts]() - The keytar security implementation. 
-
-* [CredentialManagerFactory.ts]() - A wrapper class that controls access to the credential manager. All calls to the credential manager must be done through this classs. 
-
-* [ICredentialManagerConstructor.ts]() - This interface verifies that a credential manager class adheres to required arguments. If you implement a custom credential manager, refer to the code comments and ensure that your credential manager satisfies this interface.
-
-### Implement a Custom Secure Credential Manager
-
-If keytar does *not* meet the security requirements for your organization, you can override the default implementation with a credential storage mechanism of your choice.
-
-You override the default security manager in the file [IImperativeOverrides.ts]().
-
-There are two primary ways to override the default manager:
-1. Provide a new class directly. The class must adhere to the requirements listed in [ICredentialManagerConstructor.ts]().
-2. Specify the absolute or relative location of a class module. [IImperativeOverrides.ts]() contains examples for the format of a module file.
-
 # Configure Profiles
 To include your profiles with your CLI implementation, configure your CLI document's `profiles` property.
 
