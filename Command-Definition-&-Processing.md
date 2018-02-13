@@ -102,3 +102,6 @@ In a concept that is similar to that of the configurationModule (mentioned above
 # Configuration File Format
 
 You create the configuration files to define profiles, commands, plug-ins, and any other configurations for your project in the form of JSON documents.
+
+More information:
+* [JSON Responses](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/JSON-Responses)
