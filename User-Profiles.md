@@ -5,6 +5,7 @@ You can implement one or more profile types in an application that you develop w
 - [The Profile Mechanism](#the-profile-mechanism)
     - [Secure Credential Storage](#secure-credential-storage)
         - [Keychain Manager - keytar](#keychain-manager---keytar)
+            - [Considerations for Linux Users](#considerations-for-linux-users)
         - [Default Implementation](#default-implementation)
         - [Implement a Custom Secure Credential Manager](#implement-a-custom-secure-credential-manager)
 - [Configure Profiles](#configure-profiles)
@@ -22,15 +23,20 @@ The framework loads user profiles into the `profiles` management object. The obj
 
 ## Secure Credential Storage
 
-Applications based on Imperative CLI Framework manage sensitive data, for example mainframe usernames and passwords. When a user creates a profile, the application must retain the information in that profile for future use. We provide a secure credential storage mechanism based on the keytar Node module to ensure that user information is protected in your application. 
+Applications based on Imperative CLI Framework manage sensitive data, for example mainframe usernames and passwords. When a user creates a profile, the application must retain the information in that profile for future use. We provide a secure credential storage mechanism to ensure that user information is protected in your application. 
+
 
 ### Keychain Manager - keytar
 
-Ensure that the keytar Node module meets security standards for your organization:
+Imperative CLI Framework uses the keytar Node module to implement security. Ensure that keytar meets security standards for your organization: 
 
-* https://github.com/atom/node-keytar 
+https://github.com/atom/node-keytar 
 
-Linux users must provide additional configuration with libsecret before keytar can function with Imperative CLI Framework. If you use Linux, issue one of the following commands to install libsecret to configure keytar:
+**Note:** keytar is an optional dependency of Imperative CLI Framework.
+
+#### Considerations for Linux Users 
+
+Linux users must provide additional configuration with the libsecret Node module before keytar can function with Imperative CLI Framework. If you use Linux, issue one of the following commands to install libsecret:
 
 * Debian/Ubuntu: `sudo apt-get install libsecret-1-dev`
 * Red Hat-based: `sudo yum install libsecret-devel`
