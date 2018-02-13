@@ -1,6 +1,6 @@
 Applications based on Imperative CLI Framework manage sensitive data, for example mainframe usernames and passwords. When a user creates a profile, the application must retain the information in that profile for future use. We provide a secure credential storage mechanism to ensure that user information is protected in your application. 
 
-### Keychain Manager - keytar
+# Keychain Manager - keytar
 
 Imperative CLI Framework uses the keytar Node module to implement security. Ensure that keytar meets security standards for your organization: 
 
@@ -8,7 +8,7 @@ https://github.com/atom/node-keytar
 
 **Note:** keytar is an optional dependency of Imperative CLI Framework.
 
-#### Considerations for Linux Users 
+## Considerations for Linux Users 
 
 Linux users must provide additional configuration with the libsecret Node module before keytar can function with Imperative CLI Framework. If you use Linux, issue one of the following commands to install libsecret:
 
@@ -18,7 +18,7 @@ Linux users must provide additional configuration with the libsecret Node module
 
 **Note:** keytar is an optional dependency of Imperative CLI Framework.
 
-### Default Implementation
+# Default Implementation
 
 Imperative CLI Framework implements keytar functionality in the following files:
 
@@ -28,7 +28,7 @@ Imperative CLI Framework implements keytar functionality in the following files:
 
 * [ICredentialManagerConstructor.ts]() - This interface verifies that a credential manager class adheres to required arguments. If you implement a custom credential manager, refer to the code comments and ensure that your credential manager satisfies this interface.
 
-### Implement a Custom Secure Credential Manager
+# Implement a Custom Secure Credential Manager
 
 If keytar does *not* meet the security requirements for your organization, you can override the default implementation with a credential storage mechanism of your choice.
 
