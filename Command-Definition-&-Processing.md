@@ -5,7 +5,7 @@ Imperative CLI Framework is a command processing system (a command-line interfac
 * [Configuration File Format](#configuration-file-format)
 
 **More information:**
-* [Working with Imperative CLI Framework User Profiles](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/User-Profiles)
+* [Implementing User Profiles with Your Applications](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/User-Profiles)
 
 
 # Create Imperative CLI Projects
