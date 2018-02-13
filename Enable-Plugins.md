@@ -2,18 +2,17 @@ An Imperative CLI Framework application can have the ability to accept plug-ins.
 
 # Plugin Management Facility (PMF)
 
-The Plugin Management Facility (PMF) is responsible for managing plug-ins in an Imperative CLI Framework.  application. 
+The Plugin Management Facility (PMF) manages plug-ins in an Imperative CLI Framework application. 
 
 When you initialize a CLI application, you set a parameter to enable or disable the PMF. The parameter that you set adds a [Plugin Command Group] to your application that allows users to install and manage plug-ins.
 
 # Enable the Plugin Management Facility (PMF)
 
-The PMF is enabled by default in the `allowPlugins` parameter in the ImperativeConfig.ts [configuration.ts]  file. 
+The PMF is enabled by default in the `allowPlugins` parameter in [ImperativeConfig.ts](https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/imperative/src/doc/IImperativeConfig.ts).
 
 You can choose to disable the PMF completely when you do not want to allow plugins in your CLI. If you set `allowPlugins` to false, the PMF is not initialized. 
 
-[configuration.ts] 
-The following example illustrates how to disable plug-ins in :
+The following example illustrates how to disable plug-ins in [ImperativeConfig.ts](https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/imperative/src/doc/IImperativeConfig.ts):
 
 ```TypeScript
 import {ICommandDefinition} from "../../../cmd";

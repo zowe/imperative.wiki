@@ -1,5 +1,6 @@
 ## **_IMPERATIVE_**
 * [Home](https://github-isl-01.ca.com/brightside/imperative-cli/wiki)
+* [Quickstart](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Quickstart)
 * [Core Features](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Core-Features)
   * [Command Definition & Processing](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Command-Definition-&-Processing)
   * [Auto Generated Help](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Auto-Generated-Help)
@@ -12,4 +13,3 @@
   * [Enable](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Enable-Plugins)
   * [Manage](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Manage-Plugins)
   * [Develop](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Develop-Plugins)
-* [Quickstart](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Quickstart)

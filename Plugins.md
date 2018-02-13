@@ -1,4 +1,4 @@
-Imperative CLI Framework provides the capability to add plug-ins to a CLI application. Plug-ins add functionality to a CLI application in the form of new command groups, commands, actions, objects, and options. 
+Imperative CLI Framework provides the capability to add plug-ins to a CLI application. Plug-ins add functionality in the form of new command groups, commands, actions, objects, and options. 
 Review the following topics depending on the task you want to perform:
 
 * [Enable] - Learn how to turn switch the plug-in feature on/off when you develop a CLI application. 
