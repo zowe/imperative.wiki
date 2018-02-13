@@ -7,6 +7,7 @@
   * [JSON Responses](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/JSON-Responses)
   * [Logging](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Logging)
   * [User Profiles](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/User-Profiles)
+  * [Secure Credential Storage](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Secure-Credential-Storage)
   * [REST Client](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/REST-Client)
   * [Progress Bars](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Progress-Bars)
 * [Plugins](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Plugins)
