@@ -12,7 +12,7 @@ We provide best practices and examples in this section to help you start develop
 
 The Plugin Management Facility (PMF) is the mechanism that Imperative CLI Framework uses to maintain and validate plug-ins in an application. Understand this mechanism before you develop Imperative CLI Framework plug-ins. 
 
-The PMF is located in [IImperativeConfig.ts](./imperative/src/doc/IImperativeConfig.ts)
+The PMF code is located in [PluginManagementFacility.ts](https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/plugins/src/PluginManagementFacility.ts)
 
 ## How Plug-in Validation Works
 
@@ -21,7 +21,7 @@ To avoid conflicts during plug-in validation, understand how validation works an
 1. A user runs a `cli plugin install ` command to install the plug-in to an application.
 2. The PMF registers the plug-in in `plugins.json`.
 3. A user issues a command from the command line that initializes the application.
-4. The PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or with other plug-ins. The PMF The PMF presents error messages during validation when a plug-in does not integrate with existing functionality. 
+4. The PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or with other plug-ins. The PMF presents error messages during validation when a plug-in does not integrate with existing functionality. 
 
 **Important!** The PMF does NOT validate the plug-in during installation with the `cli plugin install <pluginName>` command. You must manually validate a plug-in after installation to ensure that it integrates with the application. 
 
@@ -36,11 +36,15 @@ The command response provides you with details or error messages about how your 
 
 The following files are required for your plug-in to function:
 
-* `package.json` - The JSON file that defines your plug-in. When a user installs your plug-in, the PMF loads the contents of this file into `plugins.json` in the application.
+* `configuration.ts` -  (this is in sample plugin, how does it work with IImperativeConfig.ts?)
+
+* `IImperativeConfig.ts` - 
+
+* `package.json` - The JSON file that defines your plug-in. When a user installs your plug-in, the PMF loads the contents of this file into `plugins.json` in the application. WHERE IS IT?
+
+* `definition.ts` - A Typescript file that defines each command group, command, action, and option. 
 
 * `handler.ts` - A TypeScript file that enables the functionality for each command in your plug-in.
-
-* What else?
 
 ## Develop a Plug-in Package
 
