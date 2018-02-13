@@ -4,6 +4,10 @@ Imperative CLI Framework is a command processing system (a command-line interfac
 * [Configure Imperative CLI Projects](#configure-imperative-cli-projects)
 * [Configuration File Format](#configuration-file-format)
 
+**More information:**
+* [Working with Imperative CLI Framework User Profiles](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/User-Profiles)
+
+
 # Create Imperative CLI Projects
 
 You create Imperative CLI projects in Node Package Manager (npm) packages. The CLI that you create is published to npm.
