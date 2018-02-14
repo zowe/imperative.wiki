@@ -1,6 +1,7 @@
 Applications based on Imperative CLI Framework manage sensitive data, for example mainframe usernames and passwords. When a user creates a profile, the application must retain the information in that profile for future use. We provide a secure credential storage mechanism to ensure that user information is protected in your application. 
 
 - [Keychain Manager - keytar](#keychain-manager---keytar)
+    - [Considerations for Linux Users](#considerations-for-linux-users)
 - [Default Implementation](#default-implementation)
 - [Implement a Custom Credential Manager](#implement-a-custom-credential-manager)
 
@@ -40,6 +41,15 @@ There are two primary ways to override the default manager:
 1. Provide a new class directly in [IImperativeOverrides.ts](). 
 2. Specify the absolute or relative location of a new class module that you create. [IImperativeOverrides.ts]() contains examples for the format of a override module file. 
 
-Whether you include the class in IImperativeOverrides.ts or specify the location of a new class module, your class must 
+**Important!** Whether you include the class in IImperativeOverrides.ts directly or specify the location of a new class module, your class must meet the requirements listed in ICredentialManagerConstructor.ts
 
-https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/plugins/src/cmd/
+[test](constructor)
+
+[constructor]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/doc/ICredentialManagerConstructor.ts
+
+[override]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/doc/IImperativeOverrides.ts
+
+[default]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/doc/DefaultCredentialManager.ts
+
+[factory]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/doc/CredentialManagerFactory.ts
+
