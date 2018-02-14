@@ -163,6 +163,64 @@ dependencies:
 
 Dependencies are loaded automatically when the profile that contains the `dependencies` property is loaded. 
 
+# Auto-generated profile commands
+
+Unless explicitly disabled, Imperative will generate a set of profile management commands automatically.  You disable auto-generated profile commands by specifying `autoGenerateProfileCommands: false` in your Imperative configuration. 
+For each type of profile defined in your Imperative configuration, one of each of the below types of commands will be generated. For instance, if you have `strawberry` and  `banana` profile types defined, a `profiles create strawberry-profile` command and a `profiles create banana-profile` command will be generated for you. 
+
+##### `sample-cli profiles --help`
+
+![Profiles Help](../images/auto-profiles-help.gif?raw=true "Profiles Help")
+
+#### Auto-generated Create Profile Command
+
+The user of your CLI uses these commands to create new profiles. In the `schema` property of your profile configuration, you can specify an `optionDefinition` field for properties that you would like to be exposed. For most simple profiles,  options specified by the user can be automatically mapped to fields in the resulting profile fields.
+
+If you specify `optionDefinitions` instead of `optionDefinition` to map multiple option definitions to a single profile field, or if you need to transform the options provided by the user, you will need to specify a `createProfileFromArgumentsHandler` in your profile configuration. The handler is the same type as any other command handler for your CLI, but it should output the completed profile object by calling `commandParameters.response.data.set(yourNewProfile)`. The profile will then be written to disk for you. 
+
+##### `sample-cli profiles create --help`
+
+##### `sample-cli profiles create banana-profile --profile-name old-banana --age 100000`
+
+![Profiles Create](../mages/auto-profiles-create-banana.gif?raw=true "Profiles Create")
+
+#### Auto-generated List Profiles Command
+ The `profiles list` commands list profiles that have been created by the user. They can also display the contents of each profile if the –show-contents option is specified. 
+##### `sample-cli profiles list --help`
+
+##### `sample-cli profiles list banana-profile`
+
+![Profiles List](../images/auto-profiles-list-profiles.gif?raw=true "Profiles List")
+
+#### Auto-generated Delete Profiles Command
+
+These commands allow the user to delete existing profiles. 
+
+##### `sample-cli profiles delete --help`
+
+##### `sample-cli profiles delete banana-profile --profile-name old-banana`
+
+
+#### Auto-generated Update Profile Command
+
+These commands allow the user to update particular fields of their existing profiles.
+
+Similar to the `profiles create` command, you can specify a custom `updateProfileFromArgumentsHandler` if you need special logic for updating the profile. Otherwise, the contents of the new and old profiles will automatically be merged together, with the new profile fields taking precedence over the old ones in case of conflict.
+
+##### `sample-cli profiles update --help`
+
+##### `sample-cli profiles update banana-profile --profile-name old-banana`
+
+#### Auto-generated Validate Profile Command
+These commands allow the user to check the validity of their existing profiles. For more information, see [Profile Validation](#profile-validation) below. 
+
+##### `sample-cli profiles validate --help`
+TODO: see validate section for more details 
+##### `sample-cli profiles validate banana-profile --profile-name old-banana`
+
+![Profiles Delete](../images/auto-profiles-delete-profiles.gif?raw=true "Profiles Delete")
+
+
 # Profile Validation
 The Imperative CLI Framework contains a profile validation infrastructure that lets you (command line developers and users) test the profiles that you create. You can use the infrastructure (for example) after you use the auto-generated `profiles` commands or your own custom-generated commands to create new configuration profiles.    
 
