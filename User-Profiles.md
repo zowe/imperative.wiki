@@ -99,6 +99,20 @@ export default class Handler implements ICommandHandler {
 
 The handler prints `tasty` to the console/terminal. 
 
+# Programmatic Usage
+Outside of a CLI (from a client app or IDE/Editor extension), you may want to access the users profiles. You can access the users profiles using the "Basic Profile Manager".
+
+```
+const tastyProfile = new BasicProfileManager({
+    profileRootDirectory: require("os").homedir() + "/.fruit-cli/profiles/",
+    type: "banana"
+}).load({name: "tasty"});
+```
+
+The above snippet shows the instantiation of the basic profile manager. You must supply the directory of the CLI's profiles and a `type`.
+
+Note: The example assumes that the users "Fruit-CLI" profiles are stored in their home directory (Imperative automatically generates the hidden CLI directory and the `/profiles/` directory). 
+
 # Profile Validation
 The Imperative CLI Framework contains a profile validation infrastructure that lets you (command line developers and users) test the profiles that you create. You can use the infrastructure (for example) after you use the auto-generated `profiles` commands or your own custom-generated commands to create new configuration profiles.    
 
