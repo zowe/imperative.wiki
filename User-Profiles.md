@@ -182,7 +182,7 @@ If you specify `optionDefinitions` instead of `optionDefinition` to map multiple
 
 ##### `sample-cli profiles create banana-profile --profile-name old-banana --age 100000`
 
-![Profiles Create](../mages/auto-profiles-create-banana.gif?raw=true "Profiles Create")
+![Profiles Create](images/auto-profiles-create-banana.gif?raw=true "Profiles Create")
 
 #### Auto-generated List Profiles Command
  The `profiles list` commands list profiles that have been created by the user. They can also display the contents of each profile if the –show-contents option is specified. 
@@ -190,7 +190,7 @@ If you specify `optionDefinitions` instead of `optionDefinition` to map multiple
 
 ##### `sample-cli profiles list banana-profile`
 
-![Profiles List](../images/auto-profiles-list-profiles.gif?raw=true "Profiles List")
+![Profiles List](images/auto-profiles-list-profiles.gif?raw=true "Profiles List")
 
 #### Auto-generated Delete Profiles Command
 
@@ -218,7 +218,7 @@ These commands allow the user to check the validity of their existing profiles. 
 TODO: see validate section for more details 
 ##### `sample-cli profiles validate banana-profile --profile-name old-banana`
 
-![Profiles Delete](../images/auto-profiles-delete-profiles.gif?raw=true "Profiles Delete")
+![Profiles Delete](images/auto-profiles-delete-profiles.gif?raw=true "Profiles Delete")
 
 
 # Profile Validation
