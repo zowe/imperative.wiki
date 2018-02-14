@@ -170,7 +170,7 @@ For each type of profile defined in your Imperative configuration, one of each o
 
 ##### `sample-cli profiles --help`
 
-![Profiles Help](/images/auto-profiles-help.gif?raw=true "Profiles Help")
+![Profiles Help](images/auto-profiles-help.gif?raw=true "Profiles Help")
 
 #### Auto-generated Create Profile Command
 
