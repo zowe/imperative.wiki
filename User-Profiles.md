@@ -215,7 +215,6 @@ Similar to the `profiles create` command, you can specify a custom `updateProfil
 These commands allow the user to check the validity of their existing profiles. For more information, see [Profile Validation](#profile-validation) below. 
 
 ##### `sample-cli profiles validate --help`
-TODO: see validate section for more details 
 ##### `sample-cli profiles validate banana-profile --profile-name old-banana`
 
 ![Profiles Delete](images/auto-profiles-delete-profiles.gif?raw=true "Profiles Delete")
