@@ -10,6 +10,7 @@ Imperative provides a mechanism to define user profiles. Profiles are simple con
 - [Configure Commands to Use Profiles](#configure-commands-to-use-profiles)
 - [Configure Command Groups to Use Profiles](#configure-command-groups-to-use-profiles)
 - [Configure Global Profiles](#configure-global-profiles)
+- [Auto-Generated Profile Commands](#auto-generated-profile-commands)
 - [Profile Validation](#profile-validation)
 
 # Defining Profiles
@@ -163,7 +164,7 @@ dependencies:
 
 Dependencies are loaded automatically when the profile that contains the `dependencies` property is loaded. 
 
-# Auto-generated profile commands
+# Auto-Generated Profile Commands
 
 Unless explicitly disabled, Imperative will generate a set of profile management commands automatically.  You disable auto-generated profile commands by specifying `autoGenerateProfileCommands: false` in your Imperative configuration. 
 For each type of profile defined in your Imperative configuration, one of each of the below types of commands will be generated. For instance, if you have `strawberry` and  `banana` profile types defined, a `profiles create strawberry-profile` command and a `profiles create banana-profile` command will be generated for you. 
