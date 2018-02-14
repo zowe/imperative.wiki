@@ -35,9 +35,7 @@ Imperative CLI Framework implements keytar functionality in the following files.
 
 If keytar does *not* meet the security requirements for your organization, you can override the default implementation with a credential storage mechanism of your choice.
 
-You override the default security manager with the file [IImperativeOverrides.ts].
-
-There are two primary ways to override the default manager:
+You override the default security manager with the file [IImperativeOverrides.ts]. There are two primary ways to override the default manager:
 1. Provide a new class directly in [IImperativeOverrides.ts]. 
 2. Specify the absolute or relative location of a new class module that you create. [IImperativeOverrides.ts] contains examples for the format of a override module file. 
 
@@ -47,7 +45,7 @@ There are two primary ways to override the default manager:
 
 [IImperativeOverrides.ts]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/doc/IImperativeOverrides.ts
 
-[DefaultCredentialManager.ts]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/doc/DefaultCredentialManager.ts
+[DefaultCredentialManager.ts]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/DefaultCredentialManager.ts
 
 [CredentialManagerFactory.ts]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/doc/CredentialManagerFactory.ts
 
