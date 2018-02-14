@@ -212,4 +212,8 @@ The following example illustrates how to provide a file name that contains a pro
                 “type”: “banana”, 
                 “validationPlanModule”:   “lib/profiles/banana/ValidationPlan”
 ```
-When you (command line developers) specify a `validationPlanModule` on the profile configuration, and you also let `profiles` commands generate automatically, a `profiles validate banana-profile` command is generated when `imperative.init` initializes. CLI users can issue the validate profile command to generate a report that contain the results of the tasks listed in the validation plan. Users can also issue the command with the `--print-plan-only` option to generate a table that details which tasks are contained in the plan without actually executing them. Users can use the report to correct any problems with their profile and run the validation again to confirm the changes.
+When you (command line developers) specify a `validationPlanModule` on the profile configuration, and you also let `profiles` commands generate automatically, a `profiles validate <type>-profile` command is generated when `imperative.init` initializes. In the above example, a `profiles validate banana-profile` command would be generated. CLI users can issue the validate profile command to generate a report that contain the results of the tasks listed in the validation plan. Users can also issue the command with the `--print-plan-only` option to generate a table that details which tasks are contained in the plan without actually executing them. Users can use the report to correct any problems with their profile and run the validation again to confirm the changes.
+
+The following image is an example report of a failed profile validation from the sample CLI:
+
+![Profile Validation](../images/profile_validation.png)
