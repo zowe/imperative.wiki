@@ -25,33 +25,29 @@ Linux users must provide additional configuration with the libsecret Node module
 
 Imperative CLI Framework implements keytar functionality in the following files. We recommend that you review the code comments to understand the mechanism:
 
-* [DefaultCredentialManager.ts]() - The default keytar security implementation. 
+* [DefaultCredentialManager.ts] - The default keytar security implementation. 
 
-* [CredentialManagerFactory.ts]() - A wrapper class that controls access to the credential manager. All calls to the credential manager must be done through this classs. 
+* [CredentialManagerFactory.ts] - A wrapper class that controls access to the credential manager. All calls to the credential manager must be done through this classs. 
 
-* [ICredentialManagerConstructor.ts]() - This interface verifies that a credential manager class adheres to required arguments. If you implement a custom credential manager, refer to the code comments and ensure that your credential manager satisfies this interface.
+* [ICredentialManagerConstructor.ts] - This interface verifies that a credential manager class adheres to required arguments. If you implement a custom credential manager, refer to the code comments and ensure that your credential manager satisfies this interface.
 
 # Implement a Custom Credential Manager
 
 If keytar does *not* meet the security requirements for your organization, you can override the default implementation with a credential storage mechanism of your choice.
 
-You override the default security manager with the file [IImperativeOverrides.ts]().
+You override the default security manager with the file [IImperativeOverrides.ts].
 
 There are two primary ways to override the default manager:
-1. Provide a new class directly in [IImperativeOverrides.ts](). 
-2. Specify the absolute or relative location of a new class module that you create. [IImperativeOverrides.ts]() contains examples for the format of a override module file. 
+1. Provide a new class directly in [IImperativeOverrides.ts]. 
+2. Specify the absolute or relative location of a new class module that you create. [IImperativeOverrides.ts] contains examples for the format of a override module file. 
 
-**Important!** Whether you include the class in IImperativeOverrides.ts directly or specify the location of a new class module, your class must meet the requirements listed in ICredentialManagerConstructor.ts
+**Important!** Whether you include the class in IImperativeOverrides.ts directly or specify the location of a new class module, your class must meet the requirements listed in ICredentialManagerConstructor.ts.
 
-[test](testing)
+[ICredentialManagerConstructor.ts]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/doc/ICredentialManagerConstructor.ts
 
-[testing]: wwww.google.com
+[IImperativeOverrides.ts]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/doc/IImperativeOverrides.ts
 
-[constructor]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/doc/ICredentialManagerConstructor.ts
+[DefaultCredentialManager.ts]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/doc/DefaultCredentialManager.ts
 
-[override]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/doc/IImperativeOverrides.ts
-
-[default]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/doc/DefaultCredentialManager.ts
-
-[factory]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/doc/CredentialManagerFactory.ts
+[CredentialManagerFactory.ts]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/doc/CredentialManagerFactory.ts
 
