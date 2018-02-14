@@ -22,7 +22,7 @@ Linux users must provide additional configuration with the libsecret Node module
 
 # Default Implementation
 
-Imperative CLI Framework implements keytar functionality in the following files:
+Imperative CLI Framework implements keytar functionality in the following files. We recommend that you review the code comments to understand the mechanism:
 
 * [DefaultCredentialManager.ts]() - The default keytar security implementation. 
 
@@ -34,10 +34,12 @@ Imperative CLI Framework implements keytar functionality in the following files:
 
 If keytar does *not* meet the security requirements for your organization, you can override the default implementation with a credential storage mechanism of your choice.
 
-You override the default security manager in the file [IImperativeOverrides.ts]().
+You override the default security manager with the file [IImperativeOverrides.ts]().
 
 There are two primary ways to override the default manager:
-1. Provide a new class directly. The class must adhere to the requirements listed in [ICredentialManagerConstructor.ts]().
-2. Specify the absolute or relative location of a new class module that you create.[IImperativeOverrides.ts]() contains examples for the format of a module file.
+1. Provide a new class directly in [IImperativeOverrides.ts](). 
+2. Specify the absolute or relative location of a new class module that you create. [IImperativeOverrides.ts]() contains examples for the format of a override module file. 
+
+Whether you include the class in IImperativeOverrides.ts or specify the location of a new class module, your class must 
 
 https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/plugins/src/cmd/
