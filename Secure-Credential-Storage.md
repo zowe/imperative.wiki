@@ -43,7 +43,7 @@ You override the default security manager with the file [IImperativeOverrides.ts
 
 [ICredentialManagerConstructor.ts]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/doc/ICredentialManagerConstructor.ts
 
-[IImperativeOverrides.ts]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/doc/IImperativeOverrides.ts
+[IImperativeOverrides.ts]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/imperative/src/doc/IImperativeOverrides.ts
 
 [DefaultCredentialManager.ts]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/DefaultCredentialManager.ts
 
