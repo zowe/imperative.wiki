@@ -43,7 +43,9 @@ There are two primary ways to override the default manager:
 
 **Important!** Whether you include the class in IImperativeOverrides.ts directly or specify the location of a new class module, your class must meet the requirements listed in ICredentialManagerConstructor.ts
 
-[test](constructor)
+[test](testing)
+
+[testing]: wwww.google.com
 
 [constructor]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/doc/ICredentialManagerConstructor.ts
 
