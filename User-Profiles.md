@@ -50,7 +50,7 @@ The schema document describes the structure of the respective profile `type`. Th
 # Configure Commands to Load Profiles
 After you define the profile `types` on your configuration document, you can specify a profile `type` (or types) to be loaded for a command on the `profiles` property of the command definition document. 
 
-By default, Imperative will auto-generate options on the command definition document to allow the user to specify a profile by name (unless the command definition requests that the option be suppressed). 
+By default, Imperative will auto-generate options on the command definition document to allow the user to specify a profile by name (unless the command definition requests that the option be suppressed). Options are in the form `--<type>-profile`.
 
 **Example:**
 ```
@@ -84,7 +84,20 @@ An array of optional profile `types`. Optional implies that a command can procee
 An array of profile `types` for which Imperative will NOT auto-generate command options. 
 
 # Accessing Loaded Profiles
-Imperative automatically loads 
+Once Imperative has loaded the required/optional profiles for a command, they are passed to the command handler on the handler parameters object. You can get the loaded profiles by `type` using `params.profiles.get()`.
+
+Assume the command issued is: `fruit eat --banana-profile tasty`
+
+```
+export default class Handler implements ICommandHandler {
+    public async process(params: IHandlerParameters): Promise<void> {
+        const banana = params.profiles.get("banana");
+        params.response.console.log(banana.name);
+    }
+}
+```
+
+The handler prints `tasty` to the console/terminal. 
 
 # Profile Validation
 The Imperative CLI Framework contains a profile validation infrastructure that lets you (command line developers and users) test the profiles that you create. You can use the infrastructure (for example) after you use the auto-generated `profiles` commands or your own custom-generated commands to create new configuration profiles.    
