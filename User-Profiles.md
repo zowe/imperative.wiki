@@ -15,7 +15,7 @@ Imperative provides a mechanism to define user profiles. Profiles are simple con
 # Defining Profiles
 To define profiles to your Imperative-based CLI, populate the `profiles` property on your Imperative configuration document. You can define as many profile "types" as required. 
 
-**Example:**
+**Example Configuration:**
  ```
 {
     "profiles": [
@@ -39,6 +39,13 @@ To define profiles to your Imperative-based CLI, populate the `profiles` propert
     ]
 }
 ```
+
+**Example "banana" profile contents:**
+```
+age: 15
+color: yellow
+```
+
 ## Type Property 
 The profile `type` property is a string identifier for the profile and its structure (schema). The `type` is used to organize profiles on disk (placed in their respective `type` directories), build profile commands/options, and indicate the "types" of profiles that should be loaded for a command. 
 
@@ -52,7 +59,7 @@ After you define the profile `types` on your configuration document, you can spe
 
 By default, Imperative will auto-generate options on the command definition document to allow the user to specify a profile by name (unless the command definition requests that the option be suppressed). Options are in the form `--<type>-profile`.
 
-**Example:**
+**Example Command:**
 ```
 {
     "definitionTree": {
@@ -88,6 +95,7 @@ Once Imperative has loaded the required/optional profiles for a command, they ar
 
 Assume the command issued is: `fruit eat --banana-profile tasty`
 
+**Example Handler:**
 ```
 export default class Handler implements ICommandHandler {
     public async process(params: IHandlerParameters): Promise<void> {
@@ -102,6 +110,7 @@ The handler prints `tasty` to the console/terminal.
 # Programmatic Usage
 Outside of a CLI (from a client app or IDE/Editor extension), you may want to access the users profiles. You can access the users profiles using the "Basic Profile Manager".
 
+**Example Profile Load:**
 ```
 const tastyProfile = new BasicProfileManager({
     profileRootDirectory: require("os").homedir() + "/.fruit-cli/profiles/",
@@ -112,6 +121,47 @@ const tastyProfile = new BasicProfileManager({
 The above snippet shows the instantiation of the basic profile manager. You must supply the directory of the CLI's profiles and a `type`.
 
 Note: The example assumes that the users "Fruit-CLI" profiles are stored in their home directory (Imperative automatically generates the hidden CLI directory and the `/profiles/` directory). 
+
+# Profile Dependencies
+You can configure a profile `type` to be dependent on another profile `type` (or types). 
+
+**Example:** Profile `type` configuration with the `dependencies` property:
+
+```
+{
+    type: "bunch",
+    schema: {
+        type: "object",
+        title: "The fruit bunch",
+        description: "The fruit bunch schema",
+        properties: {
+        },
+        required: [],
+    },
+    dependencies: [{
+        type: "banana",
+        required: true
+    }, {
+        type: "strawberry",
+        required: false
+    }]
+}
+```
+
+The above example indicates that a profile of `type` "bunch" requires that a dependency be listed for a "banana" profile and can optionally specify a dependency of `type` "strawberry". 
+
+**Example Contents:**
+```
+dependencies:
+    -
+        type: banana
+        name: tasty
+    -
+        type: strawberry
+        name: ripe
+```
+
+Dependencies are loaded automatically when the profile that contains the `dependencies` property is loaded. 
 
 # Profile Validation
 The Imperative CLI Framework contains a profile validation infrastructure that lets you (command line developers and users) test the profiles that you create. You can use the infrastructure (for example) after you use the auto-generated `profiles` commands or your own custom-generated commands to create new configuration profiles.    
