@@ -1,203 +1,90 @@
-Imperative CLI Framework contains a user profile mechanism that lets your CLI application store and use command execution and configuration information. Profiles improve your application because users can re-use configuration details instead of specifying the information on every command.
+# Overview 
+Imperative provides a mechanism to define user profiles. Profiles are simple configuration documents (stored in YAML format) intended to persist user configuration properties. A common use case for user profiles is storing multiple sets of "connection details" (host, port, credentials, etc.) to a remote host (e.g. sessions in Putty).
 
-You can implement one or more profile types in an application that you develop with Imperative CLI Framework. When you add plug-ins to your CLI, the plug-ins can also introduce additional profile types.
-
-- [The Profile Mechanism](#the-profile-mechanism)
+- [Defining Profiles](#defining-profiles)
     - [Secure Credential Storage](#secure-credential-storage)
         - [Keychain Manager - keytar](#keychain-manager---keytar)
             - [Considerations for Linux Users](#considerations-for-linux-users)
         - [Default Implementation](#default-implementation)
         - [Implement a Custom Secure Credential Manager](#implement-a-custom-secure-credential-manager)
-- [Configure Profiles](#configure-profiles)
 - [Configure Commands to Use Profiles](#configure-commands-to-use-profiles)
 - [Configure Command Groups to Use Profiles](#configure-command-groups-to-use-profiles)
 - [Configure Global Profiles](#configure-global-profiles)
 - [Profile Validation](#profile-validation)
 
-# The Profile Mechanism
-When you create profiles, Imperative CLI Framework stores them in the home directory for your CLI in a folder named `/profiles/`. The framework also provides you with default profile and profile dependency mechanisms. 
-
-An application that is built using the Imperative CLI Framework records the first profile that the user creates as the **default** profile. However, users can specify any profile that they create as the default profile.
-
-The framework loads user profiles into the `profiles` management object. The object is passed to handlers for usage in a command. The profiles are available only after the `init` for the implementation, which lets your CLI use a globally loaded (global) profile.
-
-# Configure Profiles
-To include your profiles with your CLI implementation, configure your CLI document's `profiles` property.
+# Defining Profiles
+To define profiles to your Imperative-based CLI, populate the `profiles` property on your Imperative configuration document. You can define as many profile "types" as required. 
 
 **Example:**
  ```
- {
-    "definitionTree": {
-        "name"    : "banana",
-        "type"    : "group",
-        "children": [
-            {
-                "name"   : "buy",
-                "type"   : "command",
-                "handler": "/handlers/buy"
-            },
-            {
-                "name"   : "sell",
-                "type"   : "command",
-                "handler": "/handlers/sell"
-            }, 
-            {
-                // ...
-            }
-        ]
-    },
+{
     "profiles": [
         {
-            "schema": {},
-            "type": "banana"
+            type: "banana",
+            schema: {
+                type: "object",
+                title: "The Banana command profile schema",
+                description: "The Banana command profile schema",
+                properties: {
+                    age: {
+                        type: "number",
+                    },
+                    color: {
+                        type: "string",
+                    },
+                },
+                required: ["age", "color"],
+            },
         }
     ]
 }
 ```
-**Key:**
-* `type`: The `type` lets you create the profile in a separate directory (in your home directory) named `banana`(see the above example). The `type` can be indicated on commands to direct the framework to load a profile of that type when the command executes.
-* `schema`: The `schema` refers to an object that is contained within the configuration object that you pass to `imperative.init` when your CLI contains profiles. The `schema` object describes the expected structure of profile objects. 
+## Type Property 
+The profile `type` property is a string identifier for the profile and its structure (schema). The `type` is used to organize profiles on disk (placed in their respective `type` directories), build profile commands/options, and indicate the "types" of profiles that should be loaded for a command. 
 
-**More information about `schema`:**
-* For information about the expected format of `schema`, see the package named [IProfileSchema.ts](https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/profiles/src/doc/IProfileSchema.ts). 
-* For an example of how to define the specifications for the `schema` object, see the [configuration.ts](https://github-isl-01.ca.com/brightside/imperative-sample/blob/master/src/imperative/configuration.ts) file in the imperative-sample project.
+## Schema Property 
+The schema document describes the structure of the respective profile `type`. The profile schema follows the JSON Schema standard. The schema is used when saving, loading, and validating profiles to ensure the contents of a profile conforms to its `type` requirements. 
+
 * For an in-depth look at schema, see [JSON Schema](http://json-schema.org/),
 
-# Configure Commands to Use Profiles
-After you define the profiles that you want to use in your CLI, you can specify the the profile that you want to load when a command or set of commands execute.
+# Configure Commands to Load Profiles
+After you define the profile `types` on your configuration document, you can specify a profile `type` (or types) to be loaded for a command on the `profiles` property of the command definition document. 
 
-You associate a profile type to a command by configuring the `profile` property for a command definition.
+By default, Imperative will auto-generate options on the command definition document to allow the user to specify a profile by name (unless the command definition requests that the option be suppressed). 
 
 **Example:**
 ```
 {
     "definitionTree": {
-        "name"    : "banana",
-        "type"    : "group",
+        "name": "fruit",
+        "description": "Work with fruits", 
+        "type": "group",
         "children": [
             {
-                "name"   : "buy",
+                "name"   : "eat",
                 "type"   : "command",
-                "handler": "/handlers/buy",
+                "handler": "/handlers/eat",
                 "profile": {
-                  "required": [{"type": "banana", "description": "A banana profile"}],
-                  "optional": [{"type": "peel", "description": "A peel profile"}]
+                  "required": ["banana"],
+                  "optional": ["strawberry"],
+                  "suppressOptions": []
                 }
-            },
-            {
-                "name"   : "sell",
-                "type"   : "command",
-                "handler": "/handlers/sell"
-            }, 
-            {
-                // ...
             }
         ]
-    },
-    "profiles": [
-        {
-            "schema": {},
-            "type": "banana"
-        }, 
-        {
-            "schema": {},
-            "type": "peel"
-        }
-    ]
+    }
 }
 ```
-**Key:**
-* `required`: The `required` property indicates that this command requires a profile type named `banana`. Unless you set the value of the 
-`autoGenerateProfileCommands` field of your configuration to `false`, the framework automatically generates options that let you specify a specific profile (by name) on the command.
-* `optional`: The `optional` property indicates that the profile type can be specified for the command, but it is not required.
+## Required Property 
+An array of required profile `types`. Required implies that a command will fail (before invoking the handler) if no profile of the required `type` (or types) are available.
 
-# Configure Command Groups to Use Profiles
-You can configure `children` commands to inherit profile configuration from their _parent_ profiles.
+## Optional Property 
+An array of optional profile `types`. Optional implies that a command can proceed (the handler will be in invoked) if a profile of the optional `type` (or types) is not available. 
 
-**Example:**
-```
-{
-    "definitions": [{
-        "name"    : "banana",
-        "type"    : "group",
-        "passDown": {
-            "profile": {
-              "required": [{"type": "banana", "description": "A banana profile"}],
-              "optional": [{"type": "peel", "description": "A peel profile"}]
-            }
-        },
-        "children": [
-            {
-                "name"   : "buy",
-                "type"   : "command",
-                "handler": "/handlers/buy",
-            },
-            {
-                "name"   : "sell",
-                "type"   : "command",
-                "handler": "/handlers/sell"
-            }, 
-            {
-                // ...
-            }
-        ]
-    }],
-    "profiles": [
-        {
-            "schema": {},
-            "type": "banana"
-        }, 
-        {
-            "schema": {},
-            "type": "peel"
-        }
-    ]
-}
+## Suppress Options Property 
+An array of profile `types` for which Imperative will NOT auto-generate command options. 
 
-```
-**Key:**
-* `passDown`: The `passDown` property lets you configure each of the `children` profiles to inherit the profile specifications that the `group` named `banana` requires (see the above example).
-
-# Configure Global Profiles
-Using global profiles, you configure your CLI to load using a specific type of profile (your default profile) when your CLI initializes. When your CLI loads using a global profile, it executes all commands using the global profile that you specified.
-
-**Example:**
-
-```
-{
-    "definitions": [{
-        "name"    : "banana",
-        "type"    : "group",
-        "profile":  [{"type": "banana", "description": "A banana profile"}],
-        "children": [
-            {
-                "name"   : "buy",
-                "type"   : "command",
-                "handler": "/handlers/buy",
-            },
-            {
-                "name"   : "sell",
-                "type"   : "command",
-                "handler": "/handlers/sell"
-            }, 
-            {
-                // ...
-            }
-        ]
-    }],
-    "profiles": [
-        {
-            "schema": {},
-            "type": "banana"
-        }, 
-        {
-            "schema": {},
-            "type": "peel"
-        }
-    ]
-}
-
-```
+# Accessing Loaded Profiles
+Imperative automatically loads 
 
 # Profile Validation
 The Imperative CLI Framework contains a profile validation infrastructure that lets you (command line developers and users) test the profiles that you create. You can use the infrastructure (for example) after you use the auto-generated `profiles` commands or your own custom-generated commands to create new configuration profiles.    
@@ -212,8 +99,4 @@ The following example illustrates how to provide a file name that contains a pro
                 “type”: “banana”, 
                 “validationPlanModule”:   “lib/profiles/banana/ValidationPlan”
 ```
-When you (command line developers) specify a `validationPlanModule` on the profile configuration, and you also let `profiles` commands generate automatically, a `profiles validate <type>-profile` command is generated when `imperative.init` initializes. In the above example, a `profiles validate banana-profile` command would be generated. CLI users can issue the validate profile command to generate a report that contain the results of the tasks listed in the validation plan. Users can also issue the command with the `--print-plan-only` option to generate a table that details which tasks are contained in the plan without actually executing them. Users can use the report to correct any problems with their profile and run the validation again to confirm the changes.
-
-The following image is an example report of a failed profile validation from the sample CLI:
-
-![Profile Validation](../images/profile_validation.png)
+When you (command line developers) specify a `validationPlanModule` on the profile configuration, and you also let `profiles` commands generate automatically, a `profiles validate banana-profile` command is generated when `imperative.init` initializes. CLI users can issue the validate profile command to generate a report that contain the results of the tasks listed in the validation plan. Users can also issue the command with the `--print-plan-only` option to generate a table that details which tasks are contained in the plan without actually executing them. Users can use the report to correct any problems with their profile and run the validation again to confirm the changes.
