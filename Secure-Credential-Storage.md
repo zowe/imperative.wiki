@@ -1,5 +1,9 @@
 Applications based on Imperative CLI Framework manage sensitive data, for example mainframe usernames and passwords. When a user creates a profile, the application must retain the information in that profile for future use. We provide a secure credential storage mechanism to ensure that user information is protected in your application. 
 
+- [Keychain Manager - keytar](#keychain-manager---keytar)
+- [Default Implementation](#default-implementation)
+- [Implement a Custom Credential Manager](#implement-a-custom-credential-manager)
+
 # Keychain Manager - keytar
 
 Imperative CLI Framework uses the keytar Node module to implement security. Ensure that keytar meets security standards for your organization: 
@@ -16,19 +20,17 @@ Linux users must provide additional configuration with the libsecret Node module
 * Red Hat-based: `sudo yum install libsecret-devel`
 * Arch Linux: `sudo pacman -S libsecret`
 
-**Note:** keytar is an optional dependency of Imperative CLI Framework.
-
 # Default Implementation
 
 Imperative CLI Framework implements keytar functionality in the following files:
 
-* [DefaultCredentialManager.ts]() - The keytar security implementation. 
+* [DefaultCredentialManager.ts]() - The default keytar security implementation. 
 
 * [CredentialManagerFactory.ts]() - A wrapper class that controls access to the credential manager. All calls to the credential manager must be done through this classs. 
 
 * [ICredentialManagerConstructor.ts]() - This interface verifies that a credential manager class adheres to required arguments. If you implement a custom credential manager, refer to the code comments and ensure that your credential manager satisfies this interface.
 
-# Implement a Custom Secure Credential Manager
+# Implement a Custom Credential Manager
 
 If keytar does *not* meet the security requirements for your organization, you can override the default implementation with a credential storage mechanism of your choice.
 
@@ -36,4 +38,6 @@ You override the default security manager in the file [IImperativeOverrides.ts](
 
 There are two primary ways to override the default manager:
 1. Provide a new class directly. The class must adhere to the requirements listed in [ICredentialManagerConstructor.ts]().
-2. Specify the absolute or relative location of a class module. [IImperativeOverrides.ts]() contains examples for the format of a module file.
+2. Specify the absolute or relative location of a new class module that you create.[IImperativeOverrides.ts]() contains examples for the format of a module file.
+
+https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/plugins/src/cmd/
