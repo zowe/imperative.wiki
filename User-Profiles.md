@@ -216,15 +216,15 @@ If you specify `optionDefinitions` instead of `optionDefinition` to map multiple
 
 ##### `sample-cli profiles create banana-profile old-banana --age 100000`
 
-![Profiles Create](images/auto-profiles-create-banana.gif?raw=true "Profiles Create")
+![Profiles Create](images/profiles_create.png?raw=true "Profiles Create")
 
 #### Auto-generated List Profiles Command
  The `profiles list` commands list profiles that have been created by the user. They can also display the contents of each profile if the –show-contents option is specified. 
 ##### `sample-cli profiles list --help`
 
-##### `sample-cli profiles list banana-profile`
+##### `sample-cli profiles list banana-profiles`
 
-![Profiles List](images/auto-profiles-list-profiles.gif?raw=true "Profiles List")
+![Profiles List](images/auto-profiles-list.png?raw=true "Profiles List")
 
 #### Auto-generated Delete Profiles Command
 
@@ -233,6 +233,8 @@ These commands allow the user to delete existing profiles.
 ##### `sample-cli profiles delete --help`
 
 ##### `sample-cli profiles delete banana-profile old-banana`
+
+![Profiles Delete](images/profiles)delete.png?raw=true "Profiles Delete")
 
 
 #### Auto-generated Update Profile Command
@@ -245,15 +247,13 @@ Similar to the [`profiles create`](#auto-generated-create-profile-command) comma
 
 ##### `sample-cli profiles update banana-profile old-banana`
 
+
 #### Auto-generated Validate Profile Command
 These commands allow the user to check the validity of their existing profiles. For more information, see [Profile Validation](#profile-validation) below. 
 
 ##### `sample-cli profiles validate --help`
 ##### `sample-cli profiles validate banana-profile old-banana`
  
-![Profiles Delete](images/auto-profiles-delete-profiles.gif?raw=true "Profiles Delete")
-
-
 # Profile Validation
 
 The Imperative CLI Framework contains profile validation infrastructure that lets you (command line developers and users) test the profiles that you create. You can use the infrastructure (for example) after you use the auto-generated `profiles` commands or your own custom-generated commands to create new configuration profiles.    
