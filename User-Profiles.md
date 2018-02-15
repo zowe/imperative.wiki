@@ -109,26 +109,24 @@ export default class Handler implements ICommandHandler {
 The handler prints `tasty` to the console/terminal. 
 
 # Programmatic Usage
-Outside of a CLI (from a client app or IDE/Editor extension), you might want to access the users profiles. You can access the users profiles using the *Basic Profile Manager*.
+Outside of a CLI (from a client app or IDE/Editor extension), you may want to access the users profiles. You can access the users profiles using the "Basic Profile Manager".
 
 **Example Profile Load:**
-
-The following example illustrates the instantiation of the basic profile manager. You supply the directory of the CLI's profiles and a `type`.
-
-**Note:** The example assumes that the users `Fruit-CLI` profiles are stored in their home directory (Imperative automatically generates the hidden CLI directory and the `/profiles/` directory).
 ```
 const tastyProfile = new BasicProfileManager({
     profileRootDirectory: require("os").homedir() + "/.fruit-cli/profiles/",
     type: "banana"
 }).load({name: "tasty"});
 ```
+
+The above snippet shows the instantiation of the basic profile manager. You must supply the directory of the CLI's profiles and a `type`.
+
+Note: The example assumes that the users "Fruit-CLI" profiles are stored in their home directory (Imperative automatically generates the hidden CLI directory and the `/profiles/` directory). 
+
 # Profile Dependencies
 You can configure a profile `type` to be dependent on another profile `type` (or types). 
 
-**Example:**
-The followning example illustrates the profile `type` configuration with the `dependencies` property.
-
-**Note:** The example illustrates that a profile of `type` "bunch" requires that a dependency be listed for a "banana" profile and can optionally specify a dependency of `type` "strawberry".
+**Example:** Profile `type` configuration with the `dependencies` property:
 
 ```
 {
@@ -151,6 +149,8 @@ The followning example illustrates the profile `type` configuration with the `de
 }
 ```
 
+The above example indicates that a profile of `type` "bunch" requires that a dependency be listed for a "banana" profile and can optionally specify a dependency of `type` "strawberry". 
+
 **Example Contents:**
 ```
 dependencies:
@@ -162,13 +162,12 @@ dependencies:
         name: ripe
 ```
 
-The `dependencies` load automatically when the profile that contains the `dependencies` property is loaded. 
+Dependencies are loaded automatically when the profile that contains the `dependencies` property is loaded. 
 
 # Auto-Generated Profile Commands
 
-Unless explicitly disabled, the Imperative generates a set of profile management commands automatically. You disable the auto-generated profile commands by specifying `autoGenerateProfileCommands: false` in your Imperative configuration.
-
-For each type of profile that is defined in your Imperative configuration, one of each of the following types of commands will be generated. For example, when you have `strawberry` and  `banana` profile types defined, the framework generates a `profiles create strawberry-profile` command and a `profiles create banana-profile` command for you. 
+Unless explicitly disabled, Imperative will generate a set of profile management commands automatically.  You disable auto-generated profile commands by specifying `autoGenerateProfileCommands: false` in your Imperative configuration. 
+For each type of profile defined in your Imperative configuration, one of each of the below types of commands will be generated. For instance, if you have `strawberry` and  `banana` profile types defined, a `profiles create strawberry-profile` command and a `profiles create banana-profile` command will be generated for you. 
 
 ##### `sample-cli profiles --help`
 
@@ -176,7 +175,7 @@ For each type of profile that is defined in your Imperative configuration, one o
 
 #### Auto-generated Create Profile Command
 
-The user of your CLI uses these commands to create new profiles. In the `schema` property of your profile configuration, you can specify an `optionDefinition` field for properties that you would like to be exposed. For most simple profiles, the options specified by the user can be automatically mapped to fields in the resulting profile fields.
+The user of your CLI uses these commands to create new profiles. In the `schema` property of your profile configuration, you can specify an `optionDefinition` field for properties that you would like to be exposed. For most simple profiles,  options specified by the user can be automatically mapped to fields in the resulting profile fields.
 
 **Example Schema:**
 ```
@@ -211,7 +210,7 @@ The user of your CLI uses these commands to create new profiles. In the `schema`
     }
 ```
 
-In this example, when you specify `optionDefinitions` instead of `optionDefinition` to map multiple option definitions to a single profile field, or if you need to transform the options provided by the user, you will need to specify a `createProfileFromArgumentsHandler` in your profile configuration. The handler is the same type as any other command handler for your CLI, but it should output the completed profile object by calling `commandParameters.response.data.setObj(yourNewProfile)`. If you do implement a `createProfileFromArgumentsHandler`, the resulting profile will still be automatically written to the user's disk.
+If you specify `optionDefinitions` instead of `optionDefinition` to map multiple option definitions to a single profile field, or if you need to transform the options provided by the user, you will need to specify a `createProfileFromArgumentsHandler` in your profile configuration. The handler is the same type as any other command handler for your CLI, but it should output the completed profile object by calling `commandParameters.response.data.setObj(yourNewProfile)`. If you do implement a `createProfileFromArgumentsHandler`, the resulting profile will still be automatically written to the user's disk.
 
 ##### `sample-cli profiles create --help`
 
@@ -230,8 +229,7 @@ Example createProfileFromArgumentsHandler specification:
 ```
 
 #### Auto-generated List Profiles Command
- The `profiles list` commands list profiles that the user created. The users can also display the contents of each profile when the `–show-contents` option is specified. 
-
+ The `profiles list` commands list profiles that have been created by the user. They can also display the contents of each profile if the –show-contents option is specified. 
 ##### `sample-cli profiles list --help`
 
 ##### `sample-cli profiles list banana-profiles`
@@ -239,34 +237,47 @@ Example createProfileFromArgumentsHandler specification:
 ![Profiles List](images/profiles_list.png?raw=true "Profiles List")
 
 #### Auto-generated Delete Profiles Command
-The following commands let users delete existing profiles. 
 
-* `sample-cli profiles delete --help`
-* `sample-cli profiles delete banana-profile --profile-name old-banana`
 These commands allow the user to delete existing profiles. 
 
-* `sample-cli profiles delete --help`
-* `sample-cli profiles delete banana-profile old-banana`
+##### `sample-cli profiles delete --help`
+
+##### `sample-cli profiles delete banana-profile old-banana`
 
 ![Profiles Delete](images/profiles_delete.png?raw=true "Profiles Delete")
 
 
 #### Auto-generated Update Profile Command
-The following commands let users update particular fields of their existing profiles.
 
-Similar to the [`profiles create`](#auto-generated-create-profile-command) command, you can specify a custom `updateProfileFromArgumentsHandler` when you need special logic for updating the profile. Otherwise, the contents of the new and old profiles will merge together automatically, with the new profile fields taking precedence over the previous profile fields in case of conflict.
+These commands allow the user to update particular fields of their existing profiles.
 
-* `sample-cli profiles update --help`
-* `sample-cli profiles update banana-profile --profile-name old-banana`
+Similar to the [`profiles create`](#auto-generated-create-profile-command) command, you can specify a custom `updateProfileFromArgumentsHandler` on your profile configuration if you need special logic for updating the profile. Otherwise, the contents of the new and old profiles will automatically be merged together, with the new profile fields taking precedence over the old ones in case of conflict.
+
+##### `sample-cli profiles update --help`
+
+##### `sample-cli profiles update banana-profile old-banana --color blue`
+
+![Profiles Update](images/profiles_update.png?raw=true "Profiles Update")
+
+Example updateProfileFromArgumentsHandler specification: 
+``` javascript
+  profiles: [ 
+    { 
+     type: "banana",
+     updateProfileFromArgumentsHandler: "lib/profiles/UpdateBananaProfileHandler"
+     // ... 
+    }]
+```
 
 #### Auto-generated Validate Profile Command
-The following commands let users analyze the validity of their existing profiles. For more information, see [Profile Validation](#profile-validation) below. 
+These commands allow the user to check the validity of their existing profiles. For more information, see [Profile Validation](#profile-validation) below. 
 
-* `sample-cli profiles validate --help`
-* `sample-cli profiles validate banana-profile --profile-name old-banana`
+##### `sample-cli profiles validate --help`
+##### `sample-cli profiles validate banana-profile old-banana`
  
 # Profile Validation
-Imperative CLI Framework contains profile validation infrastructure that lets you (command line developers and users) test the profiles that you create. You can use the infrastructure (for example) after you use the auto-generated `profiles` commands or your own custom-generated commands to create new configuration profiles.    
+
+The Imperative CLI Framework contains profile validation infrastructure that lets you (command line developers and users) test the profiles that you create. You can use the infrastructure (for example) after you use the auto-generated `profiles` commands or your own custom-generated commands to create new configuration profiles.    
 
 To use the profile validation infrastructure, build an object that corresponds to the structure of the `IProfileValidationPlan` interface. The *plan* contains a list of tasks to perform against the user’s profile to test its validity. Each task, when finished, provides a result (`Success`, `Warning`, or `Failure`), a description of the result, and a list of any associated REST endpoints for the task. Having these specific tasks can make it easier for you to safely test credentials, URLS, file paths, and other data that is stored in the profile before the user starts using your CLI.
 
@@ -281,5 +292,6 @@ The following example illustrates how to provide a file name that contains a pro
 When you (command line developers) specify a `validationPlanModule` on the profile configuration, and you also let `profiles` commands generate automatically, a `profiles validate banana-profile` command is generated when you call `Imperative.init()`. CLI users can issue the validate profile command to generate a report that contain the results of the tasks listed in the validation plan.  Users can use the report to correct any problems with their profile and run the validation again to confirm the changes.
 
 ![Profile Validation](images/profile_validation.png?raw=true "Profile Validation")
+
 
 Users can also issue the command with the `--print-plan-only` option to generate a table that details which tasks are contained in the plan without actually executing them.
