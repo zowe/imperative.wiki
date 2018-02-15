@@ -218,6 +218,16 @@ If you specify `optionDefinitions` instead of `optionDefinition` to map multiple
 
 ![Profiles Create](images/profiles_create.png?raw=true "Profiles Create")
 
+Example createProfileFromArgumentsHandler specification: 
+``` javascript
+  profiles: [ 
+    { 
+     type: "banana",
+     createProfileFromArgumentsHandler: "lib/profiles/CreateBananaProfileHandler"
+     // ... 
+    }]
+```
+
 #### Auto-generated List Profiles Command
  The `profiles list` commands list profiles that have been created by the user. They can also display the contents of each profile if the –show-contents option is specified. 
 ##### `sample-cli profiles list --help`
@@ -241,7 +251,7 @@ These commands allow the user to delete existing profiles.
 
 These commands allow the user to update particular fields of their existing profiles.
 
-Similar to the [`profiles create`](#auto-generated-create-profile-command) command, you can specify a custom `updateProfileFromArgumentsHandler` if you need special logic for updating the profile. Otherwise, the contents of the new and old profiles will automatically be merged together, with the new profile fields taking precedence over the old ones in case of conflict.
+Similar to the [`profiles create`](#auto-generated-create-profile-command) command, you can specify a custom `updateProfileFromArgumentsHandler` on your profile configuration if you need special logic for updating the profile. Otherwise, the contents of the new and old profiles will automatically be merged together, with the new profile fields taking precedence over the old ones in case of conflict.
 
 ##### `sample-cli profiles update --help`
 
@@ -249,6 +259,15 @@ Similar to the [`profiles create`](#auto-generated-create-profile-command) comma
 
 ![Profiles Update](images/profiles_update.png?raw=true "Profiles Update")
 
+Example updateProfileFromArgumentsHandler specification: 
+``` javascript
+  profiles: [ 
+    { 
+     type: "banana",
+     updateProfileFromArgumentsHandler: "lib/profiles/UpdateBananaProfileHandler"
+     // ... 
+    }]
+```
 
 #### Auto-generated Validate Profile Command
 These commands allow the user to check the validity of their existing profiles. For more information, see [Profile Validation](#profile-validation) below. 
