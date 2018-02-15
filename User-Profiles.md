@@ -172,7 +172,7 @@ For each type of profile that is defined in your Imperative configuration, one o
 
 ##### `sample-cli profiles --help`
 
-![Profiles Help](images/auto-profiles-help.gif?raw=true "Profiles Help")
+![Profiles Help](images/profiles_help.png?raw=true "Profiles Help")
 
 #### Auto-generated Create Profile Command
 
@@ -215,24 +215,40 @@ In this example, when you specify `optionDefinitions` instead of `optionDefiniti
 
 ##### `sample-cli profiles create --help`
 
-##### `sample-cli profiles create banana-profile --profile-name old-banana --age 100000`
+##### `sample-cli profiles create banana-profile old-banana --age 100000`
 
-![Profiles Create](images/auto-profiles-create-banana.gif?raw=true "Profiles Create")
+![Profiles Create](images/profiles_create.png?raw=true "Profiles Create")
+
+Example createProfileFromArgumentsHandler specification: 
+``` javascript
+  profiles: [ 
+    { 
+     type: "banana",
+     createProfileFromArgumentsHandler: "lib/profiles/CreateBananaProfileHandler"
+     // ... 
+    }]
+```
 
 #### Auto-generated List Profiles Command
  The `profiles list` commands list profiles that the user created. The users can also display the contents of each profile when the `–show-contents` option is specified. 
 
 ##### `sample-cli profiles list --help`
 
-##### `sample-cli profiles list banana-profile`
+##### `sample-cli profiles list banana-profiles`
 
-![Profiles List](images/auto-profiles-list-profiles.gif?raw=true "Profiles List")
+![Profiles List](images/profiles_list.png?raw=true "Profiles List")
 
 #### Auto-generated Delete Profiles Command
 The following commands let users delete existing profiles. 
 
 * `sample-cli profiles delete --help`
 * `sample-cli profiles delete banana-profile --profile-name old-banana`
+These commands allow the user to delete existing profiles. 
+
+* `sample-cli profiles delete --help`
+* `sample-cli profiles delete banana-profile old-banana`
+
+![Profiles Delete](images/profiles_delete.png?raw=true "Profiles Delete")
 
 
 #### Auto-generated Update Profile Command
@@ -249,9 +265,6 @@ The following commands let users analyze the validity of their existing profiles
 * `sample-cli profiles validate --help`
 * `sample-cli profiles validate banana-profile --profile-name old-banana`
  
-![Profiles Delete](images/auto-profiles-delete-profiles.gif?raw=true "Profiles Delete")
-
-
 # Profile Validation
 Imperative CLI Framework contains profile validation infrastructure that lets you (command line developers and users) test the profiles that you create. You can use the infrastructure (for example) after you use the auto-generated `profiles` commands or your own custom-generated commands to create new configuration profiles.    
 
