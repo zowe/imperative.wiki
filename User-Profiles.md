@@ -224,7 +224,7 @@ If you specify `optionDefinitions` instead of `optionDefinition` to map multiple
 
 ##### `sample-cli profiles list banana-profiles`
 
-![Profiles List](images/auto-profiles-list.png?raw=true "Profiles List")
+![Profiles List](images/profiles-list.png?raw=true "Profiles List")
 
 #### Auto-generated Delete Profiles Command
 
@@ -234,7 +234,7 @@ These commands allow the user to delete existing profiles.
 
 ##### `sample-cli profiles delete banana-profile old-banana`
 
-![Profiles Delete](images/profiles)delete.png?raw=true "Profiles Delete")
+![Profiles Delete](images/profiles_delete.png?raw=true "Profiles Delete")
 
 
 #### Auto-generated Update Profile Command
