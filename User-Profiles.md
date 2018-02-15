@@ -255,7 +255,8 @@ These commands allow the user to check the validity of their existing profiles. 
 
 
 # Profile Validation
-The Imperative CLI Framework contains a profile validation infrastructure that lets you (command line developers and users) test the profiles that you create. You can use the infrastructure (for example) after you use the auto-generated `profiles` commands or your own custom-generated commands to create new configuration profiles.    
+
+The Imperative CLI Framework contains profile validation infrastructure that lets you (command line developers and users) test the profiles that you create. You can use the infrastructure (for example) after you use the auto-generated `profiles` commands or your own custom-generated commands to create new configuration profiles.    
 
 To use the profile validation infrastructure, build an object that corresponds to the structure of the `IProfileValidationPlan` interface. The *plan* contains a list of tasks to perform against the user’s profile to test its validity. Each task, when finished, provides a result (`Success`, `Warning`, or `Failure`), a description of the result, and a list of any associated REST endpoints for the task. Having these specific tasks can make it easier for you to safely test credentials, URLS, file paths, and other data that is stored in the profile before the user starts using your CLI.
 
@@ -267,4 +268,9 @@ The following example illustrates how to provide a file name that contains a pro
                 “type”: “banana”, 
                 “validationPlanModule”:   “lib/profiles/banana/ValidationPlan”
 ```
-When you (command line developers) specify a `validationPlanModule` on the profile configuration, and you also let `profiles` commands generate automatically, a `profiles validate banana-profile` command is generated when `imperative.init` initializes. CLI users can issue the validate profile command to generate a report that contain the results of the tasks listed in the validation plan. Users can also issue the command with the `--print-plan-only` option to generate a table that details which tasks are contained in the plan without actually executing them. Users can use the report to correct any problems with their profile and run the validation again to confirm the changes.
+When you (command line developers) specify a `validationPlanModule` on the profile configuration, and you also let `profiles` commands generate automatically, a `profiles validate banana-profile` command is generated when you call `Imperative.init()`. CLI users can issue the validate profile command to generate a report that contain the results of the tasks listed in the validation plan.  Users can use the report to correct any problems with their profile and run the validation again to confirm the changes.
+
+![Profile Validation](images/profile_validation.png?raw=true "Profile Validation")
+
+
+Users can also issue the command with the `--print-plan-only` option to generate a table that details which tasks are contained in the plan without actually executing them.
