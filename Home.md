@@ -5,7 +5,7 @@ Welcome to the Imperative CLI Framework Wiki!
 * [Imperative Sample-CLI](#imperative-sample-cli)
 * [Imperative Sample Plug-in](#imperative-sample-plug-in) 
 * [Get Started Today](#get-started-today)
-* [Contribution Guidelines](#3contribution-guidelines)
+* [Contribution Guidelines](#contribution-guidelines)
 
 # About Imperative CLI Framework
 Imperative CLI Framework is a command processing system (a command-line interface, or CLI) that supports the capability to let application developers and systems programmers architect customized tools using collections of plug-ins and utilities that help you perform your daily business processes.
