@@ -41,11 +41,12 @@ When your CLI has plug-ins enabled, a command group named `plugin` is added to t
 
 ***NOTE:** If your CLI does NOT have plug-ins enabled, the plugin command group is not available for use. For more information about how a CLI developer can enable or disable plug-ins, see [Enable Plug-ins].*
 
-The following is syntax is the format of a command in the plugin command group:
+The following syntax is the format of a command in the plugin command group, where `cli` is the root 
 
 ```commandline
 cli plugin <command>
 ```
+
 
 The plugin group contains the following commands for managing the installed CLI plug-ins:
 - [`install`](#install-command) - Install plug-ins.
@@ -81,6 +82,8 @@ where:
     - If you use this parameter, you should not specify any plug-ins in the command.
     - If you do not use this parameter and you do not specify any plugins on the command line,  this parameter will default to the location of the original `plugins.json` file. This is useful if you want to restore your plug-ins after a re-install of the base CLI. 
 
+### Examples
+
 ## Uninstall Command
 The `uninstall` command allows you to uninstall plug-ins from a base application. After a successful uninstall, the plugins.json file no longer contains the plug-in.
 
@@ -97,7 +100,7 @@ The `update` command allows you to uninstall plug-ins from a base application. A
 ### Usage
 The `update` command has the following syntax:
 ```commandline
-cli plugin uninstall [plugin...] [--registry <registry>] [--file <config>]
+cli plugin update [plugin...] [--registry <registry>] [--file <config>]
 ```
 where: 
 
@@ -120,4 +123,9 @@ where:
 
 [npm semver]: https://docs.npmjs.com/misc/semver
 [npm save prefix]: https://docs.npmjs.com/misc/config#save-prefix
+
+
+
+
+
 
