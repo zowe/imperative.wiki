@@ -171,7 +171,7 @@ For each type of profile defined in your Imperative configuration, one of each o
 
 ##### `sample-cli profiles --help`
 
-![Profiles Help](images/auto-profiles-help.gif?raw=true "Profiles Help")
+![Profiles Help](images/profiles_help.png?raw=true "Profiles Help")
 
 #### Auto-generated Create Profile Command
 
@@ -214,7 +214,7 @@ If you specify `optionDefinitions` instead of `optionDefinition` to map multiple
 
 ##### `sample-cli profiles create --help`
 
-##### `sample-cli profiles create banana-profile --profile-name old-banana --age 100000`
+##### `sample-cli profiles create banana-profile old-banana --age 100000`
 
 ![Profiles Create](images/auto-profiles-create-banana.gif?raw=true "Profiles Create")
 
@@ -232,7 +232,7 @@ These commands allow the user to delete existing profiles.
 
 ##### `sample-cli profiles delete --help`
 
-##### `sample-cli profiles delete banana-profile --profile-name old-banana`
+##### `sample-cli profiles delete banana-profile old-banana`
 
 
 #### Auto-generated Update Profile Command
@@ -243,13 +243,13 @@ Similar to the [`profiles create`](#auto-generated-create-profile-command) comma
 
 ##### `sample-cli profiles update --help`
 
-##### `sample-cli profiles update banana-profile --profile-name old-banana`
+##### `sample-cli profiles update banana-profile old-banana`
 
 #### Auto-generated Validate Profile Command
 These commands allow the user to check the validity of their existing profiles. For more information, see [Profile Validation](#profile-validation) below. 
 
 ##### `sample-cli profiles validate --help`
-##### `sample-cli profiles validate banana-profile --profile-name old-banana`
+##### `sample-cli profiles validate banana-profile old-banana`
  
 ![Profiles Delete](images/auto-profiles-delete-profiles.gif?raw=true "Profiles Delete")
 
