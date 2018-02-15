@@ -1,11 +1,11 @@
 Welcome to the Imperative CLI Framework Wiki!
 
-* [About Imperative CLI Framework](about-imperative-cli-framework)
-* [Contents of the Imperative-CLI Repository](contents-of-the-imperative-cli-repository)
-* [Imperative Sample-CLI](imperative-sample-cli)
-* [Imperative Sample Plug-in](imperative-sample-plug-in) 
-* [Get Started Today](get-started-today)
-* [Contribution Guidelines](contribution-guidelines)
+* [About Imperative CLI Framework](#about-imperative-cli-framework)
+* [Contents of the Imperative-CLI Repository](#contents-of-the-imperative-cli-repository)
+* [Imperative Sample-CLI](#imperative-sample-cli)
+* [Imperative Sample Plug-in](#imperative-sample-plug-in) 
+* [Get Started Today](#get-started-today)
+* [Contribution Guidelines](#3contribution-guidelines)
 
 # About Imperative CLI Framework
 Imperative CLI Framework is a command processing system (a command-line interface, or CLI) that supports the capability to let application developers and systems programmers architect customized tools using collections of plug-ins and utilities that help you perform your daily business processes.
