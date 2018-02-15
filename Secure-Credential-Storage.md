@@ -37,7 +37,7 @@ If keytar does *not* meet the security requirements for your organization, you c
 
 You override the default security manager with the file [IImperativeOverrides.ts]. There are two primary ways to override the default manager:
 1. Provide a new class directly in [IImperativeOverrides.ts]. 
-2. Specify the absolute or relative location of a new class module that you create. [IImperativeOverrides.ts] contains examples for the format of a override module file. 
+2. Specify the absolute or relative location of a new class module that you create. [IImperativeOverrides.ts] contains examples for the format of an override module file. 
 
 **Important!** Whether you include the class in IImperativeOverrides.ts directly or specify the location of a new class module, your class must meet the requirements listed in [ICredentialManagerConstructor.ts].
 
