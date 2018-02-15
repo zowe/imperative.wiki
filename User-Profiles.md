@@ -207,7 +207,7 @@ The user of your CLI uses these commands to create new profiles. In the `schema`
             },
             required: ["age", "ripe"],
         }
-    };
+    }
 ```
 
 If you specify `optionDefinitions` instead of `optionDefinition` to map multiple option definitions to a single profile field, or if you need to transform the options provided by the user, you will need to specify a `createProfileFromArgumentsHandler` in your profile configuration. The handler is the same type as any other command handler for your CLI, but it should output the completed profile object by calling `commandParameters.response.data.set(yourNewProfile)`. The profile will then be written to disk for you. 
