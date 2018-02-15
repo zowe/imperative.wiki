@@ -177,6 +177,37 @@ For each type of profile defined in your Imperative configuration, one of each o
 
 The user of your CLI uses these commands to create new profiles. In the `schema` property of your profile configuration, you can specify an `optionDefinition` field for properties that you would like to be exposed. For most simple profiles,  options specified by the user can be automatically mapped to fields in the resulting profile fields.
 
+**Example Schema:**
+    {
+        type: "strawberry",
+        schema: {
+            type: "object",
+            title: "The strawberry command profile schema",
+            description: "The strawberry command profile schema",
+            properties: {
+                age: {
+                    optionDefinition: {
+                        description: "Amount of strawberries",
+                        type: "number",
+                        name: "amount", aliases: ["a"],
+                        required: true
+                    },
+                    type: "number",
+                },
+                ripe: {
+                    optionDefinition: {
+                        description: "The strawberries are ripe",
+                        type: "boolean",
+                        name: "ripe", aliases: ["c"],
+                        required: true,
+                    },
+                    type: "boolean",
+                },
+            },
+            required: ["age", "ripe"],
+        }
+    };
+
 If you specify `optionDefinitions` instead of `optionDefinition` to map multiple option definitions to a single profile field, or if you need to transform the options provided by the user, you will need to specify a `createProfileFromArgumentsHandler` in your profile configuration. The handler is the same type as any other command handler for your CLI, but it should output the completed profile object by calling `commandParameters.response.data.set(yourNewProfile)`. The profile will then be written to disk for you. 
 
 ##### `sample-cli profiles create --help`
