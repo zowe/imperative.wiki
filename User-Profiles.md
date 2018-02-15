@@ -224,7 +224,7 @@ If you specify `optionDefinitions` instead of `optionDefinition` to map multiple
 
 ##### `sample-cli profiles list banana-profiles`
 
-![Profiles List](images/profiles-list.png?raw=true "Profiles List")
+![Profiles List](images/profiles_list.png?raw=true "Profiles List")
 
 #### Auto-generated Delete Profiles Command
 
