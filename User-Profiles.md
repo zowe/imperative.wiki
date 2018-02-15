@@ -245,7 +245,9 @@ Similar to the [`profiles create`](#auto-generated-create-profile-command) comma
 
 ##### `sample-cli profiles update --help`
 
-##### `sample-cli profiles update banana-profile old-banana`
+##### `sample-cli profiles update banana-profile old-banana --color blue`
+
+![Profiles Update](images/profiles_update.png?raw=true "Profiles Update")
 
 
 #### Auto-generated Validate Profile Command
