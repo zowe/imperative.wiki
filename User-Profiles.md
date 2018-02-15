@@ -210,7 +210,7 @@ The user of your CLI uses these commands to create new profiles. In the `schema`
     }
 ```
 
-If you specify `optionDefinitions` instead of `optionDefinition` to map multiple option definitions to a single profile field, or if you need to transform the options provided by the user, you will need to specify a `createProfileFromArgumentsHandler` in your profile configuration. The handler is the same type as any other command handler for your CLI, but it should output the completed profile object by calling `commandParameters.response.data.set(yourNewProfile)`. The profile will then be written to disk for you. 
+If you specify `optionDefinitions` instead of `optionDefinition` to map multiple option definitions to a single profile field, or if you need to transform the options provided by the user, you will need to specify a `createProfileFromArgumentsHandler` in your profile configuration. The handler is the same type as any other command handler for your CLI, but it should output the completed profile object by calling `commandParameters.response.data.setObj(yourNewProfile)`. If you do implement a `createProfileFromArgumentsHandler`, the resulting profile will still be automatically written to the user's disk.
 
 ##### `sample-cli profiles create --help`
 
@@ -239,7 +239,7 @@ These commands allow the user to delete existing profiles.
 
 These commands allow the user to update particular fields of their existing profiles.
 
-Similar to the `profiles create` command, you can specify a custom `updateProfileFromArgumentsHandler` if you need special logic for updating the profile. Otherwise, the contents of the new and old profiles will automatically be merged together, with the new profile fields taking precedence over the old ones in case of conflict.
+Similar to the [`profiles create`](#auto-generated-create-profile-command) command, you can specify a custom `updateProfileFromArgumentsHandler` if you need special logic for updating the profile. Otherwise, the contents of the new and old profiles will automatically be merged together, with the new profile fields taking precedence over the old ones in case of conflict.
 
 ##### `sample-cli profiles update --help`
 
@@ -250,7 +250,7 @@ These commands allow the user to check the validity of their existing profiles. 
 
 ##### `sample-cli profiles validate --help`
 ##### `sample-cli profiles validate banana-profile --profile-name old-banana`
-
+ 
 ![Profiles Delete](images/auto-profiles-delete-profiles.gif?raw=true "Profiles Delete")
 
 
