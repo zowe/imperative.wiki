@@ -1,4 +1,4 @@
-Welcome to the Imperative CLI Framework Wiki!
+**Welcome to the Imperative CLI Framework Wiki!**
 
 * [About Imperative CLI Framework](#about-imperative-cli-framework)
 * [Contents of the Imperative-CLI Repository](#contents-of-the-imperative-cli-repository)
