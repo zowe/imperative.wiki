@@ -9,21 +9,7 @@ Imperative-CLI Framework provides application developers with a mechanism to def
 
 **More information:**
 
-For information about how to protect user information in your applications, see [Secure Credential Storage](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Secure-Credential-Storage). 
-
-We provide a secure credential storage mechanism to ensure that user information is protected in your application.
-
-
-
-
- - [Secure Credential Storage](#secure-credential-storage)
-        - [Keychain Manager - keytar](#keychain-manager---keytar)
-            - [Considerations for Linux Users](#considerations-for-linux-users)
-        - [Default Implementation](#default-implementation)
-        - [Implement a Custom Secure Credential Manager](#implement-a-custom-secure-credential-manager)
-
-
-
+For information about how to protect user information in your applications, see [Secure Credential Storage](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Secure-Credential-Storage). In the [Secure Credential Storage](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Secure-Credential-Storage) article, we describe how you can use [keytar](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Secure-Credential-Storage#keychain-manager---keytar) (Keychain Manager) to implement security, how the [default security implementation](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Secure-Credential-Storage#default-implementation) works, and how you can use a [custom credential manager](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Secure-Credential-Storage#implement-a-custom-credential-manager) to secure the user profiles for your applications. 
 
 # Defining Profiles
 To define profiles to your Imperative-based CLI, populate the `profiles` property on your Imperative configuration document. You can define as many profile *types* as you need. 
