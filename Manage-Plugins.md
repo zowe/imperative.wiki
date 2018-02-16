@@ -37,21 +37,23 @@ The command response provides you with details or error messages about how a plu
 
 # Plugin Command Group
 
-When your CLI has plug-ins enabled, a command group named `plugin` is added to the base CLI by the Imperative CLI Framework. The purpose of the plugin command group is to allow you to manage plug-in packages for your application. 
+When your CLI has plug-ins enabled, a command group named `plugin` is added to the base CLI by the Imperative CLI Framework. The plugin command group lets you to manage plug-in packages for your application. 
 
-***NOTE:** If your CLI does NOT have plug-ins enabled, the plugin command group is not available for use. For more information about how a CLI developer can enable or disable plug-ins, see [Enable Plug-ins].*
-
-The following syntax is the format of a command in the plugin command group, where `cli` is the root 
-
-```commandline
-cli plugin <command>
-```
+**Note:** If your CLI does NOT have plug-ins enabled, the plugin command group is not available for use. For more information about how a CLI developer can enable or disable plug-ins, see [Enable Plug-ins].
 
 The plugin group contains the following commands for managing the installed CLI plug-ins:
+
 - [`install`](#install-command) - Install plug-ins.
 - [`list`](#list-command) - List installed plug-ins.
 - [`uninstall`](#uninstall-command) - Uninstall plug-ins.
 - [`update`](#update-command) - Update plug-ins.
+
+
+The following syntax is the format of a command in the plugin command group, where `cli` is the root name of the application:
+
+```commandline
+cli plugin <command>
+```
 
 ## Install Command
 
