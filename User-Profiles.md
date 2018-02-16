@@ -1,16 +1,15 @@
 Imperative-CLI Framework provides application developers with a mechanism to define user profiles. Profiles are simple configuration documents (stored in YAML format) that are intended to persist user configuration properties. A common use case for user profiles is storing multiple sets of *connection details* (for example, host, port, and credentials) to a remote host (for example, sessions in Putty).
 
 - [Defining Profiles](#defining-profiles)
-    - [Secure Credential Storage](#secure-credential-storage)
-        - [Keychain Manager - keytar](#keychain-manager---keytar)
-            - [Considerations for Linux Users](#considerations-for-linux-users)
-        - [Default Implementation](#default-implementation)
-        - [Implement a Custom Secure Credential Manager](#implement-a-custom-secure-credential-manager)
 - [Configure Commands to Use Profiles](#configure-commands-to-use-profiles)
 - [Configure Command Groups to Use Profiles](#configure-command-groups-to-use-profiles)
 - [Configure Global Profiles](#configure-global-profiles)
 - [Auto-Generated Profile Commands](#auto-generated-profile-commands)
 - [Profile Validation](#profile-validation)
+
+**More information:**
+
+For information about how to protect user information in your applications, see [Secure Credential Storage](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Secure-Credential-Storage). In the [Secure Credential Storage](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Secure-Credential-Storage) article, we describe how you can use [keytar](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Secure-Credential-Storage#keychain-manager---keytar) (Keychain Manager) to implement security, how the [default security implementation](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Secure-Credential-Storage#default-implementation) works, and how you can use a [custom credential manager](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Secure-Credential-Storage#implement-a-custom-credential-manager) to secure the user profiles for your applications. 
 
 # Defining Profiles
 To define profiles to your Imperative-based CLI, populate the `profiles` property on your Imperative configuration document. You can define as many profile *types* as you need. 

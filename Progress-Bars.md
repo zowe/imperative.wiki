@@ -4,7 +4,7 @@ With Imperative CLI Framework, CLI developers can implement progress bars that d
 * The process of reading, analyzing, uploading, or downloading files
 
 To implement progress bars, follow these steps:
-1. Open the handler file for the command on which you want to display a progress bar.
+1. Open the handler file for the command for which you want to display a progress bar.
 2. From the handler file, start the progress bar by passing in a simple `ITaskWithStatus` object.
 3. Update the completion percentage and status messages by updating the fields on the `ITaskWithStatus` object.   
 
