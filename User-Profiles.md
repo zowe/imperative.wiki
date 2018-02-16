@@ -1,11 +1,12 @@
 Imperative-CLI Framework provides application developers with a mechanism to define user profiles. Profiles are simple configuration documents (stored in YAML format) that are intended to persist user configuration properties. A common use case for user profiles is storing multiple sets of *connection details* (for example, host, port, and credentials) to a remote host (for example, sessions in Putty).
 
 - [Defining Profiles](#defining-profiles)
-- [Configure Commands to Use Profiles](#configure-commands-to-use-profiles)
-- [Configure Command Groups to Use Profiles](#configure-command-groups-to-use-profiles)
-- [Configure Global Profiles](#configure-global-profiles)
+- [Configure Commands to Load Profiles](#configure-commands-to-load-profiles)
+* [Accessing Loaded Profiles](#accessing-loaded-profiles)
+* [Programmatic Usage](#programmatic-usage)
+* [Profile Dependencies](#profile-dependencies)
 - [Auto-Generated Profile Commands](#auto-generated-profile-commands)
-- [Profile Validation](#profile-validation)
+- [Validate Profiles](#validate-profiles)
 
 **More information:**
 
@@ -274,8 +275,7 @@ These commands allow the user to check the validity of their existing profiles. 
 ##### `sample-cli profiles validate --help`
 ##### `sample-cli profiles validate banana-profile old-banana`
  
-# Profile Validation
-
+# Validate Profiles
 The Imperative CLI Framework contains profile validation infrastructure that lets you (command line developers and users) test the profiles that you create. You can use the infrastructure (for example) after you use the auto-generated `profiles` commands or your own custom-generated commands to create new configuration profiles.    
 
 To use the profile validation infrastructure, build an object that corresponds to the structure of the `IProfileValidationPlan` interface. The *plan* contains a list of tasks to perform against the user’s profile to test its validity. Each task, when finished, provides a result (`Success`, `Warning`, or `Failure`), a description of the result, and a list of any associated REST endpoints for the task. Having these specific tasks can make it easier for you to safely test credentials, URLS, file paths, and other data that is stored in the profile before the user starts using your CLI.
