@@ -1,4 +1,4 @@
-An Imperative CLI Framework application can have the ability to accept plug-ins. If you enable the plug-ins feature, consumers of your application can develop their own plug-ins or install third-party plugins. Plug-ins are enabled by default in a new application, but you can manually switch the feature on or off.
+Imperative CLI Framework lets build applications that can integrate with plug-ins. When you enable the plug-ins feature, consumers of your application can develop their own plug-ins or install third-party plugins. Plug-ins are enabled by default in new applications, but you can manually switch the feature on or off.
 
 # Plugin Management Facility (PMF)
 
@@ -10,7 +10,7 @@ When you initialize a CLI application, you set a parameter to enable or disable 
 
 The PMF is enabled by default in the `allowPlugins` parameter in [ImperativeConfig.ts](https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/imperative/src/doc/IImperativeConfig.ts).
 
-You can choose to disable the PMF completely when you do not want to allow plugins in your CLI. If you set `allowPlugins` to false, the PMF is not initialized. 
+You can choose to disable the PMF completely when you do not want to allow plugins in your CLI. When you set `allowPlugins` to false, the PMF is not initialized.
 
 The following example illustrates how to disable plug-ins in [ImperativeConfig.ts](https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/imperative/src/doc/IImperativeConfig.ts):
 
