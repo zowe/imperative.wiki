@@ -49,16 +49,9 @@ cli plugin <command>
 
 The plugin group contains the following commands for managing the installed CLI plug-ins:
 - [`install`](#install-command) - Install plug-ins.
+- [`list`](#list-command) - List installed plug-ins.
 - [`uninstall`](#uninstall-command) - Uninstall plug-ins.
 - [`update`](#update-command) - Update plug-ins.
-- [`list`](#list-command) - List installed plug-ins.
-- `health` - Prints the health of plug-in(s).
-- `version` - Prints the version of a specific plug-in.
-- `configure` - Allows for global plug-in configuration. 
-- `help` - Prints (or opens) generic plug-in help.
-- `repair` - Attempts to repair a plug-in.
-- `add` - Scans the node_modules for a pre-installed plug-in.
-- `clean` - Removes all plug-in related items.
 
 ## Install Command
 
@@ -68,7 +61,7 @@ A plug-in is a Node Package Manager (npm) package, but it can be stored in npm, 
 
 The command is equivalent to using [npm install](https://docs.npmjs.com/cli/install) to install a package.
 
-### Usage
+### Install Command Usage
 
 The `install` command has the following syntax:
 ```commandline
@@ -83,12 +76,22 @@ where:
     - **Tip:** If you use this parameter, you should not specify any plug-ins in the command.
     - **Tip:** If you do not use this parameter and you do not specify any plugins on the command line,  this parameter will default to the location of the original `plugins.json` file. This is useful if you want to restore your plug-ins after a re-install of the base CLI. 
 
+## List Command 
+The `list` command allows you to generate a list of plug-ins that are currently installed to the application.
+
+### List Command Usage
+The `list` command has the following syntax:
+```commandline
+cli plugin list
+```
+There are no positional parameters for the list command.
+
 ## Uninstall Command
 The `uninstall` command lets you uninstall plug-ins from a base application. After a successful uninstall, the `plugins.json` file no longer contains the configuration for the plug-in.
 
 The command is equivalent to using [npm uninstall](https://docs.npmjs.com/cli/uninstall) to uninstall a package.
 
-### Usage
+### Uninstall Command Usage
 The `uninstall` command has the following syntax:
 ```commandline
 cli plugin uninstall <plugin...>
@@ -102,7 +105,7 @@ The `update` command lets you update a plug-in to the most current version. Afte
 
 The command is equivalent to using [npm update](https://docs.npmjs.com/cli/update) to update a package, or using [npm install@latest](https://docs.npmjs.com/cli/install) to update a package.
 
-### Usage
+### Update Command Usage
 The `update` command has the following syntax:
 ```commandline
 cli plugin update [plugin...] [--registry <registry>]
@@ -112,15 +115,6 @@ where:
     - **Tip:** You can use npm semantic versioning to specify a plug-in version to update to. If you do not include a version, the command refers to the plugins.json file to determine the version to update. For more information, see [npm semver].
 - `[--registry <registry>]` lets you install a plug-in from a registry that is different from the registry of the original installation. This flag is optional. If you omit this flag, the registry is retrieved from plug-ins.json.
 
-## List Command 
-The `list` command allows you to generate a list of plug-ins that are currently installed to the application.
-
-### Usage
-The `list` command has the following syntax:
-```commandline
-cli plugin list
-```
-There are no positional parameters for the list command.
 
 [Config Group]: #config-group
 [Plugin Command Group]: #plugin-command-group
