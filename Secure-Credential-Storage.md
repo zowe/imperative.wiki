@@ -1,5 +1,5 @@
 
-Applications based on Imperative CLI Framework manage sensitive data. For example mainframe usernames and passwords. When users create profiles, the application must retain the information in the profiles for future use. We provide a secure credential storage mechanism to help ensure that user information is protected in your application. 
+Applications based on Imperative CLI Framework manage sensitive data. For example, mainframe usernames and passwords. When users create profiles, the application must retain the information in the profiles for future use. We provide a secure credential storage mechanism to help ensure that user information is protected in your application. 
 
 - [Keychain Manager - keytar](#keychain-manager---keytar)
     - [Considerations for Linux Users](#considerations-for-linux-users)
