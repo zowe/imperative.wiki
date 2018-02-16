@@ -111,17 +111,16 @@ The handler prints `tasty` to the console/terminal.
 Outside of a CLI (from a client app or IDE/Editor extension), you may want to access the users profiles. You can access the users profiles using the [Basic Profile Manager](https://github-isl-01.ca.com/brightside/imperative-cli/blob/8387218c152cf31b1c2678c6dcf1014175e3a8f6/packages/profiles/src/BasicProfileManager.ts).
 
 **Example Profile Load:**
+
+The following example illustrates the instantiation of the Basic Profile Manager [(BasicProfileManager.ts)](https://github-isl-01.ca.com/brightside/imperative-cli/blob/8387218c152cf31b1c2678c6dcf1014175e3a8f6/packages/profiles/src/BasicProfileManager.ts). You must supply the directory of the CLI's profiles and a `type`.
+
+**Note:** The example assumes that the users "Fruit-CLI" profiles are stored in their home directory (Imperative automatically generates the hidden CLI directory and the `/profiles/` directory). 
 ```
 const tastyProfile = new BasicProfileManager({
     profileRootDirectory: require("os").homedir() + "/.fruit-cli/profiles/",
     type: "banana"
 }).load({name: "tasty"});
 ```
-
-The above snippet shows the instantiation of the Basic Profile Manager [(BasicProfileManager.ts)](https://github-isl-01.ca.com/brightside/imperative-cli/blob/8387218c152cf31b1c2678c6dcf1014175e3a8f6/packages/profiles/src/BasicProfileManager.ts). You must supply the directory of the CLI's profiles and a `type`.
-
-Note: The example assumes that the users "Fruit-CLI" profiles are stored in their home directory (Imperative automatically generates the hidden CLI directory and the `/profiles/` directory). 
-
 # Profile Dependencies
 You can configure a profile `type` to be dependent on another profile `type` (or types). 
 
