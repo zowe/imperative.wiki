@@ -161,8 +161,8 @@ dependencies:
 Dependencies are loaded automatically when the profile that contains the `dependencies` property is loaded. 
 
 # Auto-Generated Profile Commands
+Unless explicitly disabled, Imperative will generate a set of profile management commands automatically.  You disable auto-generated profile commands by specifying `autoGenerateProfileCommands: false` in your Imperative configuration.
 
-Unless explicitly disabled, Imperative will generate a set of profile management commands automatically.  You disable auto-generated profile commands by specifying `autoGenerateProfileCommands: false` in your Imperative configuration. 
 For each type of profile defined in your Imperative configuration, one of each of the below types of commands will be generated. For instance, if you have `strawberry` and  `banana` profile types defined, a `profiles create strawberry-profile` command and a `profiles create banana-profile` command will be generated for you. 
 
 ##### `sample-cli profiles --help`
@@ -208,9 +208,8 @@ The user of your CLI uses these commands to create new profiles. In the `schema`
 
 If you specify `optionDefinitions` instead of `optionDefinition` to map multiple option definitions to a single profile field, or if you need to transform the options provided by the user, you will need to specify a `createProfileFromArgumentsHandler` in your profile configuration. The handler is the same type as any other command handler for your CLI, but it should output the completed profile object by calling `commandParameters.response.data.setObj(yourNewProfile)`. If you do implement a `createProfileFromArgumentsHandler`, the resulting profile will still be automatically written to the user's disk.
 
-##### `sample-cli profiles create --help`
-
-##### `sample-cli profiles create banana-profile old-banana --age 100000`
+* `sample-cli profiles create --help`
+* `sample-cli profiles create banana-profile old-banana --age 100000`
 
 ![Profiles Create](images/profiles_create.png?raw=true "Profiles Create")
 
@@ -226,32 +225,25 @@ Example createProfileFromArgumentsHandler specification:
 
 #### Auto-generated List Profiles Command
  The `profiles list` commands list profiles that have been created by the user. They can also display the contents of each profile if the –show-contents option is specified. 
-##### `sample-cli profiles list --help`
-
-##### `sample-cli profiles list banana-profiles`
+* `sample-cli profiles list --help`
+* `sample-cli profiles list banana-profiles`
 
 ![Profiles List](images/profiles_list.png?raw=true "Profiles List")
 
 #### Auto-generated Delete Profiles Command
-
-These commands allow the user to delete existing profiles. 
-
-##### `sample-cli profiles delete --help`
-
-##### `sample-cli profiles delete banana-profile old-banana`
+The following commands let users delete existing profiles. 
+* `sample-cli profiles delete --help`
+* `sample-cli profiles delete banana-profile old-banana`
 
 ![Profiles Delete](images/profiles_delete.png?raw=true "Profiles Delete")
 
 
 #### Auto-generated Update Profile Command
-
-These commands allow the user to update particular fields of their existing profiles.
+The following commands let users update particular fields of their existing profiles.
 
 Similar to the [`profiles create`](#auto-generated-create-profile-command) command, you can specify a custom `updateProfileFromArgumentsHandler` on your profile configuration if you need special logic for updating the profile. Otherwise, the contents of the new and old profiles will automatically be merged together, with the new profile fields taking precedence over the old ones in case of conflict.
-
-##### `sample-cli profiles update --help`
-
-##### `sample-cli profiles update banana-profile old-banana --color blue`
+* `sample-cli profiles update --help`
+* `sample-cli profiles update banana-profile old-banana --color blue`
 
 ![Profiles Update](images/profiles_update.png?raw=true "Profiles Update")
 
@@ -287,6 +279,5 @@ The following example illustrates how to provide a file name that contains a pro
 When you (command line developers) specify a `validationPlanModule` on the profile configuration, and you also let `profiles` commands generate automatically, a `profiles validate banana-profile` command is generated when you call `Imperative.init()`. CLI users can issue the validate profile command to generate a report that contain the results of the tasks listed in the validation plan.  Users can use the report to correct any problems with their profile and run the validation again to confirm the changes.
 
 ![Profile Validation](images/profile_validation.png?raw=true "Profile Validation")
-
 
 Users can also issue the command with the `--print-plan-only` option to generate a table that details which tasks are contained in the plan without actually executing them.
