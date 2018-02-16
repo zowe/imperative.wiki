@@ -124,7 +124,8 @@ const tastyProfile = new BasicProfileManager({
 # Profile Dependencies
 You can configure a profile `type` to be dependent on another profile `type` (or types). 
 
-**Example:** Profile `type` configuration with the `dependencies` property:
+**Example:**  
+Profile `type` configuration with the `dependencies` property. The following example indicates that a profile of `type` "bunch" requires that a dependency be listed for a "banana" profile and can optionally specify a dependency of `type` "strawberry".
 
 ```
 {
@@ -146,9 +147,6 @@ You can configure a profile `type` to be dependent on another profile `type` (or
     }]
 }
 ```
-
-The above example indicates that a profile of `type` "bunch" requires that a dependency be listed for a "banana" profile and can optionally specify a dependency of `type` "strawberry". 
-
 **Example Contents:**
 ```
 dependencies:
