@@ -48,3 +48,5 @@ export default class Handler implements ICommandHandler {
 }
 
 ```
+
+The progress bar functionality in Imperative is based on the [node-progress package](https://github.com/visionmedia/node-progress)
