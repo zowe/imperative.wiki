@@ -24,7 +24,7 @@ export class Handler implements ICommandHandler {
         percentComplete: TaskProgress.TEN_PERCENT, // you can just use a number if you'd like rather than TaskProgress constants
         stageName: TaskStage.IN_PROGRESS
       };
-      commandParameters.response.startProgressBar(status);
+      commandParameters.response.progress.startBar({task:status});
       const oneSecond = 1000; // milliseconds
 
       // wait a second, then update the progress bar
@@ -34,11 +34,11 @@ export class Handler implements ICommandHandler {
 
         // wait another second, then finish the progress bar
         setTimeout(() => {
-          commandParameters.response.finishProgressBar();
+          commandParameters.response.progress.endBar();
           if (commandParameters.arguments.name) {
-            commandParameters.response.writeMessage("Goodbye " + commandParameters.arguments.name);
+            commandParameters.response.console.log("Goodbye " + commandParameters.arguments.name);
           } else {
-            commandParameters.response.writeMessage("Goodbye!");
+            commandParameters.response.console.log("Goodbye!");
           }
           commandComplete();
         }, oneSecond);
