@@ -13,7 +13,7 @@ To implement progress bars, follow these steps:
 
 import {setTimeout} from "timers";
 
-export class Handler implements ICommandHandler {
+export default class Handler implements ICommandHandler {
   public process(commandParameters: IHandlerParameters): Promise<void> {
     return new Promise<void>((commandComplete) => {
       Imperative.api.additionalLogger("another").debug("User wanted a goodbye.");
@@ -47,5 +47,4 @@ export class Handler implements ICommandHandler {
   }
 }
 
-module.exports = Handler;
 ```
