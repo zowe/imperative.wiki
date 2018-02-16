@@ -258,10 +258,9 @@ Example updateProfileFromArgumentsHandler specification:
 ```
 
 #### Auto-generated Validate Profile Command
-These commands allow the user to check the validity of their existing profiles. For more information, see [Profile Validation](#profile-validation) below. 
-
-##### `sample-cli profiles validate --help`
-##### `sample-cli profiles validate banana-profile old-banana`
+The following commands let users check the validity of their existing profiles. For more information, see [Profile Validation](#profile-validation) below. 
+* `sample-cli profiles validate --help`
+* `sample-cli profiles validate banana-profile old-banana`
  
 # Validate Profiles
 The Imperative CLI Framework contains profile validation infrastructure that lets you (command line developers and users) test the profiles that you create. You can use the infrastructure (for example) after you use the auto-generated `profiles` commands or your own custom-generated commands to create new configuration profiles.    
