@@ -11,3 +11,6 @@ Imperative CLI Framework lets you extend the functionalities of your application
 
 # Get Started Today
 To get started, review the [core features](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Core-Features) built into Imperative, the [plugin functionality](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Plugins) offered by the framework, or the [Quickstart page](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Quickstart) to get up and running today!
+
+# Contribution Guidelines 
+If you want to contribute code to Imperative CLI Framework, see our contribution guidelines posted [here](https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/CONTRIBUTING.md).
