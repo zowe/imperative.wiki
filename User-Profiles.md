@@ -9,6 +9,13 @@ Imperative-CLI Framework provides application developers with a mechanism to def
 
 **More information:**
 
+For information about how to protect user information in your applications, see [Secure Credential Storage](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Secure-Credential-Storage). 
+
+We provide a secure credential storage mechanism to ensure that user information is protected in your application.
+
+
+
+
  - [Secure Credential Storage](#secure-credential-storage)
         - [Keychain Manager - keytar](#keychain-manager---keytar)
             - [Considerations for Linux Users](#considerations-for-linux-users)
