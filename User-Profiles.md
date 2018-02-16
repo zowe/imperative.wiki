@@ -224,7 +224,7 @@ Example createProfileFromArgumentsHandler specification:
 ```
 
 #### Auto-generated List Profiles Command
- The `profiles list` commands list profiles that have been created by the user. They can also display the contents of each profile if the –show-contents option is specified. 
+ The `profiles list` commands list profiles that the user created. They can also display the contents of each profile if the –show-contents option is specified. 
 * `sample-cli profiles list --help`
 * `sample-cli profiles list banana-profiles`
 
