@@ -8,8 +8,7 @@ Imperative-CLI Framework provides application developers with a mechanism to def
 - [Auto-Generated Profile Commands](#auto-generated-profile-commands)
 - [Validate Profiles](#validate-profiles)
 
-**More information:**
-
+**More information:**   
 For information about how to protect user information in your applications, see [Secure Credential Storage](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Secure-Credential-Storage). In the [Secure Credential Storage](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Secure-Credential-Storage) article, we describe how you can use [keytar](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Secure-Credential-Storage#keychain-manager---keytar) (Keychain Manager) to implement security, how the [default security implementation](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Secure-Credential-Storage#default-implementation) works, and how you can use a [custom credential manager](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Secure-Credential-Storage#implement-a-custom-credential-manager) to secure the user profiles for your applications. 
 
 # Defining Profiles
