@@ -75,27 +75,23 @@ The following code example shows a basic sample `package.json`. Use this example
 }
 ```
 ### Define the Plug-in NPM Package:
-A plug-in requires the following parameters to define the Node Package Manager (NPM) package:
-* `name`
-* `version`
-* `description`
-* `main`
+A plug-in requires `name`, `version`, `description`, and `main` parameters to define the Node Package Manager (NPM) package:
 
-See [NPM documentation on package.json](https://docs.npmjs.com/files/package.json) for more information about these parameters. 
+See [NPM documentation about package.json](https://docs.npmjs.com/files/package.json) for more information about these parameters. 
 
 ### Define Command Groups:
 A plug-in requires the following parameters to define the command group:
 * `name`: The name of a new command group.
 * `rootCommandDescription`: The description of the command group for use in auto-generated help text.
 * `pluginBaseCliVersion`: The version of the CLI application that your plug-in is compatible with.
-* `pluginHealthCheck`: The URI of the health check file for the command group. 
+* `pluginHealthCheck`: The location of the health check file for the command group. A health check file contains code that verifies that your plug-in works correctly.
 
 ### Define Commands, Actions, and Options:
 A plug-in requires the following parameters to define a command, action, or option:
-* `name`- 
-* `type`- 
-* `description`-
-* `handler`-
+* `name`- The name of a command, action, or option in the new command group. 
+* `type`- ???????? command, action, option????
+* `description`- The description of the command, action, or option for use in auto-generated help text.
+* `handler`- The location of the handler.ts file that enables functionality of the command, action, or option.
 
 ### Define Other NPM Properties:
 * `configurationModule` - define this
