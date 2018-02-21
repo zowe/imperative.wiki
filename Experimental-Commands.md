@@ -1,7 +1,50 @@
-Intro
-TOC
-# Flag a Command as Experimental
+When you develop an application or plug-in, Imperative CLI Framework lets you flag command groups, commands, actions, and options as *experimental*. You may want to specify commands as experimental when a feature has not been tested or when end users could recieve unexpected results when they issue the command.
 
-# Toggle Experimental Features On/Off
+We recommend that you define the term *experimental* for your organization and describe your criteria in the [experimental command help text](#Define-the-Help-Text-for-Experimental-Commands). 
 
-# Customize the Help Text for Experimental Commands
+**More information:**
+* [Command Definition and Processing](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Command-Definition-&-Processing)
+
+# Flag a Feature as Experimental
+You can flag a command group, command, action, or option as experimental when you define the command tree structure. When you set a feature as experimental, the feature displays in the CLI with the prefix **(experimental)**.
+
+To flag a command in an application as experimental, specify `true` on the `experimental` parameter in the definition.ts file for the command:
+
+```TypeScript
+import {ICommandDefinition} from "imperative-cli";
+
+/**
+ * An experimental command named fruit in the cook command group.
+ */
+const definition: ICommandDefinition = {
+  name: "cook", type: "group",
+  description: "cook food",
+  children: [
+    {
+      name: "fruit", aliases: ["frt"],
+      description: "Cooks a fruit... with a chance of failure",
+      type: "command",
+      handler: __dirname + "/Handler",
+      experimental: true,
+    }
+  ]
+};
+module.exports = definition;
+```
+
+To flag a command in a plug-in as experimental, specify `true` on the `experimental` parameter in the package.json file for the command:
+
+```
+Perhaps we don't need another example. Why is it that for a plugin you define in package.json but in a CLI you define in definitions.ts files? This might just be my confusion over the changes from the InitSecurity story.
+```
+
+# Define the Help Text for Experimental Commands
+ You can define the help text that displays when a user issues `--help` on an experimental feature. 
+
+ SCREENSHOT OF SAMPLE CLI DEFAULT HELP TEXT FOR EXPERIMENTAL FEATURE
+
+Define the text in the parmParm of the fileFile.ts file:
+
+```TypeScript
+where does one actually code this?
+```
