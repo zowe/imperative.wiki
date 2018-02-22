@@ -13,7 +13,7 @@ The Plugin Management Facility (PMF) is the mechanism that Imperative CLI Framew
 The PMF code is located in [PluginManagementFacility.ts](https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/plugins/src/PluginManagementFacility.ts)
 
 ## How Plug-in Validation Works
-To avoid conflicts during plug-in validation, understand how validation works and review the requirements listed in [Coding Your Plug-in](#coding-your-plug-in).
+To avoid conflicts during plug-in validation, understand how validation works and review the requirements listed in [Coding Your Plug-in](#coding-your-plug-in). The following scenario demonstrates how plug-ins are validated:
 
 1. A user runs a `cli plugin install ` command to install the plug-in to an application.
 2. The PMF registers the plug-in in `plugins.json`.
@@ -27,15 +27,11 @@ After you install a plug-in to a CLI application, we recommend that you issue th
 
 `cli plugin validate <pluginName>`
 
-The command response provides you with details or error messages about how your plug-in integrates with the application. 
-
 # Coding Your Plug-in
 The following files are required for your plug-in to function:
-* `configuration.ts`: (this is in sample plugin, how does it work with IImperativeConfig.ts?)
-* `IImperativeConfig.ts`:  
-* `package.json`: The JSON file that defines your plug-in. When a user installs your plug-in, the PMF loads the contents of this file into `plugins.json`: in the application. WHERE IS IT?
-* `definition.ts`: A typescript file that defines each command group, command, action, and option. 
-* `handler.ts`: A TypeScript file that enables the functionality for each command in your plug-in.
+* `IImperativeConfig.ts`: your plug-in must adhere to the structure in this interface.
+* `package.json`: The JSON file that defines your plug-in. When a user installs your plug-in, the PMF loads the contents of this file into 
+* `handler.ts`: A TypeScript file that enables the functionality for each command in your plug-in. (name it what you want)
 
 ## Develop a Plug-in Package
 Review the following elements of `package.json` to understand the required code structure: 
@@ -68,7 +64,6 @@ The following code example shows a basic sample `package.json`. Use this example
                 "handler": "./lib/sample-plugin/cmd/bar/bar.handler"
             }
         ],
-        "configurationModule": "lib/imperative/configuration.js",
         ... other imperative properties ...
     },
     ... other NPM properties ...
@@ -109,9 +104,9 @@ import {ICommandHandler, IHandlerParameters} from "imperative-cli";
 
 export default class FooHandler implements ICommandHandler {
   public async process(params: IHandlerParameters): Promise<void> {
+    //Insert handler code
     console.log("Invoked sample-plugin foo handler");
     
-    params.response.build();
   }
 }
 ```
