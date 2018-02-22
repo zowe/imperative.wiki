@@ -11,7 +11,6 @@
   * [Secure Credential Storage](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Secure-Credential-Storage)
   * [REST Client](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/REST-Client)
   * [Progress Bars](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Progress-Bars)
-
 * [Plugins](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Plugins)
   * [Enable](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Enable-Plugins)
   * [Manage](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Manage-Plugins)
