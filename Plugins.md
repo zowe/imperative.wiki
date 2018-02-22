@@ -6,6 +6,6 @@ Review the following topics depending on the task you want to perform:
 * **[Develop]:** Learn how to develop plug-ins for use with CLI applications.
 
 
-[Enable]: https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Enable-Plugins 
+[Enable]: ./Enable-Plugins 
 [Manage]: https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Manage-Plugins
 [Develop]:https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Develop-Plugins
