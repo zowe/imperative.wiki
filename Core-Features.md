@@ -11,4 +11,4 @@ The Imperative CLI Framework contains the following capabilities:
 * And the framework features the following utilities:
   * [Progress bars](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Progress-Bars)
   * [Logging](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Logging) and error handling capabilities
-  * Ability to generate tables, Pretty json files, and to flag commands and command groups as experimental (not tested).
+  * Ability to generate tables, Pretty json files, and to flag commands as experimental.
