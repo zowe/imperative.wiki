@@ -43,7 +43,7 @@ Perhaps we don't need another example. Why is it that for a plugin you define in
 
  SCREENSHOT OF SAMPLE CLI DEFAULT HELP TEXT FOR EXPERIMENTAL FEATURE
 
-Define the text in the parmParm of the fileFile.ts file:
+Define the help text for experimental features in the parmParm of the fileFile.ts file:
 
 ```TypeScript
 where does one actually code this?
