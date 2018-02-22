@@ -18,7 +18,7 @@ To avoid conflicts during plug-in validation, understand how validation works an
 1. A user runs a `cli plugin install ` command to install the plug-in to an application.
 2. The PMF registers the plug-in in `plugins.json`.
 3. A user issues a command from the command line that initializes the application.
-4. The PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or with other plug-ins. The PMF presents error messages during validation when a plug-in does not integrate with existing functionality. 
+4. The PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or with other plug-ins. The PMF logs error messages to a log file during initialization when a plug-in does not integrate with existing functionality. 
 
 **Important!** The PMF does NOT validate the plug-in during installation with the `cli plugin install <pluginName>` command. You must manually validate a plug-in after installation to ensure that it integrates with the application. 
 
