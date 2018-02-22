@@ -99,6 +99,8 @@ A plug-in requires the following parameters to define a command, action, or opti
 ## Develop a Plug-in Handler 
 Review the following about `handler.ts` files to understand the required code structure: 
 
+**Are there any special considerations? **
+
 ### Example Plug-in Handler (TypeScript)
 The following code example shows a basic sample plug-in handler written in TypeScript. Use this example as reference when creating your own plug-ins: 
 
