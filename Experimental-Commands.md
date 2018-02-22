@@ -8,7 +8,7 @@ We recommend that you define the term *experimental* for your organization and d
 # Flag a Feature as Experimental
 You can flag a command group, command, action, or option as experimental when you define the command tree structure. A feature that is specified as experimental displays in the CLI with the prefix **(experimental)**.
 
-To flag a command in an application as experimental, specify `true` on the `experimental` parameter in the definition.ts file for the command:
+To flag a command in an application as experimental, specify `true` on the `experimental` parameter in the definition.ts file for the command. For example:
 
 ```TypeScript
 import {ICommandDefinition} from "imperative-cli";
@@ -32,14 +32,14 @@ const definition: ICommandDefinition = {
 module.exports = definition;
 ```
 
-To flag a command in a plug-in as experimental, specify `true` on the `experimental` parameter in the package.json file for the command:
+To flag a command in a plug-in as experimental, specify `true` on the `experimental` parameter in the package.json file for the command. For example:
 
 ```
 Perhaps we don't need another example. Why is it that for a plugin you define in package.json but in a CLI you define in definitions.ts files? This might just be my confusion over the changes from the InitSecurity story.
 ```
 
 # Define the Help Text for Experimental Commands
- You can define the help text that displays when a user issues `--help` on an experimental feature. 
+ You can define the help text that displays when a user issues `--help` on an experimental feature. For example:
 
  SCREENSHOT OF SAMPLE CLI DEFAULT HELP TEXT FOR EXPERIMENTAL FEATURE
 
