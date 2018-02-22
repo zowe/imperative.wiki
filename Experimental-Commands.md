@@ -1,12 +1,12 @@
-When you develop an application or plug-in, Imperative CLI Framework lets you flag command groups, commands, actions, and options as *experimental*. You may want to specify commands as experimental when a feature has not been tested or when end users could recieve unexpected results when they issue the command.
+You can flag command groups, commands, actions, and options as *experimental* when you develop an application or plug-in with Imperative CLI Framework. You may want to specify commands as experimental when a feature is not tested fully or when users could recieve unexpected results when they issue the command.
 
-We recommend that you define the term *experimental* for your organization and describe your criteria in the [experimental command help text](#Define-the-Help-Text-for-Experimental-Commands). 
+We recommend that you define the term *experimental* for your organization and describe your definition in the [experimental command help text](#Define-the-Help-Text-for-Experimental-Commands). 
 
 **More information:**
 * [Command Definition and Processing](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Command-Definition-&-Processing)
 
 # Flag a Feature as Experimental
-You can flag a command group, command, action, or option as experimental when you define the command tree structure. When you set a feature as experimental, the feature displays in the CLI with the prefix **(experimental)**.
+You can flag a command group, command, action, or option as experimental when you define the command tree structure. A feature that is specified as experimental displays in the CLI with the prefix **(experimental)**.
 
 To flag a command in an application as experimental, specify `true` on the `experimental` parameter in the definition.ts file for the command:
 
