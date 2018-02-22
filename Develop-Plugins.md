@@ -130,4 +130,4 @@ We also provide a **sample CLI application** that you can use to test that your 
 [Plugin Code Structure]: #Plug-in-Code-Structure
 [Coding Your Plug-in]: #Coding-Your-Plug-in
 [Get Started with the Sample Plugin]: #Get-Started-with-the-Sample-Plug-in
-[Manage Plugins]: https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Manage-Plugins
+[Manage Plugins]: ./Manage-Plugins

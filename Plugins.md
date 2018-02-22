@@ -7,5 +7,5 @@ Review the following topics depending on the task you want to perform:
 
 
 [Enable]: ./Enable-Plugins 
-[Manage]: https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Manage-Plugins
-[Develop]:https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Develop-Plugins
+[Manage]: ./Manage-Plugins
+[Develop]: ./Develop-Plugins

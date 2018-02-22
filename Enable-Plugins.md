@@ -29,5 +29,5 @@ export interface IImperativeConfig {
      */
     allowPlugins?: boolean;
 ```
-[Plugin Command Group]: https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Manage-Plugins
+[Plugin Command Group]: ./Manage-Plugins
 [configurationts file in the sample CLI]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/DE343673-PluginInitSecurity/packages/imperative/src/doc/IImperativeConfig.ts
