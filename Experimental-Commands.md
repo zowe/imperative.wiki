@@ -41,7 +41,8 @@ Perhaps we don't need another example. Why is it that for a plugin you define in
 # Define the Help Text for Experimental Commands
  You can define the help text that displays when a user issues `--help` on an experimental feature. For example:
 
-[[https://github.com/username/repository/blob/master/img/ExperimentalCommands.png|alt=Experimental command help text example]]
+![Experimental Feature Help Text](images/experimentalFeatures.png "Experimental Feature Help Text")
+
 
 Define the help text for experimental features in the parmParm of the fileFile.ts file:
 
