@@ -3,7 +3,7 @@ You can flag command groups, commands, actions, and options as *experimental* wh
 We recommend that you define the term *experimental* for your organization and describe your definition in the [experimental command help text](#Define-the-Help-Text-for-Experimental-Commands). 
 
 **More information:**
-* [Command Definition and Processing](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Command-Definition-&-Processing)
+* [Command Definition and Processing](./Command-Definition-&-Processing)
 
 # Flag a Feature as Experimental
 You can flag a command group, command, action, or option as experimental when you define the command tree structure. A feature that is specified as experimental displays in the CLI with the prefix **(experimental)**.
