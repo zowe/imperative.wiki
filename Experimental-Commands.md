@@ -33,7 +33,7 @@ module.exports = definition;
 
 ```TypeScript
   progressBarSpinner: ".oO0Oo.",
-  experimentalCommandDescription: "These commands may damage your           fruits."
+  experimentalCommandDescription: "These commands may damage your fruits."
 ```
 **Note:** Configuration can be in your `configurationModule`, inline where you call the `Init()` function, or in `package.json`:
 
