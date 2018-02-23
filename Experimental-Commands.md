@@ -2,12 +2,10 @@ You can flag command groups, commands, actions, and options as *experimental* wh
 
 We recommend that you define the term *experimental* for your organization and describe your definition in the [experimental command help text](#Define-the-Help-Text-for-Experimental-Commands). 
 
+**Note:** A feature that you specify as experimental displays in the help text with the prefix **(experimental)**. If you define a command group as experimental, all commands in that group inherit the experimental flag. 
+
 # Flag a Feature as Experimental
-Flag a command group, command, action, or option as experimental when you define the command tree structure. A feature that you specify as experimental displays in the help text with the prefix **(experimental)**.
-
-**Note:** If you define a command group as experimental, all commands in that group inherit the experimental tag. 
-
-To flag a command as experimental, specify `true` on the `experimental` parameter when you define the command:
+To flag a command as experimental, specify `true` on the `experimental` parameter in the command definition:
 
 ```TypeScript
 const definition: ICommandDefinition = {
@@ -25,6 +23,7 @@ const definition: ICommandDefinition = {
 };
 module.exports = definition;
 ```
+
 **More Information:**
 * For information about how to define commands for a new **application**, see [Command Definition and Processing]. 
 * For information about how to define commands for a **plug-in**, see [Develop Plugins]. 
@@ -32,7 +31,7 @@ module.exports = definition;
 # Define the Help Text for Experimental Commands
  You can define the global help text that displays on experimental commands.
 
-Define the help text on the `experimentalCommandDescription` parameter in your Imperative CLI Framework configuration:
+Add your text to the `experimentalCommandDescription` parameter in your Imperative CLI Framework configuration:
 
 ```TypeScript
   progressBarSpinner: ".oO0Oo.",
