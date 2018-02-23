@@ -1,5 +1,5 @@
 # Get Started with the Sample CLI Application
-We provide a **sample CLI application** that you can use to get started developong your own CLI application. See the README.md file in the Sample CLI GitHub repository for more information:
+We provide a **sample CLI application** that you can use to get started developing your own CLI application. See the README.md file in the Sample CLI GitHub repository for more information:
 
 * [Sample CLI Application GitHub Repository](https://github-isl-01.ca.com/brightside/imperative-sample)
 
