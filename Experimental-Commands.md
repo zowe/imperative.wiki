@@ -29,9 +29,7 @@ module.exports = definition;
 * For information about how to define commands for a **plug-in**, see [Develop Plugins]. 
 
 # Define the Help Text for Experimental Commands
- You can define the global help text that displays on experimental commands.
-
-Add your text to the `experimentalCommandDescription` parameter in your Imperative CLI Framework configuration:
+ You can define the global help text that displays on experimental commands. Specify your text on the `experimentalCommandDescription` parameter in your Imperative CLI Framework configuration:
 
 ```TypeScript
   progressBarSpinner: ".oO0Oo.",
