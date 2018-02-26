@@ -39,7 +39,7 @@ module.exports = definition;
 
 The help text displays when a user issues `--help` on an experimental command. For example:
 
-![Experimental Command Help Text](images/experimentalDefaulttext.png "Experimental Command Help Text")
+![Experimental Command Help Text](images/experimentalDefaultText.png "Experimental Command Help Text")
 
 [Develop Plugins]: ./Develop-Plugins
 [Command Definition and Processing]: ./Command-Definition-&-Processing
