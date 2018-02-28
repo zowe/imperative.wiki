@@ -15,7 +15,7 @@ The PMF code is located in [PluginManagementFacility.ts](https://github-isl-01.c
 ## How Plug-in Validation Works
 To avoid conflicts during plug-in validation, understand how validation works and review the requirements listed in [Coding Your Plug-in](#coding-your-plug-in). The following scenario demonstrates how plug-ins are validated:
 
-1. A user runs a `cli plugin install ` command to install the plug-in to an application.
+1. A user runs a `cli plugins install ` command to install the plug-in to an application.
 2. The PMF registers the plug-in in `plugins.json`.
 3. A user issues a command from the command line that initializes the application.
 4. The PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or with other plug-ins. The PMF logs error messages to a log file during initialization when a plug-in does not integrate with existing functionality. 
@@ -25,7 +25,7 @@ To avoid conflicts during plug-in validation, understand how validation works an
 ## How to Validate Your Plug-in Manually 
 After you install a plug-in to a CLI application, we recommend that you issue the following command to run validation against your plug-in:
 
-`cli plugin validate <pluginName>`
+`cli plugins validate <pluginName>`
 
 # Coding Your Plug-in
 The following files are required for your plug-in to function:
