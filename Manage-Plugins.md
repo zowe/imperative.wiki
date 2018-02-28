@@ -9,7 +9,7 @@ Your CLI application must have plug-ins enabled at the time of initialization if
 
 The Plugin Management Facility (PMF) maintains plug-ins implemented under Imperative CLI Framework. The developer of your CLI application must enable the PMF.
 
-You can use commands in the [plugin command group] to interact with the PMF, if the PMF is enabled.
+You can use commands in the [plugins command group] to interact with the PMF, if the PMF is enabled.
 
 ## Plugins.json
 
@@ -21,17 +21,17 @@ You use the commands in the [plugin command group] to instruct the PMF to instal
 
 Before you install a plug-in, understand how the PMF verifies that the plug-in integrates with the application. 
 
-1. You issue a `cli plugin install ` command to install the plug-in to an application.
+1. You issue a `cli plugins install ` command to install the plug-in to an application.
 2. The PMF registers the plug-in in `plugins.json`.
 3. A user issues a command from the command line that initializes the application.
 4. The PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or with other plug-ins. The PMF The PMF presents error messages during validation when a plug-in does not integrate with existing functionality. 
 
-**Important!** The PMF does NOT validate the plug-in during installation with the `cli plugin install <pluginName>` command. You must manually validate a plug-in after installation to ensure that it integrates with the application. 
+**Important!** The PMF does NOT validate the plug-in during installation with the `cli plugins install <pluginName>` command. You must manually validate a plug-in after installation to ensure that it integrates with the application. 
 
 ## How to Validate a Plug-in Manually
 
 After you install a plug-in to a CLI application, we recommend that you issue the following command to run validation against the plug-in: 
-`cli plugin validate`
+`cli plugins validate`
 
 The command response provides you with details or error messages about how a plug-in integrates with the application.
 
@@ -39,9 +39,9 @@ The command response provides you with details or error messages about how a plu
 
 When your CLI has plug-ins enabled, a command group named `plugin` is added to the base CLI by the Imperative CLI Framework. The plugin command group lets you to manage plug-in packages for your application. 
 
-**Note:** If your CLI does NOT have plug-ins enabled, the plugin command group is not available for use. For more information about how a CLI developer can enable or disable plug-ins, see [Enable Plug-ins].
+**Note:** If your CLI does NOT have plug-ins enabled, the plugins command group is not available for use. For more information about how a CLI developer can enable or disable plug-ins, see [Enable Plug-ins].
 
-The plugin group contains the following commands for managing the installed CLI plug-ins:
+The plugins group contains the following commands for managing the installed CLI plug-ins:
 
 - [`install`](#install-command) - Install plug-ins.
 - [`list`](#list-command) - List installed plug-ins.
@@ -49,10 +49,10 @@ The plugin group contains the following commands for managing the installed CLI 
 - [`update`](#update-command) - Update plug-ins.
 
 
-The following syntax is the format of a command in the plugin command group, where `cli` is the root name of the application:
+The following syntax is the format of a command in the plugins command group, where `cli` is the root name of the application:
 
 ```commandline
-cli plugin <command>
+cli plugins <command>
 ```
 
 ## Install Command
@@ -67,7 +67,7 @@ The command is equivalent to using [npm install](https://docs.npmjs.com/cli/inst
 
 The `install` command has the following syntax:
 ```commandline
-cli plugin install [plugin...] [--registry <registry>] [--file <config>]
+cli plugins install [plugin...] [--registry <registry>] [--file <config>]
 ```
 where:
 - `[plugin...]` is an npm package or a pointer to a URI (either local or remote). 
@@ -84,7 +84,7 @@ The `list` command allows you to generate a list of plug-ins that are currently 
 ### List Command Usage
 The `list` command has the following syntax:
 ```commandline
-cli plugin list
+cli plugins list
 ```
 There are no positional parameters for the list command.
 
@@ -96,7 +96,7 @@ The command is equivalent to using [npm uninstall](https://docs.npmjs.com/cli/un
 ### Uninstall Command Usage
 The `uninstall` command has the following syntax:
 ```commandline
-cli plugin uninstall <plugin...>
+cli plugins uninstall <plugin...>
 ```
 where:
 
@@ -110,7 +110,7 @@ The command is equivalent to using [npm update](https://docs.npmjs.com/cli/updat
 ### Update Command Usage
 The `update` command has the following syntax:
 ```commandline
-cli plugin update [plugin...] [--registry <registry>]
+cli plugins update [plugin...] [--registry <registry>]
 ```
 where: 
 - `[plugin...]` is the name of an installed plug-in package in package.json. This parameter is optional. If you omit this parameter, the command updates every plug-in in plugins.json to the most current version.
@@ -119,7 +119,7 @@ where:
 
 
 [Config Group]: #config-group
-[Plugin Command Group]: #plugin-command-group
+[Plugins Command Group]: #plugin-command-group
 [install]: #Install-Command
 [plugin.json file]: #plugins-json-file 
 [Develop Plug-ins]: ./Develop-Plugins
