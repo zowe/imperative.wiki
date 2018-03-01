@@ -28,10 +28,23 @@ After you install a plug-in to a CLI application, we recommend that you issue th
 `cli plugins validate <pluginName>`
 
 # Coding Your Plug-in
-The following files are required for your plug-in to function:
-* `IImperativeConfig.ts`: your plug-in must adhere to the structure in this interface.
-* `package.json`: The JSON file that defines your plug-in. When a user installs your plug-in, the PMF loads the contents of this file into 
-* `handler.ts`: A TypeScript file that enables the functionality for each command in your plug-in. (name it what you want)
+The following requirements must be met for your plug-in to function:
+
+1. It must:
+    1. be an npm package
+    1. define an `imperative` configuration property in `package.json`
+    1. specify the `main` property of `package.json`
+    2. be installed into a supported CLI version if specified.
+2. The provided configuration must:
+    1. be valid to imperative.
+    1. define the following properties:
+        - `name`
+        - `definitions`
+        - `rootCommandDescription`
+3. The new plugin group must:
+    1. not have a name conflict with other top level groups.
+        - This includes groups already added in by other plug-ins.
+    3. be a valid command tree.
 
 ## Develop a Plug-in Package
 Review the following elements of `package.json` to understand the required code structure: 
