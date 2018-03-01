@@ -123,8 +123,8 @@ export default class FooHandler implements ICommandHandler {
 
     // Example:
     // Write to log file, add a response output, build response
-    params.log.debug("Invoked sample-plugin foo handler");
-    params.writeMessage("You have executed the Foo command!");
+    params.response.log.debug("Invoked sample-plugin foo handler");
+    params.response.writeMessage("You have executed the Foo command!");
     params.response.build();
   }
 }
