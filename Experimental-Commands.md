@@ -1,4 +1,4 @@
-You can flag groups and commands as *experimental* when you develop an application or plug-in. You may want to specify commands as experimental when a command is not tested fully or when users could recieve unexpected results when they issue the command.
+You can flag groups and commands as *experimental* when you develop an application or plug-in. You might want to specify commands as experimental when a command is not tested fully or when users might receive unexpected results when they issue the command.
 
 We recommend that you define the term *experimental* for your application and describe your definition in the [experimental command help text](#Define-the-Help-Text-for-Experimental-Commands). 
 
