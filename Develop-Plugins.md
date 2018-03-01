@@ -63,12 +63,11 @@ The following code example shows a basic sample `package.json`. Use this example
                 "description": "dummy bar command",
                 "handler": "./lib/sample-plugin/cmd/bar/bar.handler"
             }
-        ],
-        ... other imperative properties ...
-    },
-    ... other NPM properties ...
+        ]
+    }
 }
 ```
+
 ### Define the Plug-in NPM Package:
 A plug-in requires `name`, `version`, `description`, and `main` parameters to define the Node Package Manager (NPM) package:
 
@@ -93,10 +92,11 @@ A plug-in can optionally specify the following configuration properties:
 
 More information about these properties can be seen in the `IImperativeConfig` interface.
 
-## Develop a Plug-in Handler 
-Review the following about `handler.ts` files to understand the required code structure: 
+## Develop a Plug-in Handler
 
-**Are there any special considerations? **
+A plug-in must define at least one command and a corresponding handler to be considered valid. The syntax of your plug-in command handler is exactly the same as one that a base CLI application would provide.
+
+See [Command Definition & Processing] for more information about command handlers.
 
 ### Example Plug-in Handler (TypeScript)
 The following code example shows a basic sample plug-in handler written in TypeScript. Use this example as reference when creating your own plug-ins: 
