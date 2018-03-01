@@ -72,24 +72,26 @@ The following code example shows a basic sample `package.json`. Use this example
 ### Define the Plug-in NPM Package:
 A plug-in requires `name`, `version`, `description`, and `main` parameters to define the Node Package Manager (NPM) package:
 
-See [NPM documentation about package.json](https://docs.npmjs.com/files/package.json) for more information about these parameters. 
+See [NPM documentation about package.json](https://docs.npmjs.com/files/package.json) for more information about these properties.
 
-### Define Command Groups:
-A plug-in requires the following parameters to define the command group:
-* `name`: The name of a new command group.
-* `rootCommandDescription`: The description of the command group for use in auto-generated help text.
-* `pluginBaseCliVersion`: The version of the CLI application that your plug-in is compatible with.
-* `pluginHealthCheck`: The location of the health check file for the command group. A health check file contains code that verifies that your plug-in works correctly.
+### Define Plug-in Configuration
 
-### Define Commands, Actions, and Options:
-A plug-in requires the following parameters to define a command, action, or option:
-* `name`- The name of a command, action, or option in the new command group. 
-* `type`- ???????? command, action, option????
-* `description`- The description of the command, action, or option for use in auto-generated help text.
-* `handler`- The location of the handler.ts file that enables functionality of the command, action, or option.
+A plug-in provides its config to Imperative through the `imperative` `package.json` object property. The `imperative` configuration object provided by a plug-in is a subset of the configuration object provided by a base cli.
 
-### Define Other NPM Properties:
-* `configurationModule` - define this
+A plug-in requires the following configuration properties:
+
+- `name` - The name of a new command group.
+- `definitions` - The command definitions added by a plug-in.
+    - See [Command Definition & Processing] for more information about the `definitions` configuration property
+- `rootCommandDescription` - The description of the command group.
+
+
+A plug-in can optionally specify the following configuration properties:
+
+- `pluginBaseCliVersion` - The version of the CLI application that your plug-in is compatible with.
+- `pluginHealthCheck` - The location of your plug-in's health check handler.
+
+More information about these properties can be seen in the `IImperativeConfig` interface.
 
 ## Develop a Plug-in Handler 
 Review the following about `handler.ts` files to understand the required code structure: 
@@ -105,7 +107,7 @@ import {ICommandHandler, IHandlerParameters} from "imperative-cli";
 export default class FooHandler implements ICommandHandler {
   public async process(params: IHandlerParameters): Promise<void> {
     // Insert handler code
-    
+
     // Example:
     // Write to log file, add a response output, build response
     params.log.debug("Invoked sample-plugin foo handler");
@@ -130,3 +132,4 @@ We also provide a **sample CLI application** that you can use to test that your 
 [Coding Your Plug-in]: #Coding-Your-Plug-in
 [Get Started with the Sample Plugin]: #Get-Started-with-the-Sample-Plug-in
 [Manage Plugins]: ./Manage-Plugins
+[Command Definition & Processing]: ./Command-Definition-&-Processing
