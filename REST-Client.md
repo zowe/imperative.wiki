@@ -1,21 +1,20 @@
-Imperative comes with a package to aide in consuming REST APIs.  Although there are
-many packages to call a REST API, the built-in REST Client package provides features to:
-* automatically log HTTP(s) calls
-* encapsulate & promisify Node.js' http(s) runtime methods
-* capture node-report for unexpected errors
-* work with the "session" management package to store and use cookies for repeated REST calls
+Imperative CLI Framework contains a package that lets you consume REST APIs. Although there are many packages that can call REST APIs, the built-in REST Client package lets you perform the following tasks:
+* Log HTTP(s) calls automatically
+* Encapsulate and promisify Node.js http(s) runtime methods
+* Capture node-report for unexpected errors
+* Work with the "session" management package to store and use cookies for repeated REST calls
 
-To call a rest API using the Rest Client, you define a "Session" which controls connection information for things like:
+To call a rest API using the Rest Client, you define a *Session* that controls connection information for items such as the following:
 * hostname
 * port
 * http / https
 * no, basic, or token auth
 * etc.
 
-After creating a "Session" invoke RestClient with the proper HTTP verb method and according to whether a string or JSON 
-response is expected.
+After you create a *Session*, you invoke RestClient with the proper HTTP verb method and according to whether a string or JSON response is expected. The following examples illustrate how to use the HTTP verbs effectively.
 
-### Example:  HTTP GET string content from a public API:
+**Example:**  
+The following syntax illustrates how to use the HTTP GET verb to string content from a public API:
 
 ```typescript
 import { Session, RestClient } from "imperative-cli";
@@ -26,8 +25,8 @@ const session = new Session({ hostname: "jsonplaceholder.typicode.com" });
 // REST GET - call "/users" URI / endpoint - on fulfilled, "users" will contain text user response
 const users = await RestClient.getExpectString(session, "/users");
 ```
-
-### Example: HTTP POST JSON payload and get JSON response from a public API:
+**Example:**   
+The following syntax illustrates how to use the HTTP POST JSON payload verb to get JSON responses from a public API:
 
 ```typescript
 import { Session, RestClient, Logger } from "imperative-cli";
