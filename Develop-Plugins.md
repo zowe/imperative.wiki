@@ -104,9 +104,13 @@ import {ICommandHandler, IHandlerParameters} from "imperative-cli";
 
 export default class FooHandler implements ICommandHandler {
   public async process(params: IHandlerParameters): Promise<void> {
-    //Insert handler code
-    console.log("Invoked sample-plugin foo handler");
+    // Insert handler code
     
+    // Example:
+    // Write to log file, add a response output, build response
+    params.log.debug("Invoked sample-plugin foo handler");
+    params.writeMessage("You have executed the Foo command!");
+    params.response.build();
   }
 }
 ```
