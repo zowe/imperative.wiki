@@ -2,6 +2,7 @@
 * [Home](https://github-isl-01.ca.com/brightside/imperative-cli/wiki)
 * [Quickstart](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Quickstart)
 * [Core Features](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Core-Features)
+  * [Command Handler Responses](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Command-Responses)
   * [Command Definition & Processing](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Command-Definition-&-Processing)
   * [Auto Generated Help](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Auto-Generated-Help)
   * [Experimental Commands](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Experimental-Commands)
