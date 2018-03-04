@@ -29,8 +29,20 @@ export default class WithDataObjectHandler implements ICommandHandler {
         commandParameters.response.data.setObj({moreData: "hello world!"});
     }
 }
-
 ```
+**Example JSON output from Command:**
+```
+{
+  "success": true,
+  "message": "Some data is provided!",
+  "stdout": "",
+  "stderr": "",
+  "data": {
+    "moreData": "hello world!"
+  }
+}
+```
+
 ## Response Progress APIs
 Handlers can create progress bars to display status/progress information to the user (see `IHandlerProgressApi` for full details). 
 See [Progress Bars](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Progress-Bars) for details & examples of creating progress bars.
