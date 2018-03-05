@@ -14,7 +14,7 @@ To call a rest API using the Rest Client, you define a *Session* that controls c
 After you create a *Session*, you invoke RestClient with the proper HTTP verb method and according to whether a string or JSON response is expected. The following examples illustrate how to use the HTTP verbs effectively.
 
 **Example:**  
-The following syntax illustrates how to use the HTTP GET verb to string content from a public API:
+The following syntax illustrates how to use the HTTP GET verb to get string content from a public API:
 
 ```typescript
 import { Session, RestClient } from "imperative-cli";
@@ -26,7 +26,7 @@ const session = new Session({ hostname: "jsonplaceholder.typicode.com" });
 const users = await RestClient.getExpectString(session, "/users");
 ```
 **Example:**   
-The following syntax illustrates how to use the HTTP POST JSON payload verb to get JSON responses from a public API:
+The following syntax illustrates how to use the HTTP POST verb with payload to get JSON responses from a public API:
 
 ```typescript
 import { Session, RestClient, Logger } from "imperative-cli";
