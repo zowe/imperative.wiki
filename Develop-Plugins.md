@@ -30,14 +30,14 @@ After you install a plug-in to a CLI application, we recommend that you issue th
 # Coding Your Plug-in
 The following requirements must be met for your plug-in to function after you install it to a base application:
 
-1. The plug-in must:
+1. **The plug-in must:**
     - Be an npm package.
     - Define an `imperative` configuration property in `package.json`.
     - Specify the `main` property of `package.json`.
-2. The configuration that you provide must:
+2. **The configuration that you provide must:**
     - Be valid to Imperative CLI Framework.
     - Define the properties that we list in [Define Plug-in Configuration](#define-plug-in-configuration).
-3. The new plug-in command groups that you define must:
+3. **The new plug-in command groups that you define must:**
     - Have unique command group names that do not exist in the base CLI application. This restriction includes command groups that were added previously by other plug-ins.
     - Have a valid command tree structure.
 
