@@ -3,12 +3,12 @@ In this section, we provide best practices and examples to help you start develo
 - [Coding Your Plug-in] 
 - [Get Started with the Sample Plug-in](#get-started-with-the-sample-plug-in)
 
-Review the following considerations: 
+Review the following considerations before you develop a plug-in: 
 * We recommend that you develop plug-ins in TypeScript. Alternatively, you can develop plug-ins in JavaScript. Regardless of the language with which you develop plug-ins, the architecture that you define must be robust and plug-ins must be well structured.
 * Every plug-in installed in an Imperative CLI Framework application increases the load time of your applications. Consider the size and complexity of your plug-ins during development to minimize load times.
 
 # The Plugin Management Facility (PMF)
-The Plugin Management Facility (PMF) is the mechanism that Imperative CLI Framework uses to maintain and validate plug-ins in an application. Understand this mechanism before you develop Imperative CLI Framework plug-ins. 
+The Plugin Management Facility (PMF) is the mechanism that Imperative CLI Framework uses to maintain and validate plug-ins in an application. Understand this mechanism before you develop.
 
 The PMF code is located in [PluginManagementFacility.ts](https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/plugins/src/PluginManagementFacility.ts)
 
@@ -28,30 +28,23 @@ After you install a plug-in to a CLI application, we recommend that you issue th
 `cli plugins validate <pluginName>`
 
 # Coding Your Plug-in
-The following requirements must be met for your plug-in to function:
+The following requirements must be met for your plug-in to function after you install it to a base application:
 
-1. It must:
-    1. be an npm package
-    1. define an `imperative` configuration property in `package.json`
-    1. specify the `main` property of `package.json`
-    2. be installed into a supported CLI version if specified.
-2. The provided configuration must:
-    1. be valid to imperative.
-    1. define the following properties:
-        - `name`
-        - `definitions`
-        - `rootCommandDescription`
-3. The new plugin group must:
-    1. not have a name conflict with other top level groups.
-        - This includes groups already added in by other plug-ins.
-    3. be a valid command tree.
+1. The plug-in must:
+    - Be an npm package.
+    - Define an `imperative` configuration property in `package.json`.
+    - Specify the `main` property of `package.json`.
+2. The configuration that you provide must:
+    - Be valid to Imperative CLI Framework.
+    - Define the properties that we list in [Define Plug-in Configuration](#define-plug-in-configuration).
+3. The new plug-in command groups that you define must:
+    - Have unique command group names that do not exist in the base CLI application. This restriction includes command groups that were added previously by other plug-ins.
+    - Have a valid command tree structure.
 
 ## Develop a Plug-in Package
-Review the following elements of `package.json` to understand the required code structure: 
+Review the following elements of `package.json` to understand the required code structure. Use this example as reference when creating your own plug-ins.
 
-### Example of Plug-in Package (JSON)
-The following code example shows a basic sample `package.json`. Use this example as reference when creating your own plug-ins:
-
+**Plugins.json Example:**
 ```JSON
 {
     "name": "imperative-sample-plugin",
@@ -82,36 +75,36 @@ The following code example shows a basic sample `package.json`. Use this example
 ```
 
 ### Define the Plug-in NPM Package:
-A plug-in requires `name`, `version`, `description`, and `main` parameters to define the Node Package Manager (NPM) package:
+A plug-in requires `name`, `version`, `description`, and `main` parameters to define the Node Package Manager (npm) package:
 
-See [NPM documentation about package.json](https://docs.npmjs.com/files/package.json) for more information about these properties.
+See [npm documentation about package.json](https://docs.npmjs.com/files/package.json) for more information about these properties.
 
 ### Define Plug-in Configuration
 
-A plug-in provides its config to Imperative through the `imperative` `package.json` object property. The `imperative` configuration object provided by a plug-in is a subset of the configuration object provided by a base cli.
+You provide plug-in configuration to Imperative CLI Framework through the `imperative` object property in `package.json`. The `imperative` configuration object for a plug-in is a subset of the configuration object provided by a base CLI application.
 
-A plug-in requires the following configuration properties:
+You must specify the following configuration properties for a plug-in:
 
 - `name` - The name of a new command group.
-- `definitions` - The command definitions added by a plug-in.
-    - See [Command Definition & Processing] for more information about the `definitions` configuration property
-- `rootCommandDescription` - The description of the command group.
+- `definitions` - The command definitions (command tree) for the plug-in.
+    - For more information about the `definitions` configuration property, see [Command Definition & Processing]. 
+- `rootCommandDescription` - A description of the command group that appears in help text.
 
+Optionally, specify the following configuration properties for your plug-in:
 
-A plug-in can optionally specify the following configuration properties:
-
-- `pluginBaseCliVersion` - The version of the CLI application that your plug-in is compatible with.
+- `pluginBaseCliVersion` - The version of the base CLI application that your plug-in is compatible with.
 - `pluginHealthCheck` - The location of your plug-in's health check handler.
 
-More information about these properties can be seen in the `IImperativeConfig` interface.
+For more information about these properties, refer to code comments in the `IImperativeConfig` interface.
 
 ## Develop a Plug-in Handler
 
-A plug-in must define at least one command and a corresponding handler to be considered valid. The syntax of your plug-in command handler is exactly the same as one that a base CLI application would provide.
+To be considered a valid plug-in, your plug-in must define at least one command and a corresponding handler. 
 
-See [Command Definition & Processing] for more information about command handlers.
+The syntax for a command handler is the same whether you are developing a plug-in or a CLI application. For more information about command handlers, see [Command Definition & Processing]. 
 
-### Example Plug-in Handler (TypeScript)
+**Plug-in Handler Example (TypeScript)**:
+
 The following code example shows a basic sample plug-in handler written in TypeScript. Use this example as reference when creating your own plug-ins: 
 
 ```TypeScript
