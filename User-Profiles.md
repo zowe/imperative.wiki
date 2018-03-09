@@ -116,7 +116,7 @@ The following example illustrates the instantiation of the Basic Profile Manager
 
 **Note:** The example assumes that the users "Fruit-CLI" profiles are stored in their home directory (Imperative automatically generates the hidden CLI directory and the `/profiles/` directory). 
 ```
-const tastyProfile = new BasicProfileManager({
+const tastyProfile = await new BasicProfileManager({
     profileRootDirectory: require("os").homedir() + "/.fruit-cli/profiles/",
     type: "banana"
 }).load({name: "tasty"});
