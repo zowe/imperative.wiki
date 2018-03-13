@@ -35,7 +35,7 @@ After you install a plug-in to a CLI application, we recommend that you issue th
 
 The command response provides you with details or error messages about how a plug-in integrates with the application.
 
-# Plugin Command Group
+# Plugins Command Group
 
 When your CLI has plug-ins enabled, a command group named `plugin` is added to the base CLI by the Imperative CLI Framework. The plugin command group lets you to manage plug-in packages for your application. 
 
