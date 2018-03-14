@@ -1,6 +1,6 @@
 ## **_IMPERATIVE_**
-* [Home](./wiki)
-* [Quickstart](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Quickstart)
+* [Home](./wiki/home.md)
+* [Quickstart](./wiki/Quickstart)
 * [Core Features](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Core-Features)
   * [Command Handler Responses](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Command-Responses)
   * [Command Definition & Processing](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/Command-Definition-&-Processing)
