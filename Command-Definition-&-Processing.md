@@ -5,7 +5,7 @@ Imperative CLI Framework is a command processing system (a command-line interfac
 * [Configuration File Format](#configuration-file-format)
 
 **More information:**
-* [Implementing User Profiles with Your Applications](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/User-Profiles)
+* [Implementing User Profiles with Your Applications](./User-Profiles)
 
 
 # Create Imperative CLI Projects
@@ -108,4 +108,4 @@ In a concept that is similar to that of the configurationModule (mentioned above
 You create the configuration files to define profiles, commands, plug-ins, and any other configurations for your project in the form of JSON documents.
 
 **More information:**
-* [JSON Responses](https://github-isl-01.ca.com/brightside/imperative-cli/wiki/JSON-Responses)
+* [JSON Responses](./JSON-Responses)
