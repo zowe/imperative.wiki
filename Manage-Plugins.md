@@ -3,7 +3,7 @@ This section explains how to install, configure, and manage plug-ins for an appl
 Your CLI application must have plug-ins enabled at the time of initialization if you want to install, configure, and manage plugins with the commands in this section. For more information about how a CLI developer can enable or disable plug-ins, see [Enable Plug-ins].
 
  - [Plugin Management Facility (PMF)](#plugin-management-facility-pmf)
- - [Plugin Command Group](#Plugin-command-group)
+ - [Plugins Command Group](#Plugins-command-group)
 
 # How Plug-ins Work
 
@@ -15,7 +15,7 @@ You can use commands in the [plugins command group] to interact with the PMF, if
 
 `Plugins.json` is the file that Imperative CLI Framework uses to manage and load installed plug-ins. Every plug-in has a `package.json` file that contains the code structure of the plug-in. 
 
-You use the commands in the [plugin command group] to instruct the PMF to install the contents of `package.json` into `plugins.json`.
+Use commands in the [plugins command group] to register the package that is defined in `package.json` in `plugins.json`.
 
 ## How Plug-in Validation Works
 
@@ -24,7 +24,7 @@ Before you install a plug-in, understand how the PMF verifies that the plug-in i
 1. You issue a `cli plugins install ` command to install the plug-in to an application.
 2. The PMF registers the plug-in in `plugins.json`.
 3. A user issues a command from the command line that initializes the application.
-4. The PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or with other plug-ins. The PMF The PMF presents error messages during validation when a plug-in does not integrate with existing functionality. 
+4. The PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or with other plug-ins. The PMF presents error messages during validation when a plug-in does not integrate with existing functionality. 
 
 **Important!** The PMF does NOT validate the plug-in during installation with the `cli plugins install <pluginName>` command. You must manually validate a plug-in after installation to ensure that it integrates with the application. 
 
@@ -37,7 +37,7 @@ The command response provides you with details or error messages about how a plu
 
 # Plugins Command Group
 
-When your CLI has plug-ins enabled, a command group named `plugin` is added to the base CLI by the Imperative CLI Framework. The plugin command group lets you to manage plug-in packages for your application. 
+When your CLI has plug-ins enabled, a command group named `plugin` is added to the base CLI by the Imperative CLI Framework. The plugins command group lets you to manage plug-in packages for your application. 
 
 **Note:** If your CLI does NOT have plug-ins enabled, the plugins command group is not available for use. For more information about how a CLI developer can enable or disable plug-ins, see [Enable Plug-ins].
 
@@ -96,11 +96,11 @@ The command is equivalent to using [npm uninstall](https://docs.npmjs.com/cli/un
 ### Uninstall Command Usage
 The `uninstall` command has the following syntax:
 ```commandline
-cli plugins uninstall <plugin...>
+cli plugins uninstall [plugin]
 ```
 where:
 
-* `<plugin...>` is the name of a plug-in installed in plugins.json. You can specify multiple plugin names on this command. For example, `cli plugin uninstall plugin1 plugin2 plugin3`
+* `<plugin>` is the name of a plug-in in plugins.json that you want to uninistall. 
 
 ## Update Command
 The `update` command lets you update a plug-in to the most current version. After a successful update, plugins.json file contains the latest version of a plug-in.
@@ -113,7 +113,7 @@ The `update` command has the following syntax:
 cli plugins update [plugin...] [--registry <registry>]
 ```
 where: 
-- `[plugin...]` is the name of an installed plug-in package in package.json. This parameter is optional. If you omit this parameter, the command updates every plug-in in plugins.json to the most current version.
+- `[plugin...]` is the name of an installed plug-in package in package.json. 
     - **Tip:** You can use npm semantic versioning to specify a plug-in version to update to. If you do not include a version, the command refers to the plugins.json file to determine the version to update. For more information, see [npm semver].
 - `[--registry <registry>]` lets you install a plug-in from a registry that is different from the registry of the original installation. This flag is optional. If you omit this flag, the registry is retrieved from plug-ins.json.
 
