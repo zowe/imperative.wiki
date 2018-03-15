@@ -203,7 +203,7 @@ import { Imperative } from "imperative-cli"
 const appLogger = Imperative.api.appLogger;
 appLogger.debug("My debug data");
 ```
-## Log to an Imperative CLI Framework log File
+## Log to an Imperative CLI Framework Log File
 Use the following syntax:
 ```typescript
 import { Imperative } from "imperative-cli"
