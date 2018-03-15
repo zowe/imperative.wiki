@@ -11,8 +11,9 @@ The initial Imperative CLI Framework configuration document, named `IImperativeC
 
 
 # Configure Logging
-To set up Imperative CLI Framework, configure the following configuration files:
-* `IImperativeLoggingConfig.ts` (Imperative CLI Framework Logging): The following example illustrates how to configure the `IImperativeLoggingConfig.ts` configuration file:
+To set up Imperative CLI Framework, configure the following configuration files:   
+* `IImperativeLoggingConfig.ts` (Imperative CLI Framework Logging):   
+The following example illustrates how to configure the `IImperativeLoggingConfig.ts` configuration file:
 ```
   export interface IImperativeLoggingConfig {
 
@@ -49,7 +50,8 @@ To set up Imperative CLI Framework, configure the following configuration files:
      */
     apiName?: string;
 ```
-* `IImperativeLogsConfig.ts` (Imperative CLI Framework Logs): The following example illustrates how to configure the `IImperativeLogsConfig.ts` configuration file:
+* `IImperativeLogsConfig.ts` (Imperative CLI Framework Logs):   
+The following example illustrates how to configure the `IImperativeLogsConfig.ts` configuration file:
 ```
    export interface IImperativeLogsConfig {
 
@@ -75,7 +77,8 @@ To set up Imperative CLI Framework, configure the following configuration files:
     [key: string]: any;
 }
 ```
-* `IImperativeConfig.ts` (Imperative CLI Framework Command Line Application Configuration): The following example illustrates how to configure your command line application to use Imperative CLI Framework logging:
+* `IImperativeConfig.ts` (Imperative CLI Framework Command Line Application Configuration):  
+The following example illustrates how to configure your command line application to use Imperative CLI Framework logging:
 ```   
 import {ICommandDefinition} from "../../../cmd";
 import {IImperativeProfileConfig} from "./IImperativeProfileConfig"
@@ -189,9 +192,6 @@ export interface IImperativeConfig {
     secondaryTextColor?: string;
 }
 ```
-
-
-
 
 # Logging Using the Logging API
 The following examples illustrate how to configure logging using the logging API.
