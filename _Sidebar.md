@@ -1,5 +1,5 @@
 ## **_IMPERATIVE_**
-* [Home](./home.md)
+* [Home](https://github.com/gizafoundation/imperative-cli/wiki)
 * [Quickstart](./Quickstart)
 * [Core Features](./Core-Features)
   * [Command Handler Responses](./Command-Responses)
