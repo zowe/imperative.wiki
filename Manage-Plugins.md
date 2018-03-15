@@ -3,19 +3,19 @@ This section explains how to install, configure, and manage plug-ins for an appl
 Your CLI application must have plug-ins enabled at the time of initialization if you want to install, configure, and manage plugins with the commands in this section. For more information about how a CLI developer can enable or disable plug-ins, see [Enable Plug-ins].
 
  - [Plugin Management Facility (PMF)](#plugin-management-facility-pmf)
- - [Plugins Command Group](#Plugins-command-group)
+ - [Plugins Command Group](#plugins-command-group)
 
 # How Plug-ins Work
 
 The Plugin Management Facility (PMF) maintains plug-ins implemented under Imperative CLI Framework. The developer of your CLI application must enable the PMF.
 
-You can use commands in the [plugins command group] to interact with the PMF, if the PMF is enabled.
+You can use commands in the [plugins command group](#plugins-command-group) to interact with the PMF, if the PMF is enabled.
 
 ## Plugins.json
 
 `Plugins.json` is the file that Imperative CLI Framework uses to manage and load installed plug-ins. Every plug-in has a `package.json` file that contains the code structure of the plug-in. 
 
-Use commands in the [plugins command group] to register the package that is defined in `package.json` in `plugins.json`.
+Use commands in the [plugins command group](#plugins-command-group) to register the package that is defined in `package.json` in `plugins.json`.
 
 ## How Plug-in Validation Works
 
