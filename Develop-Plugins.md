@@ -1,6 +1,6 @@
 In this section, we provide best practices and examples to help you start developing plug-ins:
-- [The Plugin Management Facility (PMF)]
-- [Coding Your Plug-in] 
+- [The Plugin Management Facility (PMF)](#the-plugin-management-facility-pmf)
+- [Coding Your Plug-in](#coding-your-plug-in) 
 - [Get Started with the Sample Plug-in](#get-started-with-the-sample-plug-in)
 
 Review the following considerations before you develop a plug-in: 
