@@ -40,11 +40,11 @@ You override the default security manager with the file '`[IImperativeOverrides.
 
 **Important!** Whether you include the class in IImperativeOverrides.ts directly or specify the location of a new class module, your class must meet the requirements listed in [ICredentialManagerConstructor.ts].
 
-[ICredentialManagerConstructor.ts]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/doc/ICredentialManagerConstructor.ts
+[ICredentialManagerConstructor.ts]: https://github.com/gizafoundation/imperative-cli/blob/master/packages/security/src/doc/ICredentialManagerConstructor.ts
 
-[IImperativeOverrides.ts]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/imperative/src/doc/IImperativeOverrides.ts
+[IImperativeOverrides.ts]: https://github.com/gizafoundation/imperative-cli/blob/master/packages/imperative/src/doc/IImperativeOverrides.ts
 
-[DefaultCredentialManager.ts]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/DefaultCredentialManager.ts
+[DefaultCredentialManager.ts]: https://github.com/gizafoundation/imperative-cli/blob/master/packages/security/src/DefaultCredentialManager.ts
 
 [CredentialManagerFactory.ts]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/doc/CredentialManagerFactory.ts
 
