@@ -29,5 +29,5 @@ export interface IImperativeConfig {
      */
     allowPlugins?: boolean;
 ```
-[Plugins Command Group]: ./Manage-Plugins
+[Plugins Command Group]: ./Manage-Plugins#plugins-command-group
 [configurationts file in the sample CLI]: https://github.com/gizafoundation/imperative-cli/blob/DE343673-PluginInitSecurity/packages/imperative/src/doc/IImperativeConfig.ts
