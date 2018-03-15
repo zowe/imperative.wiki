@@ -258,7 +258,7 @@ Example updateProfileFromArgumentsHandler specification:
 ```
 
 #### Auto-generated Validate Profile Command
-The following commands let users check the validity of their existing profiles. For more information, see [Profile Validation](#profile-validation) below. 
+The following commands let users check the validity of their existing profiles. For more information, see [Validate Profiles](#validate-profiles) below. 
 * `sample-cli profiles validate --help`
 * `sample-cli profiles validate banana-profile old-banana`
  
