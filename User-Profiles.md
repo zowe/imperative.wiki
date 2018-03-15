@@ -108,11 +108,11 @@ export default class Handler implements ICommandHandler {
 The handler prints `tasty` to the console/terminal. 
 
 # Programmatic Usage
-Outside of a CLI (from a client app or IDE/Editor extension), you may want to access the users profiles. You can access the users profiles using the [Basic Profile Manager](https://github-isl-01.ca.com/brightside/imperative-cli/blob/8387218c152cf31b1c2678c6dcf1014175e3a8f6/packages/profiles/src/BasicProfileManager.ts).
+Outside of a CLI (from a client app or IDE/Editor extension), you may want to access the users profiles. You can access the users profiles using the [Basic Profile Manager](https://github.com/gizafoundation/imperative-cli/tree/master/packages/profiles/src/BasicProfileManager.ts).
 
 **Example Profile Load:**
 
-The following example illustrates the instantiation of the Basic Profile Manager [(BasicProfileManager.ts)](https://github-isl-01.ca.com/brightside/imperative-cli/blob/8387218c152cf31b1c2678c6dcf1014175e3a8f6/packages/profiles/src/BasicProfileManager.ts). You must supply the directory of the CLI's profiles and a `type`.
+The following example illustrates the instantiation of the Basic Profile Manager [(BasicProfileManager.ts)](https://github.com/gizafoundation/imperative-cli/tree/master/packages/profiles/src/BasicProfileManager.ts). You must supply the directory of the CLI's profiles and a `type`.
 
 **Note:** The example assumes that the users "Fruit-CLI" profiles are stored in their home directory (Imperative automatically generates the hidden CLI directory and the `/profiles/` directory). 
 ```
@@ -167,7 +167,7 @@ For each type of profile defined in your Imperative configuration, one of each o
 
 ##### `sample-cli profiles --help`
 
-![Profiles Help](images/profiles_help.png?raw=true "Profiles Help")
+![Profiles Help](images/profiles_help.png | width=500 "Profiles Help")
 
 #### Auto-generated Create Profile Command
 
