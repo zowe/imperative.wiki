@@ -2,7 +2,7 @@
 * [Home](https://github.com/gizafoundation/imperative-cli/wiki)
 * [Quickstart](./Quickstart)
 * [Core Features](./Core-Features)
-  * [Command Handler Responses](./Command-Responses)
+  * [Command Handler Responses](./Command-Handler-Responses)
   * [Command Definition & Processing](./Command-Definition-&-Processing)
   * [Auto Generated Help](./Auto-Generated-Help)
   * [Experimental Commands](./Experimental-Commands)
