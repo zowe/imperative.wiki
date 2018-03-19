@@ -1,6 +1,12 @@
 In this section, we provide best practices and examples to help you start developing plug-ins:
 - [The Plugin Management Facility (PMF)](#the-plugin-management-facility-pmf)
-- [Coding Your Plug-in](#coding-your-plug-in) 
+    - [How Plug-in Validation Works](#how-plug-in-validation-works)
+    - [How to Validate Your Plug-in Manually](#how-to-validate-your-plug-in-manually)
+- [Coding Your Plug-in](#coding-your-plug-in)
+    - [Develop a Plug-in Package](#develop-a-plug-in-package)
+        - [Define the Plug-in NPM Package:](#define-the-plug-in-npm-package)
+        - [Define Plug-in Configuration](#define-plug-in-configuration)
+    - [Develop a Plug-in Handler](#develop-a-plug-in-handler)
 - [Get Started with the Sample Plug-in](#get-started-with-the-sample-plug-in)
 
 Review the following considerations before you develop a plug-in: 
@@ -10,7 +16,7 @@ Review the following considerations before you develop a plug-in:
 # The Plugin Management Facility (PMF)
 The Plugin Management Facility (PMF) is the mechanism that Imperative CLI Framework uses to maintain and validate plug-ins in an application. Understand this mechanism before you develop.
 
-The PMF code is located in [PluginManagementFacility.ts](https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/plugins/src/PluginManagementFacility.ts)
+The PMF code is located in [PluginManagementFacility.ts](https://github.com/gizafoundation/imperative-cli/blob/master/packages/plugins/src/PluginManagementFacility.ts)
 
 ## How Plug-in Validation Works
 To avoid conflicts during plug-in validation, understand how validation works and review the requirements listed in [Coding Your Plug-in](#coding-your-plug-in). The following scenario demonstrates how plug-ins are validated:
