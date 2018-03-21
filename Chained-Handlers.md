@@ -116,5 +116,5 @@ chainedHandlers: [
 
 For more information, see the `IChainedHandlerEntry`  and `IChainedHandlerArgumentMapping` interfaces in the source code. 
 
-Note: Since only the handler and not the full command definition is provided when using chained handlers, syntax validation is not performed for handlers in the chain. This means that if one of the handlers in your chain has a required option,  However, the options you specify on the overall command will still be validated.
+Note: Since only the handler and not the full command definition is provided when using chained handlers, syntax validation is not performed for handlers in the chain. This means that if one of the handlers in your chain has a required option, the Imperative CLI Framework will not alert you if you have not provided any mapping for that option. However, the syntax of the options you specify on the overall command will still be validated.
 
