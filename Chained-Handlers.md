@@ -47,7 +47,7 @@ Your command definition:
 ### `silent`
 If you specify `true`, no output will be printed for the current handler. This is useful if you want to use the functionality of a command handler but hide its output for a less cluttered user experience.
 
-Example chained handler configuration for a command:
+### Example chained handler configuration for a command:
 ```      
     name: “fruit”,
      options: [
