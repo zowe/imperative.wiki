@@ -4,9 +4,15 @@ In addition to commands with single handlers, you can also create a command from
 
 Command definitions with chained handlers can still define `options` and `positionals`, and are otherwise identical to a typical single-handler command for the Imperative CLI Framework.  The difference is that instead of specifying `handler`, you specify `chainedHandlers`, which is an array of objects matching the `IChainedHandlerEntry` interface.   
 
-Each object in the array specifies: 
-	* `handler`: the path to a command handler. This is one handler in the chain. The handlers will be invoked in the order they are specified in the array of IChainedHandlerEntry objects. 
-	* `mapping`:  An array of objects matching the interface `IChainedHandlerArgumentMapping`. Since it is likely that one or more of the handlers in your chain require command line arguments, you need a way to specify these arguments. You can use the `mapping` field to map either the arguments from the overall command (for example, “--customer-name” from the snippet at the bottom of this page) or fields from the  “data” field of the [command response](https://github.com/gizafoundation/imperative-cli/wiki/Command-Handler-Responses. By default, mappings are assumed to refer to the command response.  You can apply these mappings to the current handler in the chain and any number of future handlers.  If you want to map fields of the response object to arguments, the handler must call `commandParameters.response.data.setObj(<an object here>)`. However, you cannot map fields from the command response to arguments of the current handler in the chain, since the command response is not available until after the handler has been invoked. 
+Each object in the array can specify a `handler`, an argument `mapping`, and whether or not the handler in the chain should be `silent`. 
+
+## Fields of an `IChainedHandlerEntry`
+### `handler`
+
+The path to a command handler. This is one handler in the chain. The handlers will be invoked in the order they are specified in the array of IChainedHandlerEntry objects. 
+
+### `mapping` 
+An array of objects matching the interface `IChainedHandlerArgumentMapping`. Since it is likely that one or more of the handlers in your chain require command line arguments, you need a way to specify these arguments. You can use the `mapping` field to map either the arguments from the overall command (for example, “--customer-name” from the snippet at the bottom of this page) or fields from the  “data” field of the [command response](https://github.com/gizafoundation/imperative-cli/wiki/Command-Handler-Responses. By default, mappings are assumed to refer to the command response.  You can apply these mappings to the current handler in the chain and any number of future handlers.  If you want to map fields of the response object to arguments, the handler must call `commandParameters.response.data.setObj(<an object here>)`. However, you cannot map fields from the command response to arguments of the current handler in the chain, since the command response is not available until after the handler has been invoked. 
 
 Example of mapping a command response field: 
 
@@ -38,8 +44,8 @@ Your command definition:
 ]
 ```
 
-
-	* `silent`: If you specify `true`, no output will be printed for the current handler. This is useful if you want to use the functionality of a command handler but hide its output for a less cluttered user experience.
+### `silent`
+If you specify `true`, no output will be printed for the current handler. This is useful if you want to use the functionality of a command handler but hide its output for a less cluttered user experience.
 
 Example chained handler configuration for a command:
 ```      
