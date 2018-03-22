@@ -1,4 +1,6 @@
-In addition to commands with single handlers, you can also create a command from multiple handlers. This useful when, for example, you have several existing command definitions and would like to create a new command which combines the functionality of those commands. This allows you to re-use your handler code while still providing value to the user. 
+# Chained Handlers
+
+In addition to commands with single handlers, you can create a command from multiple, "chained" handlers. Chained handlers are useful, for example, when you have several existing command definitions and want to create a new command that combines the functionality of the commands. When you chain the handlers, you can re-use your handler code, while still providing value to the user. 
 
 Command definitions with chained handlers can still define `options` and `positionals`, and are otherwise identical to a typical single-handler command for the Imperative CLI Framework.  The difference is that instead of specifying `handler`, you specify `chainedHandlers`, which is an array of objects matching the `IChainedHandlerEntry` interface.   
 
