@@ -7,6 +7,7 @@
   * [Auto Generated Help](./Auto-Generated-Help)
   * [Experimental Commands](./Experimental-Commands)
   * [JSON Responses](./JSON-Responses)
+  * [Chained Handlers](./Chained-Handlers)
   * [Logging](./Logging)
   * [User Profiles](./User-Profiles)
   * [Secure Credential Storage](./Secure-Credential-Storage)
