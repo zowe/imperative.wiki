@@ -64,7 +64,7 @@ Refer to the code comments in the [IProfileProperty](https://github.com/gizafoun
 ### Expose Profiles with optionDefinition Property
 To expose a profile property to CLI users, you must specify an `optionDefinition` for the property. Define an optionDefiniton if users will need to provide input on that property. 
 
-For information about how you apply optionDefinition in a profile schema, see [Auto-generated Create Profile Command](./imperative-cli/wiki/User-Profiles#auto-generated-create-profile-command).
+For information about how you apply optionDefinition in a profile schema, see [Auto-generated Create Profile Command](#auto-generated-create-profile-command).
 
 ### Store Data Securely with the secure Property
 If your application manages sensitive information, such as user passwords or other important data, Imperative CLI Framework provides a mechanism (secure credential manager) to store the data securely. 
