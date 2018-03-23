@@ -55,21 +55,21 @@ The schema document describes the structure of the respective profile `type`. Th
 * For an in-depth look at schema, see [JSON Schema](http://json-schema.org/).
 
 ## Additional Configuration for a Schema Property
-You can define the following properties of a schema to refine the profile functionality further:
+You can specify the following properties of a schema to further refine the functionality of a profile:
 - [optionDefinition](#expose-profiles-with-optiondefinition-property)
 - [secure](#store-data-securely-with-the-secure-property)
 
-Refer to the code comments in [IProfileProperty](https://github.com/gizafoundation/imperative-cli/blob/master/packages/profiles/src/doc/definition/IProfileProperty.ts) interface for more information.
+Refer to the code comments in the[IProfileProperty](https://github.com/gizafoundation/imperative-cli/blob/master/packages/profiles/src/doc/definition/IProfileProperty.ts) interface for more information.
 
 ### Expose Profiles with optionDefinition Property
 To expose a profile property to CLI users, you must specify an `optionDefinition` for the property. Define an optionDefiniton if users will need to provide input on that property. 
 
-For more and information about how optionDefinition can be applied in a profile schema, see [Auto-generated Create Profile Command](./imperative-cli/wiki/User-Profiles#auto-generated-create-profile-command).
+For information about how you apply optionDefinition in a profile schema, see [Auto-generated Create Profile Command](./imperative-cli/wiki/User-Profiles#auto-generated-create-profile-command).
 
 ### Store Data Securely with the secure Property
 If your application manages sensitive information, such as user passwords or other important data, Imperative CLI Framework provides a mechanism (secure credential manager) to store the data securely. 
 
-You can specify the `secure` as a profile schema property to indicate that you want the data in that field to be stored securely. For example:
+You can specify `secure` as a profile schema property to indicate that you want the data in that field to be stored securely. For example:
 
 ```typescript
 myParent: {
