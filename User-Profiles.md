@@ -54,7 +54,7 @@ The schema document describes the structure of the respective profile `type`. Th
 **More information:**
 * For an in-depth look at schema, see [JSON Schema](http://json-schema.org/).
 
-## Additional Configuration for a Schema
+## Additional Configuration for a Schema Property
 You can define additional properties of a schema, `optionDefinition` and `secure`, to further refine the functionality of a profile.
 
 ### Expose Profiles with optionDefinition Property
@@ -62,7 +62,7 @@ To expose a profile property to CLI users, you must specify an `optionDefinition
 
 For more and information and examples of optionDefinition in a profile schema, see [Auto-generated Create Profile Command](./imperative-cli/wiki/User-Profiles#auto-generated-create-profile-command)
 
-#### Store Data Securely with the secure Property
+### Store Data Securely with the secure Property
 If your application manages sensitive information, such as user passwords or other important data, Imperative CLI Framework provides a mechanism to store the data securely. 
 
 You can specify the `secure` as a profile schema property to indicate that you want the data in that field to be stored securely. For example:
