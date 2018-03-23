@@ -59,6 +59,7 @@ You can define the following additional properties of a schema to further refine
 - [optionDefinition](#expose-profiles-with-optiondefinition-property)
 - [secure](#store-data-securely-with-the-secure-property)
 
+Refer to the code in [IProfileProperty](https://github.com/gizafoundation/imperative-cli/blob/master/packages/profiles/src/doc/definition/IProfileProperty.ts) interface for more information.
 
 ### Expose Profiles with optionDefinition Property
 To expose a profile property to CLI users, you must specify an `optionDefinition` for the property. Define an optionDefiniton if the the user will need to provide input on that property. 
@@ -66,7 +67,7 @@ To expose a profile property to CLI users, you must specify an `optionDefinition
 For more and information and examples of optionDefinition in a profile schema, see [Auto-generated Create Profile Command](./imperative-cli/wiki/User-Profiles#auto-generated-create-profile-command)
 
 ### Store Data Securely with the secure Property
-If your application manages sensitive information, such as user passwords or other important data, Imperative CLI Framework provides a mechanism to store the data securely. 
+If your application manages sensitive information, such as user passwords or other important data, Imperative CLI Framework provides a mechanism (secure credential manager) to store the data securely. 
 
 You can specify the `secure` as a profile schema property to indicate that you want the data in that field to be stored securely. For example:
 
@@ -108,7 +109,7 @@ myParent: {
           type: "string"
         },
 ``` 
-For more information about how the Secure Profile Manager works, and how to override the manager with your own secure storage mechanism, see [Secure Profile Manager](secure-credential-storage).
+For more information about how the secure profile manager works, and how to override the manager with your own secure storage mechanism, see [Secure Credential Manager](secure-credential-storage).
 
 # Configure Commands to Load Profiles
 After you define the profile `types` on your configuration document, you specify the profile `type` (or types) that you want the command to load in the `profiles` property in the command definition document.
