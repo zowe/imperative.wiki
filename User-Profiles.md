@@ -61,7 +61,7 @@ You can specify the following properties of a schema to further refine the funct
 
 Refer to the code comments in the [IProfileProperty](https://github.com/gizafoundation/imperative-cli/blob/master/packages/profiles/src/doc/definition/IProfileProperty.ts) interface for more information.
 
-### Expose Profiles with optionDefinition Property
+### Expose Profile Options with optionDefinition Property
 To expose a profile property to CLI users, you must specify an `optionDefinition` for the property. Define an optionDefiniton if users will need to provide input on that property. 
 
 For information about how you apply optionDefinition in a profile schema, see [Auto-generated Create Profile Command](#auto-generated-create-profile-command).
@@ -70,6 +70,8 @@ For information about how you apply optionDefinition in a profile schema, see [A
 If your application manages sensitive information, such as user passwords or other important data, Imperative CLI Framework provides a mechanism (secure credential manager) to store the data securely. 
 
 You can specify `secure` as a profile schema property to indicate that you want the data in that field to be stored securely. For example:
+
+**Note:** If you do not specify a value for `secure`, or if you specify `false` for secure, the data is stored in plain text. 
 
 ```typescript
 myParent: {
@@ -109,6 +111,8 @@ myParent: {
           type: "string"
         },
 ``` 
+
+
 
 For more information about how the secure profile manager works, and how to override the manager with your own secure storage mechanism, see [Secure Credential Manager](secure-credential-storage).
 
