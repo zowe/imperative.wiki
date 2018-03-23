@@ -2,9 +2,9 @@
 
 In addition to commands with single handlers, you can create a command from multiple, "chained" handlers. Chained handlers are useful, for example, when you want to create a command that combines the functionality from other existing commands. Chaining your commands lets you re-use existing handler code and provide value to your users. 
 
-With chained handlers, you define `options` and `positionals` in your command definitions. Command definitions that use chained handlers are identical to that of command definitions that use single handler commands. With chained handlers, you specify `chainedHandlers` instead of `handler`.
+You can still define `options` and `positionals` in command definitions that contain chained handlers. In the Imperative CLI Framework, command definitions that contain chained handlers are identical to command definitions that contain one handler. With chained handlers, you specify `chainedHandlers` instead of `handler`.
 
-`chainedHandlers` is an array of objects that correspond to the `IChainedHandlerEntry` interface. In each object in the `chainedHandlers` array, you specify a `handler`, an argument `mapping`, and whether the handler in the chain should be `silent`. 
+`chainedHandlers` is an array of objects that implement the `IChainedHandlerEntry` interface. In each object in the `chainedHandlers` array, you specify a `handler`, an argument `mapping`, and whether the handler in the chain should be `silent`. 
 
 ## Fields Contained in the `IChainedHandlerEntry` Interface
 ### `handler`
@@ -86,7 +86,7 @@ chainedHandlers: [
               {
                 from: "fruitType",
                 to: "fruitType",
-                applyToHandlers: [TWO_AHEAD]
+                applyToHandlers: [2]
               }]
           },
           {
@@ -122,7 +122,7 @@ chainedHandlers: [
   
 ```
 
-For more information, see the `IChainedHandlerEntry` and `IChainedHandlerArgumentMapping` interfaces in the source code. 
+For more information, see the [`IChainedHandlerEntry`](./packages/cmd/src/doc/handler/IChainedHandlerEntry.ts) and [`IChainedHandlerArgumentMapping`](./packages/cmd/src/doc/handler/IChainedHandlerArgumentMapping.ts) interfaces in the source code. 
 
-**Note:** Only the handler (*not* the full command definition) is provided when using chained handlers. As a result, syntax validation is not performed for handlers in the chain. When one of the handlers in your chain contains a required option, Imperative CLI Framework alerts you only when you specify mapping for the option. However, Imperative CLI Framework validates the syntax for the options that you specified for the command that contains chained handlers.
+**Important!** Imperative CLI Framework validates only the syntax for the options that are associated with **the commands** that contain chained handlers. The framework does not validate the syntax for the options that are associated with the individual, chained handlers. Imperative CLI Framework behaves in this manner because it cannot access (or read) the original command definitions for the handlers. 
 
