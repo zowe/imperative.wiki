@@ -55,7 +55,10 @@ The schema document describes the structure of the respective profile `type`. Th
 * For an in-depth look at schema, see [JSON Schema](http://json-schema.org/).
 
 ## Additional Configuration for a Schema Property
-You can define additional properties of a schema, `optionDefinition` and `secure`, to further refine the functionality of a profile.
+You can define the following additional properties of a schema to further refine the functionality of a profile:
+- [optionDefinition](#expose-profiles-with-optiondefinition-property)
+- [secure](#store-data-securely-with-the-secure-property)
+
 
 ### Expose Profiles with optionDefinition Property
 To expose a profile property to CLI users, you must specify an `optionDefinition` for the property. Define an optionDefiniton if the the user will need to provide input on that property. 
@@ -105,7 +108,7 @@ myParent: {
           type: "string"
         },
 ``` 
-For more information about how the Secure Profile Manager works, and how to override the manager with your own secure storage mechanism, see [Secure Profile Manager](secure-credential-storage)
+For more information about how the Secure Profile Manager works, and how to override the manager with your own secure storage mechanism, see [Secure Profile Manager](secure-credential-storage).
 
 # Configure Commands to Load Profiles
 After you define the profile `types` on your configuration document, you specify the profile `type` (or types) that you want the command to load in the `profiles` property in the command definition document.
