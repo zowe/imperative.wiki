@@ -56,7 +56,7 @@ The schema document describes the structure of the respective profile `type`. Th
 
 ## Additional Configuration for a Schema Property
 You can specify the following properties of a schema to further refine the functionality of a profile:
-- [optionDefinition](#expose-profiles-with-optiondefinition-property)
+- [optionDefinition](#expose-profile-options-with-optiondefinition-property)
 - [secure](#store-data-securely-with-the-secure-property)
 
 Refer to the code comments in the [IProfileProperty](https://github.com/gizafoundation/imperative-cli/blob/master/packages/profiles/src/doc/definition/IProfileProperty.ts) interface for more information.

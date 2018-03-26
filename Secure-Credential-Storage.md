@@ -30,6 +30,8 @@ Imperative CLI Framework implements keytar functionality in the following files.
 * `[CredentialManagerFactory.ts]`: A wrapper class that controls access to the credential manager. All calls to the credential manager must be done through this class. 
 * `[ICredentialManagerConstructor.ts]` This interface verifies that a credential manager class adheres to required arguments. If you implement a custom credential manager, refer to the code comments and ensure that your credential manager satisfies this interface.
 
+**Note:** The default credential manager has limitations on the amount of data that can be stored in a single property due to restrictions enforced by some operating systems. Consider this restriction when deciding whether to implement a custom credential manager or use the default. 
+
 # Implement a Custom Credential Manager
 
 If keytar does *not* meet the security requirements for your organization, you can override the default implementation with a credential storage mechanism of your choice.
