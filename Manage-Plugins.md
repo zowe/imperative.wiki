@@ -1,6 +1,8 @@
 This section explains how to install, configure, and manage plug-ins for an application that is built on the Imperative CLI Framework. 
 
-Your CLI application must have plug-ins enabled at the time of initialization if you want to install, configure, and manage plugins with the commands in this section. For more information about how a CLI developer can enable or disable plug-ins, see [Enable Plug-ins].
+Your CLI application must have plug-ins enabled if you want to install, configure, and manage plugins. For more information about how a CLI developer can enable or disable plug-ins, see [Enable Plug-ins].
+
+**Important!** Imperative CLI Framework plug-ins can gain control of your CLI application legitimately during the execution of every command. Install 3rd party plug-ins at your own risk. CA Technologies makes no warranties regarding the use of 3rd party plug-ins.
 
  - [Plugin Management Facility (PMF)](#plugin-management-facility-pmf)
  - [Plugins Command Group](#plugins-command-group)
