@@ -10,7 +10,7 @@
   * [Chained Handlers](./Chained-Handlers)
   * [Logging](./Logging)
   * [User Profiles](./User-Profiles)
-  * [Secure Credential Storage](./Secure-Credential-Storage)
+    * [Secure Credential Storage](./Secure-Credential-Storage)
   * [REST Client](./REST-Client)
   * [Progress Bars](./Progress-Bars)
 * [Plugins](./Plugins)
