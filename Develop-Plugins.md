@@ -129,6 +129,11 @@ export default class FooHandler implements ICommandHandler {
 }
 ```
 
+## Implement Profiles
+A plug-in can introduce new profile types to an existing CLI application. Develop profiles for commands in the same way that you develop profiles for an application.
+
+For more information, see [User Profiles](user-profiles.md).
+
 # Get Started with the Sample Plug-in
 We provide a **sample plug-in** that you can use as a starting point for developing your own plug-ins. See the README.md file in the Sample Plugin GitHub repository for more information on how to build the sample plug-in and install it to a CLI application:
 
