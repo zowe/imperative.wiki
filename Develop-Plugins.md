@@ -47,47 +47,14 @@ The following requirements must be met for your plug-in to function after you in
     - Have unique command group names that do not exist in the base CLI application. This restriction includes command groups that were added previously by other plug-ins.
     - Have a valid command tree structure.
 
-## Develop a Plug-in Package
-Review the following elements of `package.json` to understand the required code structure. Use this example as reference when creating your own plug-ins.
-
-**Plugins.json Example:**
-```JSON
-{
-    "name": "imperative-sample-plugin",
-    "version": "1.0.1",
-    "description": "Some description",
-    "main": "lib/index.js",
-    "imperative": {
-        "name": "PluginGroupName",
-        "rootCommandDescription": "Plugin commands to do great things",
-        "pluginBaseCliVersion": "^1.0.0",
-        "pluginHealthCheck": "./lib/sample-plugin/healthCheck",
-        "definitions": [
-            {
-                "name": "foo",
-                "type": "command",
-                "description": "dummy foo command",
-                "handler": "./lib/sample-plugin/cmd/foo/foo.handler"
-            },
-            {
-                "name": "bar",
-                "type": "command",
-                "description": "dummy bar command",
-                "handler": "./lib/sample-plugin/cmd/bar/bar.handler"
-            }
-        ]
-    }
-}
-```
-
-### Define the Plug-in NPM Package:
+## Define the Plug-in NPM Package:
 A plug-in requires `name`, `version`, `description`, and `main` parameters to define the Node Package Manager (npm) package:
 
 See [npm documentation about package.json](https://docs.npmjs.com/files/package.json) for more information about these properties.
 
-### Define Plug-in Configuration
+## Define Plug-in Configuration
 
-You provide plug-in configuration to Imperative CLI Framework through the `imperative` object property in `package.json`. The `imperative` configuration object for a plug-in is a subset of the configuration object provided by a base CLI application.
+Provide plug-in configuration in the same way that you configure a CLI application. For more information about configuration for an application or plug-in, see [Command Definition & Processing].
 
 You must specify the following configuration properties for a plug-in:
 
@@ -99,10 +66,8 @@ You must specify the following configuration properties for a plug-in:
 Optionally, specify the following configuration properties for your plug-in:
 
 - `pluginBaseCliVersion` - The version of the base CLI application that your plug-in is compatible with.
-- `pluginHealthCheck` - The location of your plug-in's health check handler.
-
-For more information about these properties, refer to code comments in the `IImperativeConfig` interface.
-
+- `pluginHealthCheck` - The location of your plug-in's health check handler
+.
 ## Develop a Plug-in Handler
 
 To be considered a valid plug-in, your plug-in must define at least one command and a corresponding handler. 

@@ -16,13 +16,13 @@ To use the Imperative CLI Framework, add Imperative CLI as a dependency, and cal
 
 # Configure Imperative CLI Projects
 
-You create command definition documents that define the (command) syntax that your project requires. The configuration object also lets you define other settings that you want to specify for your project. For example, you can specify the configuration profiles that you want to let users to create and use, define the highlighting colors in the project UI, format custom help text, and so on.
+You create command definition documents that define the command syntax that your project requires. The configuration object also lets you define other settings that you want to specify for your project. For example, you can specify the configuration profiles that you want to let users to create and use, define the highlighting colors in the UI, format custom help text, and more.
 
-The command definition document lets you describe the desired command syntax and any settings that you want to specify, such as any configuration profiles that you want to allow users to create and use, highlighting colors, custom help text formatting, and so on.
+You define the command syntax for your project in the command definition document in a tree-like structure. You construct the definitions fields with an array of the definition trees. Each entry in the array is assumed to be a child tree of the root command. You can nest commands in the trees arbitrarily deep, which can be useful for organizing complex CLIs or CLIs whose syntax is similar to natural language.
 
-You define the command syntax for your project in the Command definition document in a tree-like structure. You construct the definitions fields with an array of the definition trees. Each entry in the array is assumed to be a child tree of the root command. You can nest commands in the trees arbitrarily deep, which can be useful for organizing complex CLIs or CLIs whose syntax is similar to natural language.
+You define the configuration when you initialize Imperative CLI Framework APIs (through `Imperative.init()`), or you can define the configuration in the `imperative` field of `package.json`. Whether you define the configuration as an argument to `Imperative.init()` or in `package.json`, you can opt to provide a path on the `configurationModule` field of the configuration object. The `configurationModule` should be a `Node.js` javascript file; the default export of which is the full configuration object.
 
-You define CLI applications that you implement with the Imperative CLI Framework using the command definition documents. You define the configuration when you initialize Imperative CLI Framework APIs (through `Imperative.init()`), or you can define the configuration in the imperative field of `package.json`. Whether you define the configuration as an argument to `Imperative.init()` or in `package.json`, you can opt to provide a path on the `configurationModule` field of the configuration object. The `configurationModule` should be a `Node.js` javascript file; the default export of which is the full configuration object.
+For information about the properties to define in your configuaration document, refer to code comments in the IImperativeConfig interface, found in `packages/imperative/src/doc/IImperativeConfig.ts` within the imperative-cli GitHub repository. 
 
 **Example:**
 ```
