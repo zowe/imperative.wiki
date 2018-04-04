@@ -1,8 +1,6 @@
 This section explains how to install, configure, and manage plug-ins for an application that is built on the Imperative CLI Framework. 
 
-Your CLI application must have plug-ins enabled if you want to install, configure, and manage plugins. For more information about how a CLI developer can enable or disable plug-ins, see [Enable Plug-ins].
-
-**Important!** Imperative CLI Framework plug-ins can gain control of your CLI application legitimately during the execution of every command. Install 3rd party plug-ins at your own risk. CA Technologies makes no warranties regarding the use of 3rd party plug-ins.
+Your CLI application must have plug-ins enabled at the time of initialization if you want to install, configure, and manage plugins with the commands in this section. For more information about how a CLI developer can enable or disable plug-ins, see [Enable Plug-ins].
 
  - [Plugin Management Facility (PMF)](#plugin-management-facility-pmf)
  - [Plugins Command Group](#plugins-command-group)
@@ -49,7 +47,7 @@ The plugins group contains the following commands for managing the installed CLI
 - [`list`](#list-command) - List installed plug-ins.
 - [`uninstall`](#uninstall-command) - Uninstall plug-ins.
 - [`update`](#update-command) - Update plug-ins.
-
+- [`validate`](#validate-command) - Verify that plug-ins integrate with the base application properly.
 
 The following syntax is the format of a command in the plugins command group, where `cli` is the root name of the application:
 
@@ -119,6 +117,21 @@ where:
     - **Tip:** You can use npm semantic versioning to specify a plug-in version to update to. If you do not include a version, the command refers to the plugins.json file to determine the version to update. For more information, see [npm semver].
 - `[--registry <registry>]` lets you install a plug-in from a registry that is different from the registry of the original installation. This flag is optional. If you omit this flag, the registry is retrieved from plug-ins.json.
 
+## Validate Command
+The validate command runs tests against all plug-ins (or against a plug-in that you specify) and verifies that plug-ins integrate with the base application properly. The tests confirm that the plug-in does not conflict with existing command groups in the base application. 
+
+We recommend that you issue the validate command after you install a new plug-in or when you encounter problems with a plug-in.
+
+### Validate Command Usage
+The `validate` command has the following syntax:
+```commandline
+cli plugins validate [plugin]
+```
+
+where:
+- `[plugin]` is the name of a plug-in that you want to validate. If you do not specify a plug-in name, all installed plug-ins are validated. 
+
+Note: The plug-in name is not always the same as name of the NPM package name.
 
 [Config Group]: #config-group
 [Plugins Command Group]: #plugin-command-group
