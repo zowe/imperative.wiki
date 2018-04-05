@@ -131,7 +131,7 @@ cli plugins validate [plugin]
 where:
 - `[plugin]` is the name of a plug-in that you want to validate. If you do not specify a plug-in name, all installed plug-ins are validated. 
 
-Note: The plug-in name is not always the same as name of the NPM package name.
+**Note:** The plug-in name is not always the same as name of the NPM package name.
 
 [Config Group]: #config-group
 [Plugins Command Group]: #plugin-command-group
