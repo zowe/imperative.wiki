@@ -1,3 +1,16 @@
+# npm Package Requirements
+
+Any package that wishes to make use of the imperative-cli framework must include `@types/yargs` as a `devDependency` in their **package.json** file. The suggested version to use is `8.0.2`.
+
+##### package.json content
+```JSON
+{
+  "devDependencies": {
+    "@types/yargs": "8.0.2"
+  }
+}
+```
+
 # Get Started with the Sample CLI Application
 We provide a **sample CLI application** that you can use to get started developing your own CLI application. See the README.md file in the Sample CLI GitHub repository for more information:
 
