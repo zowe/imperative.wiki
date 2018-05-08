@@ -2,8 +2,7 @@
 
 Any application that you build using Imperative CLI Framework must include `@types/yargs` as a `devDependency` in the **package.json** file. The suggested version to use is `8.0.2`.
 
-**Example:**
-##### package.json content
+##### package.json content:
 ```JSON
 {
   "devDependencies": {
