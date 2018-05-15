@@ -8,11 +8,11 @@ When you initialize a CLI application, you set a parameter to enable or disable 
 
 # Enable the Plugin Management Facility (PMF)
 
-The PMF is enabled by default in the `allowPlugins` parameter in [ImperativeConfig.ts](https://github.com/gizafoundation/imperative-cli/blob/master/packages/imperative/src/doc/IImperativeConfig.ts).
+The PMF is enabled by default in the `allowPlugins` parameter in [ImperativeConfig.ts](https://github.com/gizafoundation/imperative-framework/blob/master/packages/imperative/src/doc/IImperativeConfig.ts).
 
 You can choose to disable the PMF completely when you do not want to allow plugins in your CLI. When you set `allowPlugins` to false, the PMF is not initialized.
 
-The following example illustrates how to disable plug-ins in [ImperativeConfig.ts](https://github.com/gizafoundation/imperative-cli/blob/master/packages/imperative/src/doc/IImperativeConfig.ts):
+The following example illustrates how to disable plug-ins in [ImperativeConfig.ts](https://github.com/gizafoundation/imperative-framework/blob/master/packages/imperative/src/doc/IImperativeConfig.ts):
 
 ```TypeScript
 import {ICommandDefinition} from "../../../cmd";
@@ -30,4 +30,4 @@ export interface IImperativeConfig {
     allowPlugins?: boolean;
 ```
 [Plugins Command Group]: ./Manage-Plugins#plugins-command-group
-[configurationts file in the sample CLI]: https://github.com/gizafoundation/imperative-cli/blob/DE343673-PluginInitSecurity/packages/imperative/src/doc/IImperativeConfig.ts
+[configurationts file in the sample CLI]: https://github.com/gizafoundation/imperative-framework/blob/DE343673-PluginInitSecurity/packages/imperative/src/doc/IImperativeConfig.ts
