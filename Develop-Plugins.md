@@ -79,7 +79,7 @@ The syntax for a command handler is the same whether you are developing a plug-i
 The following code example shows a basic sample plug-in handler written in TypeScript. Use this example as reference when creating your own plug-ins: 
 
 ```TypeScript
-import {ICommandHandler, IHandlerParameters} from "imperative";
+import {ICommandHandler, IHandlerParameters} from "@brightside/imperative";
 
 export default class FooHandler implements ICommandHandler {
   public async process(params: IHandlerParameters): Promise<void> {
