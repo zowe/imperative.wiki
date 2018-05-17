@@ -14,7 +14,7 @@ The initial Imperative CLI Framework configuration document, named `IImperativeC
 To set up Imperative CLI Framework, configure the following configuration files:   
 * `IImperativeLoggingConfig.ts` (Imperative CLI Framework Logging):   
 The following example illustrates how to configure the `IImperativeLoggingConfig.ts` configuration file:
-```
+``` typescript
   export interface IImperativeLoggingConfig {
 
     /**
@@ -52,7 +52,7 @@ The following example illustrates how to configure the `IImperativeLoggingConfig
 ```
 * `IImperativeLogsConfig.ts` (Imperative CLI Framework Logs):   
 The following example illustrates how to configure the `IImperativeLogsConfig.ts` configuration file:
-```
+``` typescript
    export interface IImperativeLogsConfig {
 
     /**
@@ -76,10 +76,10 @@ The following example illustrates how to configure the `IImperativeLogsConfig.ts
 
     [key: string]: any;
 }
-```
+``` 
 * `IImperativeConfig.ts` (Imperative CLI Framework Command Line Application Configuration):  
 The following example illustrates how to configure your command line application to use Imperative CLI Framework logging:
-```   
+``` typescript
 import {ICommandDefinition} from "../../../cmd";
 import {IImperativeProfileConfig} from "./IImperativeProfileConfig"
 import {IImperativeLogsConfig} from "./IImperativeLogsConfig";
