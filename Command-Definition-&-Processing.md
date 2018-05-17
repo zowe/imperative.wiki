@@ -1,7 +1,7 @@
 Imperative CLI Framework is a command processing system (a command-line interface or CLI) that supports the capability to let you (application developers and systems programmers) architect customized tools using collections of plug-ins and utilities that helps you perform your daily business processes.
 
-* [Create Imperative CLI Projects](#create-imperative-framework-projects)
-* [Configure Imperative CLI Projects](#configure-imperative-framework-projects)
+* [Create Imperative CLI Projects](#create-imperative-projects)
+* [Configure Imperative CLI Projects](#configure-imperative-projects)
 * [Configuration File Format](#configuration-file-format)
 
 **More information:**
@@ -22,7 +22,7 @@ You define the command syntax for your project in the command definition documen
 
 You define the configuration when you initialize Imperative CLI Framework APIs (through `Imperative.init()`), or you can define the configuration in the `imperative` field of `package.json`. Whether you define the configuration as an argument to `Imperative.init()` or in `package.json`, you can opt to provide a path on the `configurationModule` field of the configuration object. The `configurationModule` should be a `Node.js` javascript file; the default export of which is the full configuration object.
 
-For information about the properties to define in your configuaration document, refer to code comments in the IImperativeConfig interface, found in `packages/imperative/src/doc/IImperativeConfig.ts` within the imperative-framework GitHub repository. 
+For information about the properties to define in your configuaration document, refer to code comments in the IImperativeConfig interface, found in `packages/imperative/src/doc/IImperativeConfig.ts` within the imperative GitHub repository. 
 
 **Example:**
 ```

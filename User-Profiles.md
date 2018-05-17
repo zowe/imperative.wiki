@@ -1,4 +1,4 @@
-imperative-framework Framework provides application developers with a mechanism to define user profiles. Profiles are simple configuration documents (stored in YAML format) that are intended to persist user configuration properties. A common use case for user profiles is storing multiple sets of *connection details* (for example, host, port, and credentials) to a remote host (for example, sessions in Putty).
+imperative Framework provides application developers with a mechanism to define user profiles. Profiles are simple configuration documents (stored in YAML format) that are intended to persist user configuration properties. A common use case for user profiles is storing multiple sets of *connection details* (for example, host, port, and credentials) to a remote host (for example, sessions in Putty).
 
 * [Defining Profiles](#defining-profiles)
 * [Configure Commands to Load Profiles](#configure-commands-to-load-profiles)
@@ -59,7 +59,7 @@ You can specify the following properties of a schema to further refine the funct
 - [optionDefinition](#expose-profile-options-with-optiondefinition-property)
 - [secure](#store-data-securely-with-the-secure-property)
 
-Refer to the code comments in the [IProfileProperty](https://github.com/gizafoundation/imperative-framework/blob/master/packages/profiles/src/doc/definition/IProfileProperty.ts) interface for more information.
+Refer to the code comments in the [IProfileProperty](https://github.com/gizafoundation/imperative/blob/master/packages/profiles/src/doc/definition/IProfileProperty.ts) interface for more information.
 
 ### Expose Profile Options with optionDefinition Property
 To expose a profile property to CLI users, you must specify an `optionDefinition` for the property. Define an optionDefiniton if users will need to provide input on that property. 
@@ -170,11 +170,11 @@ export default class Handler implements ICommandHandler {
 The handler prints `tasty` to the console/terminal. 
 
 # Programmatic Usage
-Outside of a CLI (from a client app or IDE/Editor extension), you may want to access the users profiles. You can access the users profiles using the [Basic Profile Manager](https://github.com/gizafoundation/imperative-framework/tree/master/packages/profiles/src/BasicProfileManager.ts).
+Outside of a CLI (from a client app or IDE/Editor extension), you may want to access the users profiles. You can access the users profiles using the [Basic Profile Manager](https://github.com/gizafoundation/imperative/tree/master/packages/profiles/src/BasicProfileManager.ts).
 
 **Example Profile Load:**
 
-The following example illustrates the instantiation of the Basic Profile Manager [(BasicProfileManager.ts)](https://github.com/gizafoundation/imperative-framework/tree/master/packages/profiles/src/BasicProfileManager.ts). You must supply the directory of the CLI's profiles and a `type`.
+The following example illustrates the instantiation of the Basic Profile Manager [(BasicProfileManager.ts)](https://github.com/gizafoundation/imperative/tree/master/packages/profiles/src/BasicProfileManager.ts). You must supply the directory of the CLI's profiles and a `type`.
 
 **Note:** The example assumes that the users "Fruit-CLI" profiles are stored in their home directory (Imperative automatically generates the hidden CLI directory and the `/profiles/` directory). 
 ```

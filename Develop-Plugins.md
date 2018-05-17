@@ -16,7 +16,7 @@ Review the following considerations before you develop a plug-in:
 # The Plugin Management Facility (PMF)
 The Plugin Management Facility (PMF) is the mechanism that Imperative CLI Framework uses to maintain and validate plug-ins in an application. Understand this mechanism before you develop.
 
-The PMF code is located in [PluginManagementFacility.ts](https://github.com/gizafoundation/imperative-framework/blob/master/packages/plugins/src/PluginManagementFacility.ts)
+The PMF code is located in [PluginManagementFacility.ts](https://github.com/gizafoundation/imperative/blob/master/packages/plugins/src/PluginManagementFacility.ts)
 
 ## How Plug-in Validation Works
 To avoid conflicts during plug-in validation, understand how validation works and review the requirements listed in [Coding Your Plug-in](#coding-your-plug-in). The following scenario demonstrates how plug-ins are validated:
@@ -79,7 +79,7 @@ The syntax for a command handler is the same whether you are developing a plug-i
 The following code example shows a basic sample plug-in handler written in TypeScript. Use this example as reference when creating your own plug-ins: 
 
 ```TypeScript
-import {ICommandHandler, IHandlerParameters} from "imperative-framework";
+import {ICommandHandler, IHandlerParameters} from "imperative";
 
 export default class FooHandler implements ICommandHandler {
   public async process(params: IHandlerParameters): Promise<void> {
