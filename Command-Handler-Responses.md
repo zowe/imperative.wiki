@@ -8,7 +8,7 @@ The handler response APIs contain all of the methods that are required to formul
 Handlers should **never** issue console messages directly. Doing so breaks the JSON response capabilities of the CLI. For this reason, the `IHandlerResponseApi` contains a `console` property (see `IHandlerResponseConsoleApi` for full details). The console API contains methods that enable the handler to issue log & error messages to the terminal.
 
 **Example Handler With Console Messaging:**
-```
+``` typescript
 export default class HandlerWithMessages implements ICommandHandler {
     public async process(commandParameters: IHandlerParameters): Promise<void> {
         commandParameters.response.console.log("Hello World!");
@@ -21,7 +21,7 @@ export default class HandlerWithMessages implements ICommandHandler {
 If the user requests a JSON response (using `--response-format-json`), additional properties/data can be provided (see `IHandlerResponseDataApi` for full details). A command handler can (optionally) set an API message (a short summary of the command execution/failure) and a data object (containing structured JSON data as a response). For example, a handler may output to stdout a prettified table for the user and place the raw JSON object used to create the table on the data property of the response. The data is not output to the console unless `--response-format-json` is specified. 
 
 **Example Handler With Data:**
-```
+``` typescript
 export default class WithDataObjectHandler implements ICommandHandler {
     public async process(commandParameters: IHandlerParameters): Promise<void> {
         commandParameters.response.data.setMessage("Some data is provided!");
@@ -30,7 +30,7 @@ export default class WithDataObjectHandler implements ICommandHandler {
 }
 ```
 **Example JSON output from Command:**
-```
+``` json
 {
   "success": true,
   "message": "Some data is provided!",
