@@ -228,8 +228,3 @@ Imperative.defaultConsole.debug("My debug data");
 Imperative.console.debug("My debug data");
 ```
 
-[logging_config]: 
-https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/imperative/src/doc/IImperativeLoggingConfig.ts
-[log_config]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/imperative/src/doc/IImperativeLogsConfig.ts
-[imperative_config]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/imperative/src/doc/IImperativeConfig.ts
-

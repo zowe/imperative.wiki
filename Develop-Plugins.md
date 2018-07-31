@@ -3,11 +3,10 @@ In this section, we provide best practices and examples to help you start develo
     - [How Plug-in Validation Works](#how-plug-in-validation-works)
     - [How to Validate Your Plug-in Manually](#how-to-validate-your-plug-in-manually)
 - [Coding Your Plug-in](#coding-your-plug-in)
-    - [Develop a Plug-in Package](#develop-a-plug-in-package)
-        - [Define the Plug-in NPM Package:](#define-the-plug-in-npm-package)
-        - [Define Plug-in Configuration](#define-plug-in-configuration)
+    - [Define the Plug-in NPM Package:](#define-the-plug-in-npm-package)
+    - [Define Plug-in Configuration](#define-plug-in-configuration)
     - [Develop a Plug-in Handler](#develop-a-plug-in-handler)
-- [Get Started with the Sample Plug-in](#get-started-with-the-sample-plug-in)
+    - [Implement Profiles](#implement-profiles)
 
 Review the following considerations before you develop a plug-in: 
 * We recommend that you develop plug-ins in TypeScript. Alternatively, you can develop plug-ins in JavaScript. Regardless of the language with which you develop plug-ins, the architecture that you define must be robust and plug-ins must be well structured.
@@ -22,14 +21,13 @@ The PMF code is located in [PluginManagementFacility.ts](https://github.com/giza
 To avoid conflicts during plug-in validation, understand how validation works and review the requirements listed in [Coding Your Plug-in](#coding-your-plug-in). The following scenario demonstrates how plug-ins are validated:
 
 1. A user runs a `cli plugins install ` command to install the plug-in to an application.
+   The plug-in is validated. Any errors or warnings are displayed to the user.
 2. The PMF registers the plug-in in `plugins.json`.
 3. A user issues a command from the command line that initializes the application.
 4. The PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or with other plug-ins. The PMF logs error messages to a log file during initialization when a plug-in does not integrate with existing functionality. 
 
-**Important!** The PMF does NOT validate the plug-in during installation with the `cli plugins install <pluginName>` command. You must manually validate a plug-in after installation to ensure that it integrates with the application. 
-
 ## How to Validate Your Plug-in Manually 
-After you install a plug-in to a CLI application, we recommend that you issue the following command to run validation against your plug-in:
+After you install a plug-in to a CLI application, you can issue the following command at any time to run validation against your plug-in:
 
 `cli plugins validate <pluginName>`
 
@@ -63,11 +61,10 @@ You must specify the following configuration properties for a plug-in:
     - For more information about the `definitions` configuration property, see [Command Definition & Processing]. 
 - `rootCommandDescription` - A description of the command group that appears in help text.
 
-Optionally, specify the following configuration properties for your plug-in:
+Optionally, specify the following configuration property for your plug-in:
 
-- `pluginBaseCliVersion` - The version of the base CLI application that your plug-in is compatible with.
-- `pluginHealthCheck` - The location of your plug-in's health check handler
-.
+- `pluginHealthCheck` - The location of your plug-in's health check handler.
+
 ## Develop a Plug-in Handler
 
 To be considered a valid plug-in, your plug-in must define at least one command and a corresponding handler. 
@@ -98,15 +95,6 @@ export default class FooHandler implements ICommandHandler {
 A plug-in can introduce new profile types to an existing CLI application. Develop profiles for commands in the same way that you develop profiles for an application.
 
 For more information, see [User Profiles](user-profiles.md).
-
-# Get Started with the Sample Plug-in
-We provide a **sample plug-in** that you can use as a starting point for developing your own plug-ins. See the README.md file in the Sample Plugin GitHub repository for more information on how to build the sample plug-in and install it to a CLI application:
-
-* [Sample Plug-in GitHub Repository](https://github.com/gizafoundation/imperative-sample)
-
-We also provide a **sample CLI application** that you can use to test that your plug-ins work with a basic Imperative CLI Framework application. See the [README.md](https://github.com/gizafoundation/imperative-sample/blob/master/README.md) file in the Sample CLI GitHub repository for more information:
-
-* [Sample CLI Application GitHub Repository](https://github.com/gizafoundation/imperative-sample)
 
 
 [The Plugin Management Facility (PMF)]: #The-Plugin-Management-Facility-(PMF)

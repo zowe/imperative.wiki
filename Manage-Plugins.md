@@ -26,11 +26,9 @@ Before you install a plug-in, understand how the PMF verifies that the plug-in i
 3. A user issues a command from the command line that initializes the application.
 4. The PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or with other plug-ins. The PMF presents error messages during validation when a plug-in does not integrate with existing functionality. 
 
-**Important!** The PMF does NOT validate the plug-in during installation with the `cli plugins install <pluginName>` command. You must manually validate a plug-in after installation to ensure that it integrates with the application. 
-
 ## How to Validate a Plug-in Manually
 
-After you install a plug-in to a CLI application, we recommend that you issue the following command to run validation against the plug-in: 
+After you install a plug-in to a CLI application, you can issue the following command at any time to run validation against the plug-in: 
 `cli plugins validate`
 
 The command response provides you with details or error messages about how a plug-in integrates with the application.
@@ -120,7 +118,7 @@ where:
 ## Validate Command
 The validate command runs tests against all plug-ins (or against a plug-in that you specify) and verifies that plug-ins integrate with the base application properly. The tests confirm that the plug-in does not conflict with existing command groups in the base application. 
 
-We recommend that you issue the validate command after you install a new plug-in or when you encounter problems with a plug-in.
+We recommend that you issue the validate command when you encounter problems with a plug-in.
 
 ### Validate Command Usage
 The `validate` command has the following syntax:

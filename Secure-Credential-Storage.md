@@ -48,5 +48,4 @@ You override the default security manager with the file '`[IImperativeOverrides.
 
 [DefaultCredentialManager.ts]: https://github.com/gizafoundation/imperative-cli/blob/master/packages/security/src/DefaultCredentialManager.ts
 
-[CredentialManagerFactory.ts]: https://github-isl-01.ca.com/brightside/imperative-cli/blob/master/packages/security/src/doc/CredentialManagerFactory.ts
 
