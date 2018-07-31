@@ -1,10 +1,18 @@
 # About Imperative CLI Framework
 Imperative CLI Framework is a command processing system that enables application developers and systems programmers to quickly build customized command line tools by allowing them to focus on adding features rather than creating infrastructure. 
 
-Within the imperative-cli repository, we provide you with all the tools that you need to get started with building your own applications and plug-ins.
+Within the imperative repository, we provide you with all the tools that you need to get started with building your own applications and plug-ins.
 
 ## Get Started Today
+<<<<<<< HEAD
 To get started, review the [core features](./Core-Features) built into Imperative CLI Framework and the [plugin functionality](./Plugins) offered by the framework. You can build a standalone CLI application, or build plug-ins for existing imperative-based applications.
+=======
+To get started, review the [core features](./Core-Features) built into Imperative, the [plugin functionality](./Plugins) offered by the framework, or the [Quickstart page](./Quickstart) to get up and running today!
+
+## Imperative Sample Plug-in
+Imperative CLI Framework lets you extend the functionalities of your applications by implementing plug-ins. We provide a sample plug-in that you can use to get started developing your own plug-ins. For more information, please reference the README.md file in the [imperative-plugins repository](https://github.com/gizafoundation/brightside-sample-plugin).
+
+>>>>>>> 3edbd78c12514b016f20511ad374a7f3b0fe0507
 
 ## Contribution Guidelines 
-If you want to contribute code to Imperative CLI Framework, see our contribution guidelines posted [here](https://github.com/gizafoundation/imperative-cli/blob/master/CONTRIBUTING.md).
+If you want to contribute code to Imperative CLI Framework, see our contribution guidelines posted [here](https://github.com/gizafoundation/imperative/blob/master/CONTRIBUTING.md).

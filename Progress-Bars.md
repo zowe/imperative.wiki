@@ -9,7 +9,8 @@ To implement progress bars, follow these steps:
 3. Update the completion percentage and status messages by updating the fields on the `ITaskWithStatus` object.   
 
 **Example:**
-```import {ICommandHandler, IHandlerParameters, Imperative, ITaskWithStatus, TaskProgress, TaskStage} from "imperative-cli";
+``` typescript
+import {ICommandHandler, IHandlerParameters, Imperative, ITaskWithStatus, TaskProgress, TaskStage} from "@brightside/imperative";
 
 import {setTimeout} from "timers";
 

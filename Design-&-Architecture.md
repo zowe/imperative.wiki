@@ -1,3 +1,3 @@
-Welcome to the imperative-cli wiki!
+Welcome to the imperative wiki!
 
 Its a great something! test test

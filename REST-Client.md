@@ -17,7 +17,7 @@ After you create a *Session*, you invoke RestClient with the proper HTTP verb me
 The following syntax illustrates how to use the HTTP GET verb to get string content from a public API:
 
 ```typescript
-import { Session, RestClient } from "imperative-cli";
+import { Session, RestClient } from "@brightside/imperative";
 
 // define "session" (e.g. how to connect) for non-authenticated endpoint
 const session = new Session({ hostname: "jsonplaceholder.typicode.com" });
@@ -29,7 +29,7 @@ const users = await RestClient.getExpectString(session, "/users");
 The following syntax illustrates how to use the HTTP POST verb with payload to get JSON responses from a public API:
 
 ```typescript
-import { Session, RestClient, Logger } from "imperative-cli";
+import { Session, RestClient, Logger } from "@brightside/imperative";
 
 // describe server input & response object
 interface IPost {
