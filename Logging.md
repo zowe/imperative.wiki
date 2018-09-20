@@ -5,9 +5,9 @@ Applications that use the framework and the logging API can direct their logs to
 
 The initial Imperative CLI Framework configuration document, named `IImperativeConfig`, contains fields named logging of type `IImperativeLogsConfig`. `IImperativeLogsConfig` contains fields to configure `imperativeLogging`, `appLogging`, `consoleLogging`, and `additionalLogging` that are populated by the logging configuration. When you do not specify values for `imperativeLogging`, `appLogging`, or `consoleLogging`. the default values for the fields are used.
 
-- [Setting up logging](setting-up-logging)
-- [Logging using the logging API](logging-using-the-logging-API)
-- [Logging When the Logging API is not available](logging-when-the-logging-API-is-not-available)
+- [Setting up logging](#setting-up-logging)
+- [Logging using the logging API](#logging-using-the-logging-API)
+- [Logging When the Logging API is not available](#logging-when-the-logging-API-is-not-available)
 
 ## Setting up logging
 To set up Imperative CLI Framework, configure the following configuration files:
