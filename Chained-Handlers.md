@@ -4,12 +4,15 @@ You can still define `options` and `positionals` in command definitions that con
 
 `chainedHandlers` is an array of objects that implement the `IChainedHandlerEntry` interface. In each object in the `chainedHandlers` array, you specify a `handler`, an argument `mapping`, and whether the handler in the chain should be `silent`. 
 
-## Fields Contained in the `IChainedHandlerEntry` Interface
-### `handler`
+## Fields contained in the IChainedHandlerEntry interface
+
+The `IChainedHandlerEntry` interface contains the following fields:  
+
+### handler
 
 The path to a command handler. The path represents one of the handlers in the chain. Your command invokes the handlers in the order in which you specify them in the array of the `IChainedHandlerEntry` objects. 
 
-### `mapping` 
+### mapping 
 An array of objects that correspond with the `IChainedHandlerArgumentMapping` interface. Because it is likely that one or more of the handlers in your chain requires command line arguments, you need a mechanism to specify the arguments. You use the `mapping` field to map either the arguments from the command that contains chained handlers (for example, `--customer-name` from the example at the bottom of this page) or the fields from the `data` field of the [command response](working-with-command-handlers). 
 
 By default, the mappings are assumed to refer to the command response. You can apply the mappings to the current handler in the chain, and any number of future handlers. When you want to map fields of the response object to arguments, the handler must call `commandParameters.response.data.setObj(<an object here>)`. 
@@ -122,4 +125,4 @@ chainedHandlers: [
 
 For more information, see the [`IChainedHandlerEntry`](https://github.com/zowe/imperative/packages/cmd/src/doc/handler/IChainedHandlerEntry.ts) and the [`IChainedHandlerArgumentMapping`](https://github.com/zowe/imperative/packages/cmd/src/doc/handler/IChainedHandlerArgumentMapping.ts) interfaces in the source code. 
 
-**Important!** Imperative CLI Framework validates the syntax for only the options that are associated with *the commands* that contain chained handlers. The framework does not validate the syntax for the options that are associated with the individual, chained handlers. Imperative CLI Framework behaves in this manner because you do not provide the original command definitions for the handlers.
+***Important!*** Imperative CLI Framework validates the syntax for only the options that are associated with *the commands* that contain chained handlers. The framework does not validate the syntax for the options that are associated with the individual, chained handlers. Imperative CLI Framework behaves in this manner because you do not provide the original command definitions for the handlers.
