@@ -1,5 +1,5 @@
-## **_IMPERATIVE_**
-* [Home](https://github.com/gizafoundation/imperative/wiki)
+## **_IMPERATIVE CLI FRAMEWORK_**
+* [Home](https://github.com/zowe/imperative/wiki)
 * [Quickstart](./Quickstart)
 * [Core Features](./Core-Features)
   * [Command Handler Responses](./Command-Handler-Responses)
