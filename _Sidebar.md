@@ -12,7 +12,7 @@
   * [User Profiles](./User-Profiles)
     * [Secure Credential Storage](./Secure-Credential-Storage)
   * [REST Client](./REST-Client)
-  * [Implementing progress bars](./Progress-Bars)
+  * [Implementing progress bars](./implementing-progress-bars)
 * [Plugins](./Plugins)
   * [Enable](./Enable-Plugins)
   * [Manage](./Manage-Plugins)
