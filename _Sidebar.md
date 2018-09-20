@@ -1,10 +1,10 @@
-## **_IMPERATIVE CLI FRAMEWORK_**
+## **_IMPERATIVE_**
 * [Home](https://github.com/zowe/imperative/wiki)
 * [Quickstart](./Quickstart)
 * [Core Features](./Core-Features)
   * [Command Handler Responses](./Command-Handler-Responses)
   * [Command Definition & Processing](./Command-Definition-&-Processing)
-  * [Auto Generated Help](./generating-help-automatically)
+  * [Auto Generated Help](./Auto-Generated-Help)
   * [Experimental Commands](./Experimental-Commands)
   * [JSON Responses](./JSON-Responses)
   * [Chained Handlers](./Chained-Handlers)

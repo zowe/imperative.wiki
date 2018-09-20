@@ -1,4 +1,4 @@
-## Working with user profiles
+# Working with user profiles
 Imperative CLI Framework provides application developers with a mechanism to define user profiles. Profiles are simple configuration documents (stored in YAML format) that are intended to persist user configuration properties. A common use case for user profiles is storing multiple sets of *connection details* (for example, host, port, and credentials) to a remote host (for example, sessions in Putty).
 
 * [Defining profiles](#defining-profiles)
