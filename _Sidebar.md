@@ -1,10 +1,10 @@
-## **_IMPERATIVE CLI FRAMEWORK_**
-* [Home](https://github.com/zowe/imperative/wiki)
+## **_IMPERATIVE_**
+* [Home](https://github.com/gizafoundation/imperative/wiki)
 * [Quickstart](./Quickstart)
 * [Core Features](./Core-Features)
   * [Command Handler Responses](./Command-Handler-Responses)
   * [Command Definition & Processing](./Command-Definition-&-Processing)
-  * [Auto Generated Help](./generating-help-automatically)
+  * [Auto Generated Help](./Auto-Generated-Help)
   * [Experimental Commands](./Experimental-Commands)
   * [JSON Responses](./JSON-Responses)
   * [Chained Handlers](./Chained-Handlers)
@@ -12,7 +12,7 @@
   * [User Profiles](./User-Profiles)
     * [Secure Credential Storage](./Secure-Credential-Storage)
   * [REST Client](./REST-Client)
-  * [Implementing progress bars](./implementing-progress-bars)
+  * [Progress Bars](./Progress-Bars)
 * [Plugins](./Plugins)
   * [Enable](./Enable-Plugins)
   * [Manage](./Manage-Plugins)
