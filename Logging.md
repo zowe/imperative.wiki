@@ -6,8 +6,8 @@ Applications that use the framework and the logging API can direct their logs to
 The initial Imperative CLI Framework configuration document, named `IImperativeConfig`, contains fields named logging of type `IImperativeLogsConfig`. `IImperativeLogsConfig` contains fields to configure `imperativeLogging`, `appLogging`, `consoleLogging`, and `additionalLogging` that are populated by the logging configuration. When you do not specify values for `imperativeLogging`, `appLogging`, or `consoleLogging`. the default values for the fields are used.
 
 - [Setting up logging](#setting-up-logging)
-- [Logging using the logging API](#logging-using-the-logging-API)
-- [Logging When the Logging API is not available](#logging-when-the-logging-API-is-not-available)
+- [Logging using the logging API](#logging-using-the-logging-api)
+- [Logging When the Logging API is not available](#logging-when-the-logging-api-is-not-available)
 
 ## Setting up logging
 To set up Imperative CLI Framework, configure the following configuration files:
@@ -109,7 +109,7 @@ consoleLogger.debug("My debug data");
 
 ***Important!:*** Use console logging for only debugging purposes. You should remove console logging after you diagnose the problem. We recommend this approach because console logging can become interleaved with JSON output commands that are invoked with `--response-format-json`, which prevents the output from being parsed properly.
 
-## Logging When the Logging API is not available
+## Logging when the Logging API is not available
 You cannot create the Imperative CLI Framework API object when `Imperative.init()` fails. As a result, you cannot use the `Imperative.api` logging objects. Optionally, you can use `Imperative.console` to write error messages and issue general debugging messages when `Imperative.init()` fails.
 
 The following syntax illustrates the syntax that you can use when `Imperative.init()` fails:
