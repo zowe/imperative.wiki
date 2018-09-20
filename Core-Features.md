@@ -1,20 +1,49 @@
-The Imperative CLI Framework contains the following capabilities:
+# Core features and functionalities
+The Imperative CLI Framework capabilities that are described in the following topics:
 
-* Imperative CLI Framework features a standardized command definition structure and a standardized approach to defining and implementing handlers. The framework also uses standardized command responses, such as messages and JSON response formats. Imperative CLI Framework contains an advanced mechanism for validating syntax. The framework supports the capability to programmatically process compound command handler statements. Imperative CLI Framework contains helper utilities. 
-For more information, see the following articles:
-  * [Command Handler Responses](./Command-Handler-Responses)
-  *	[Command Definition & Processing](./Command-Definition-&-Processing)
-  * [JSON Responses](./JSON-Responses)
-* The framework lets you generate help content automatically. For more information, see [Auto Generated Help](./Auto-Generated-Help).
-* Imperative CLI Framework lets you create user profiles during the configuration process. This capability includes a profile validation infrastructure. Also, the framework features a secure credential store, which helps you manage user profiles.    
-For more information, see the following articles:
-  * [User Profiles](./User-Profiles)
-  * [Secure Credential Storage](./Secure-Credential-Storage)
+## Standardized command definition structure
+Imperative CLI Framework features a standardized command definition structure and a standardized approach to defining and implementing handlers. The framework also uses standardized command responses, such as messages and JSON response formats. Imperative CLI Framework contains an advanced mechanism for validating syntax. The framework supports the capability to programmatically process compound command handler statements. Imperative CLI Framework contains helper utilities.
 
-*	Imperative CLI framework contains a flexible extension framework that lets you add custom plug-ins to CLIs that you create. For more information, see [Plugins](./Plugins).
-* The framework lets you generate CLI reference markdown automatically.
-* Imperative CLI Framework contains the following utilities:
-  * Implement progress bars in your CLI. For more information, see [Progress Bars](./Progress-Bars).
-  * Logging and error handling capabilities. For more information, see [Logging](./Logging).
-  * The ability to generate tables and Pretty JSON files.
-  * The ability to designate Command Groups and commands as Experimental. For more information, see [Experimental Commands](./Experimental-Commands).
+**More information:**
+- [Working with command handler responses]()
+- [Command definition and processing]()
+- [Generating command responses in JSON format]()
+
+## Generate help content
+The framework lets you generate help content automatically.
+
+**More information:**
+- [Generating help automatically]()
+
+## Create user profiles
+Imperative CLI Framework lets you create user profiles during the configuration process. This capability includes a profile validation infrastructure. Also, the framework features a secure credential store, which helps you manage user profiles.
+
+**More information:**
+
+- [Working with plug-in profiles]()
+- [Storing credentials securely]()
+
+## Flexible extension framework
+Imperative CLI framework contains a flexible extension framework that lets you add custom plug-ins to applications that are build on Imperative CLI framework, such as Zowe CLI.
+
+**More information:**
+
+- [Working with plug-ins]()
+
+## CLI reference markdown
+The framework lets you generate CLI reference markdown automatically.
+
+## Utilities
+Imperative CLI Framework contains the following utilities that let you perform the following tasks:
+
+- Implement progress bars in your CLI.
+- Logging and error handling capabilities.
+- Generate tables and Pretty JSON files.
+- Designate command Groups and commands as Experimental.
+
+**More information:**
+
+- [Implementing progress bars]()
+- [Configuring logging]()
+- [Generating command responses in JSON format]()
+- [Implementing experimental commands]()

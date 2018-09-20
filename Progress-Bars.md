@@ -1,9 +1,12 @@
-With Imperative CLI Framework, CLI developers can implement progress bars that display as commands execute. This capability lets users know the status of long-running commands. The following list describes a few examples of long-running commands:
+# Implementing progress bars
+With Imperative CLI Framework, CLI developers can implement progress bars that display as commands execute. This capability lets users know the status of long-running commands.
 
-* The process of executing multiple web requests in a row in sequence
-* The process of reading, analyzing, uploading, or downloading files
+For example: 
 
-To implement progress bars, follow these steps:
+- The process of executing multiple web requests in a row in sequence
+- The process of reading, analyzing, uploading, or downloading files
+
+**Follow these steps:**
 1. Open the handler file for the command for which you want to display a progress bar.
 2. From the handler file, start the progress bar by passing in a simple `ITaskWithStatus` object.
 3. Update the completion percentage and status messages by updating the fields on the `ITaskWithStatus` object.   
@@ -49,5 +52,7 @@ export default class Handler implements ICommandHandler {
 }
 
 ```
+The progress bar functionality in Imperative is based on the node-progress package.
 
-The progress bar functionality in Imperative is based on the [node-progress package](https://github.com/visionmedia/node-progress).
+**More information:**
+- [node-progress package](https://github.com/visionmedia/node-progress)

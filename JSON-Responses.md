@@ -1,8 +1,10 @@
-Imperative CLI Framework lets command line developers build CLIs that generate command responses in JSON format. With this capability, developers can build CLIs that generate command execution results that can be consumed programmatically from other languages, such as Python, Java, and any language that can parse JSON.
+# Generating command responses in JSON format
+Imperative CLI Framework lets plug-in developers build CLIs that generate command responses in JSON format. With this capability, developers can build CLIs that generate command execution results that can be consumed programmatically from other languages, such as Python, Java, and any language that can parse JSON.
 
-By default, all Imperative CLI commands contain a `--response-format-json` option. When you use this option, the command prints the command execution results in JSON format, rather than writing directly to `stdout` and `stderr`.
+By default, all commands that you build on Imperative CLI Framework contain a `--response-format-json` option. When you use this option, the command prints the command execution results in JSON format, rather than writing directly to `stdout` and `stderr`.
 
-**Example:**    
+**Example:**
+
 The sample-cli contains the following example about how you can build CLIs that generate command responses in JSON format:
 ```
 sample-cli goodbye bud --name yodo --response-format-json: 
@@ -13,5 +15,5 @@ sample-cli goodbye bud --name yodo --response-format-json:
   "stderr": "",
   "responseObject": [],
   "errors": []
-} 
+}
 ```
