@@ -1,4 +1,3 @@
-# Core features and functionalities
 The Imperative CLI Framework capabilities that are described in the following topics:
 
 ## Standardized command definition structure
