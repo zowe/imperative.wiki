@@ -13,7 +13,7 @@
     * [Secure Credential Storage](./Secure-Credential-Storage)
   * [REST Client](./REST-Client)
   * [Implementing progress bars](./implementing-progress-bars)
-* [Plugins](./Plugins)
+* [Working with Plug-ins](./Plugins)
   * [Enable](./Enable-Plugins)
   * [Manage](./Manage-Plugins)
   * [Develop](./Develop-Plugins)
