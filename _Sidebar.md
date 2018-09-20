@@ -1,5 +1,5 @@
 ## **_IMPERATIVE_**
-* [Home](./welcome-to-imperative-cli-framework)
+* [Home](https://github.com/zowe/imperative.wiki)
 * [Core Features](./Core-Features)
   * [Command Handler Responses](./working-with-command-handlers)
   * [Command Definition & Processing](./Command-Definition-&-Processing)
