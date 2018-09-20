@@ -1,4 +1,3 @@
-# Implementing progress bars
 With Imperative CLI Framework, CLI developers can implement progress bars that display as commands execute. This capability lets users know the status of long-running commands.
 
 For example: 
