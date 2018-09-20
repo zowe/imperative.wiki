@@ -123,6 +123,6 @@ chainedHandlers: [
   
 ```
 
-For more information, see the [`IChainedHandlerEntry`](https://github.com/zowe/imperative/packages/cmd/src/doc/handler/IChainedHandlerEntry.ts) and the [`IChainedHandlerArgumentMapping`](https://github.com/zowe/imperative/packages/cmd/src/doc/handler/IChainedHandlerArgumentMapping.ts) interfaces in the source code. 
+For more information, see the [`IChainedHandlerEntry`](./imperative/packages/cmd/src/doc/handler/IChainedHandlerEntry.ts) and the [`IChainedHandlerArgumentMapping`](./imperative/packages/cmd/src/doc/handler/IChainedHandlerArgumentMapping.ts) interfaces in the source code. 
 
 ***Important!*** Imperative CLI Framework validates the syntax for only the options that are associated with *the commands* that contain chained handlers. The framework does not validate the syntax for the options that are associated with the individual, chained handlers. Imperative CLI Framework behaves in this manner because you do not provide the original command definitions for the handlers.
