@@ -51,7 +51,7 @@ The following syntax illustrates the mapping of a command response field:
 ]
 ```
 
-### `silent`
+### silent
 When you specify a value of `true`, no output prints for the current handler. Using the `silent` field with a value of `true` is useful when you want to use the functionality of a command handler, but hide its output for a less cluttered user experience.
 
 ## Example: Configuring Chained Handlers for a Command
