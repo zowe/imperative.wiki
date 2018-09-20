@@ -1,12 +1,15 @@
-# Working with plug-ins
 Imperative CLI Framework provides the capability build plug-ins that you integrate with imperative-based applications, such as Zowe CLI.
 
 When you enable the plug-ins feature, consumers of your application can develop their own plug-ins or install third-party plugins. Plug-ins are enabled by default in new applications, but you can manually switch the feature on or off.
 
-- [Using the Plugin Management Facility (PMF)](#using-the-plugin-management-facility-(PMF))
+- [Using the Plugin Management Facility (PMF)](#using-the-plugin-management-facility-pmf)
 - [Enabling the Plugin Management Facility](#enabling-the-plugin-management-facility)
 - [Managing and loading installed plug-ins](#managing-and-loading-installed-plug-ins)
 - [Designing and developing plug-ins](#designing-and-developing-plug-ins)
+    - [Coding plug-ins](#coding-plug-ins)
+    - [Defining the plug-in NPM package:](#defining-the-plug-in-npm-package)
+    - [Defining plug-in configurations](#defining-plug-in-configurations)
+    - [Defining plug-in handlers](#defining-plug-in-handlers)
 - [Implementing profiles](#implementing-profiles)
 
 ## Using the Plugin Management Facility (PMF)
