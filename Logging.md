@@ -7,7 +7,7 @@ The initial Imperative CLI Framework configuration document, named `IImperativeC
 
 - [Setting up logging](#setting-up-logging)
 - [Logging using the logging API](#logging-using-the-logging-api)
-- [Logging When the Logging API is not available](#logging-when-the-logging-api-is-not-available)
+- [Logging when the logging API is not available](#logging-when-the-logging-api-is-not-available)
 
 ## Setting up logging
 To set up Imperative CLI Framework, configure the following configuration files:
