@@ -1,8 +1,7 @@
 ## **_IMPERATIVE_**
 * [Home](https://github.com/zowe/imperative/wiki)
-* [Quickstart](./Quickstart)
 * [Core Features](./Core-Features)
-  * [Command Handler Responses](./Command-Handler-Responses)
+  * [Command Handler Responses](./working-with-command-handlers)
   * [Command Definition & Processing](./Command-Definition-&-Processing)
   * [Auto Generated Help](./Auto-Generated-Help)
   * [Experimental Commands](./Experimental-Commands)
@@ -13,7 +12,7 @@
     * [Secure Credential Storage](./Secure-Credential-Storage)
   * [REST Client](./REST-Client)
   * [Implementing progress bars](./implementing-progress-bars)
-* [Working with Plug-ins](./Plugins)
+* [Working with Plug-ins](./working-with-plug-ins)
   * [Enable](./Enable-Plugins)
   * [Manage](./Manage-Plugins)
   * [Develop](./Develop-Plugins)
