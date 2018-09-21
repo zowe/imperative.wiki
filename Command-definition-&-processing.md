@@ -1,11 +1,11 @@
 Imperative CLI Framework is a command processing system (a command-line interface or CLI) that supports the capability to let you (application developers and systems programmers) architect customized tools using collections of plug-ins and utilities that helps you perform your daily business processes.
 
-* [Create Imperative CLI Framework projects](#create-imperative-CLI-framework-projects)
-* [Configure Imperative CLI Framework Projects](#configure-imperative-cli-framework-projects)
-* [Configuration file format](#configuration-file-format)
+- [Create Imperative CLI Framework projects](#create-imperative-cli-framework-projects)
+- [Configure Imperative CLI Framework projects](#configure-imperative-cli-framework-projects)
+- [Configuration file format](#configuration-file-format)
 
 **More information:**
-* [Implementing User Profiles with Your Applications](./User-Profiles)
+* [Implementing User Profiles with Your Applications](./working-with-user-profiles)
 
 
 ## Create Imperative CLI Framework projects
