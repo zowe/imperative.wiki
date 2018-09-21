@@ -12,5 +12,5 @@
     * [Storing User Credentials Securely](./Storing-user-credentials-securely)
   * [Consuming REST APIs Using the REST Client](./Consuming-REST-APIs-using-the-REST-client)
   * [Implementing Progress Bars](./implementing-progress-bars)
-  * [Developing Plug-ins](./developing-plug-ins)
-  * [Managing Plug-ins](./Managing-Plug-ins)
+  * [Developing Plugins](./developing-plugins)
+  * [Managing Plugins](./Managing-Plugins)
