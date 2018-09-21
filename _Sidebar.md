@@ -1,7 +1,7 @@
 ## **_IMPERATIVE_**
 * [Home](https://github.com/zowe/imperative/wiki)
 * [Core Features](./Core-Features)
-  * [Command Handler Responses](./working-with-command-handlers)
+  * [Working with Command Handler Responses](./working-with-command-handlers)
   * [Command Definition & Processing](./Command-Definition-&-Processing)
   * [Auto Generated Help](./Auto-Generated-Help)
   * [Experimental Commands](./Experimental-Commands)
