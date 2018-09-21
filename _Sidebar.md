@@ -6,7 +6,7 @@
   * [Generating Help Automatically](./Generating-help-automatically)
   * [Experimental Commands](./Experimental-Commands)
   * [Generating Command Responses in JSON Format](./Generating-command-responses-in-JSON-format)
-  * [Chained Handlers](./Chained-Handlers)
+  * [Creating commands using chained handlers](./Creating-commands-using-chained-handlers)
   * [Logging](./Logging)
   * [User Profiles](./User-Profiles)
     * [Secure Credential Storage](./Secure-Credential-Storage)
