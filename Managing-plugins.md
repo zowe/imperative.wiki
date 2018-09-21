@@ -2,7 +2,7 @@ This section explains how to install, configure, and manage plug-ins for an appl
 
 Your CLI application must have plug-ins enabled at the time of initialization if you want to install, configure, and manage plugins with the commands in this section. For more information about how a CLI developer can enable or disable plug-ins, see [Enable Plug-ins].
 
- - [Plugin Management Facility (PMF)](#plugin-management-facility-pmf)
+ - [How Plug-ins Work](#how-plug-ins-work)
  - [Plugins Command Group](#plugins-command-group)
 
 # How Plug-ins Work
@@ -135,8 +135,7 @@ where:
 [Plugins Command Group]: #plugin-command-group
 [install]: #Install-Command
 [plugin.json file]: #plugins-json-file 
-[Develop Plug-ins]: ./Develop-Plugins
-[Enable Plug-ins]: ./Enable-Plugins
+[Develop Plug-ins]: ./developing-plugins
 
 [npm semver]: https://docs.npmjs.com/misc/semver
 [npm save prefix]: https://docs.npmjs.com/misc/config#save-prefix

@@ -91,7 +91,7 @@ You specify the following configuration properties for plug-ins:
 
 **More information:**
 
-- [Command definition and processing]().
+- [Command definition and processing](command-definition-&-processing).
 
 ### Defining plug-in handlers
 To be considered a valid plug-in, your plug-in must define at least one command and a corresponding handler.
@@ -100,7 +100,7 @@ The syntax for a command handler is the same whether you are developing a plug-i
 
 **More information:**
 
-- [Command Definition & Processing]()
+- [Command Definition & Processing](command-definition-&-processing)
 **Example: plug-in handler (typeScript):**
 
 The following example illustrates a basic, sample plug-in handler written in TypeScript. Use this example as reference when creating your plug-ins:
@@ -124,5 +124,5 @@ Plug-ins can introduce new profile types to CLI applications. You develop profil
 
 **More information:**
 
-- [Working with profiles]()
+- [Working with profiles](working-with-user-profiles)
 
