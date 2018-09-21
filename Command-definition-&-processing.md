@@ -1,4 +1,3 @@
-# Command definition and processing
 Imperative CLI Framework is a command processing system (a command-line interface or CLI) that supports the capability to let you (application developers and systems programmers) architect customized tools using collections of plug-ins and utilities that helps you perform your daily business processes.
 
 * [Create Imperative CLI Framework projects](#create-imperative-CLI-framework-projects)
