@@ -9,7 +9,7 @@ Imperative CLI Framework provides application developers with a mechanism to def
 * [Validate profiles](#validate-profiles)
 
 **More information:**   
-For information about how to protect user information in your applications, see [Secure credential storage](./Secure-Credential-Storage). In the [Secure credential storage](./Secure-Credential-Storage) article, we describe how you can use [keytar](./Secure-Credential-Storage#keychain-manager---keytar) (Keychain Manager) to implement security, how the [default security implementation](./Secure-Credential-Storage#default-implementation) works, and how you can use a [custom credential manager](./Secure-Credential-Storage#implement-a-custom-credential-manager) to secure the user profiles for your applications. 
+For information about how to protect user information in your applications, see [Secure credential storage](./storing-user-credentials-securely). In the [Secure credential storage](./storing-user-credentials-securely) article, we describe how you can use [keytar](./storing-user-credentials-securely#keychain-manager---keytar) (Keychain Manager) to implement security, how the [default security implementation](./storing-user-credentials-securely#default-implementation) works, and how you can use a [custom credential manager](./storing-user-credentials-securely#implement-a-custom-credential-manager) to secure the user profiles for your applications. 
 
 ## Defining profiles
 To define profiles to your framework-based CLI, populate the `profiles` property on your Imperative configuration document. You can define as many profile *types* as you need. 
@@ -114,7 +114,7 @@ myParent: {
 
 
 
-For more information about how the secure profile manager works, and how to override the manager with your own secure storage mechanism, see [Secure Credential Manager](secure-credential-storage).
+For more information about how the secure profile manager works, and how to override the manager with your own secure storage mechanism, see [Secure Credential Manager](storing-user-credentials-securely).
 
 ## Configure commands to load profiles
 After you define the profile `types` on your configuration document, you specify the profile `type` (or types) that you want the command to load in the `profiles` property in the command definition document.
@@ -170,11 +170,11 @@ export default class Handler implements ICommandHandler {
 The handler prints `tasty` to the console/terminal. 
 
 ## Programmatic usage
-Outside of a CLI (from a client app or IDE/Editor extension), you may want to access the users profiles. You can access the users profiles using the [Basic Profile Manager](https://github.com/gizafoundation/imperative/tree/master/packages/profiles/src/BasicProfileManager.ts).
+Outside of a CLI (from a client app or IDE/Editor extension), you may want to access the users profiles. You can access the users profiles using the [Basic Profile Manager](https://github.com/zowe/imperative/tree/master/packages/profiles/src/BasicProfileManager.ts).
 
 **Example Profile Load:**
 
-The following example illustrates the instantiation of the Basic Profile Manager [(BasicProfileManager.ts)](https://github.com/gizafoundation/imperative/tree/master/packages/profiles/src/BasicProfileManager.ts). You must supply the directory of the CLI's profiles and a `type`.
+The following example illustrates the instantiation of the Basic Profile Manager [(BasicProfileManager.ts)](https://github.com/zowe/imperative/tree/master/packages/profiles/src/BasicProfileManager.ts). You must supply the directory of the CLI's profiles and a `type`.
 
 **Note:** The example assumes that the users "Fruit-CLI" profiles are stored in their home directory (Imperative automatically generates the hidden CLI directory and the `/profiles/` directory). 
 ```

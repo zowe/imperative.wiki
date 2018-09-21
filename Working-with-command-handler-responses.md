@@ -46,4 +46,4 @@ export default class WithDataObjectHandler implements ICommandHandler {
 
 ## Response progress APIs
 Handlers can create progress bars to display status/progress information to the user (see `IHandlerProgressApi` for full details). 
-See [Progress Bars](./Progress-Bars) for details & examples of creating progress bars.
+See [Progress Bars](implementing-progress-bars) for details & examples of creating progress bars.
