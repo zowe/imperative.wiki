@@ -3,7 +3,7 @@
 * [Core Features](./Core-Features)
   * [Command Definition & Processing](./Command-Definition-&-Processing)
   * [Working with Command Handler Responses](./working-with-command-handler-responses)
-  * [Auto Generated Help](./Auto-Generated-Help)
+  * [Generating Help Automatically](./Generating-help-automatically)
   * [Experimental Commands](./Experimental-Commands)
   * [JSON Responses](./JSON-Responses)
   * [Chained Handlers](./Chained-Handlers)
