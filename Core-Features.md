@@ -6,7 +6,7 @@ Imperative CLI Framework features a standardized command definition structure an
 **More information:**
 - [Working with command handler responses](working-with-command-handlers)
 - [Command definition and processing](Command-Definition-&-Processing)
-- [Generating command responses in JSON format](JSON-Responses)
+- [Generating command responses in JSON format](generating-command-responses-in-json-format)
 
 ## Generate help content
 The framework lets you generate help content automatically.
