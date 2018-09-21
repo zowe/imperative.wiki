@@ -1,5 +1,3 @@
-# Working with command handlers
-
 When your applications and plug-ins invoke a handler, it passes an instance of `HandlerResponse` to the handler on the command parameters response property. For more information, see `IHandlerParameters` and `IHandlerResponseApi`.  
 
 The handler response APIs contain all of the methods that are required to formulate a command response. 
