@@ -9,7 +9,7 @@
   * [Creating Commands Using Chained Handlers](./Creating-commands-using-chained-handlers)
   * [Configuring Logging](./Configuring-Logging)
   * [Working with User Profiles](./Working-With-User-Profiles)
-    * [Secure Credential Storage](./Secure-Credential-Storage)
+    * [Storing User Credentials Securely](./Storing-user-credentials-securely)
   * [REST Client](./REST-Client)
   * [Implementing Progress Bars](./progress-bars)
 * [Working with Plug-ins](./working-with-plug-ins)
