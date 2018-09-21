@@ -5,7 +5,7 @@
   * [Working with Command Handler Responses](./working-with-command-handler-responses)
   * [Generating Help Automatically](./Generating-help-automatically)
   * [Experimental Commands](./Experimental-Commands)
-  * [JSON Responses](./JSON-Responses)
+  * [Generating Command Responses in JSON Format](./Generating-command-responses-in-JSON-format)
   * [Chained Handlers](./Chained-Handlers)
   * [Logging](./Logging)
   * [User Profiles](./User-Profiles)
