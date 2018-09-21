@@ -1,4 +1,4 @@
-The Imperative CLI Framework capabilities that are described in the following topics:
+The Imperative CLI Framework capabilities are described in the following topics:
 
 ## Standardized command definition structure
 Imperative CLI Framework features a standardized command definition structure and a standardized approach to defining and implementing handlers. The framework also uses standardized command responses, such as messages and JSON response formats. Imperative CLI Framework contains an advanced mechanism for validating syntax. The framework supports the capability to programmatically process compound command handler statements. Imperative CLI Framework contains helper utilities.
