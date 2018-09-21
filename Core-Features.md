@@ -4,7 +4,7 @@ The Imperative CLI Framework capabilities are described in the following topics:
 Imperative CLI Framework features a standardized command definition structure and a standardized approach to defining and implementing handlers. The framework also uses standardized command responses, such as messages and JSON response formats. Imperative CLI Framework contains an advanced mechanism for validating syntax. The framework supports the capability to programmatically process compound command handler statements. Imperative CLI Framework contains helper utilities.
 
 **More information:**
-- [Working with command handler responses](working-with-command-handlers)
+- [Working with command handler responses](working-with-command-handler-responses)
 - [Command definition and processing](Command-Definition-&-Processing)
 - [Generating command responses in JSON format](generating-command-responses-in-json-format)
 
@@ -12,22 +12,22 @@ Imperative CLI Framework features a standardized command definition structure an
 The framework lets you generate help content automatically.
 
 **More information:**
-- [Generating help automatically](Auto-Generated-Help)
+- [Generating help automatically](generating-help-automatically)
 
 ## Create user profiles
 Imperative CLI Framework lets you create user profiles during the configuration process. This capability includes a profile validation infrastructure. Also, the framework features a secure credential store, which helps you manage user profiles.
 
 **More information:**
 
-- [Working with plug-in profiles]()
-- [Storing credentials securely]()
+- [Working with plug-in profiles](working-with-user-profils)
+- [Storing credentials securely](storing-user-credentials-securely)
 
 ## Flexible extension framework
 Imperative CLI framework contains a flexible extension framework that lets you add custom plug-ins to applications that are build on Imperative CLI framework, such as Zowe CLI.
 
 **More information:**
 
-- [Working with plug-ins]()
+- [Working with plug-ins](Developing-plugins)
 
 ## CLI reference markdown
 The framework lets you generate CLI reference markdown automatically.
@@ -42,7 +42,7 @@ Imperative CLI Framework contains the following utilities that let you perform t
 
 **More information:**
 
-- [Implementing progress bars](progress-bars)
-- [Configuring logging](Logging)
-- [Generating command responses in JSON format](JSON-Responses)
-- [Implementing experimental commands](Experimental-Commands)
+- [Implementing progress bars](implementing-progress-bars)
+- [Configuring logging](configuring-logging)
+- [Generating command responses in JSON format](generating-command-responses-in-json-format)
+- [Implementing experimental commands](experimental-commands)
