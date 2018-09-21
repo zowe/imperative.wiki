@@ -7,7 +7,7 @@
   * [Experimental Commands](./Experimental-Commands)
   * [Generating Command Responses in JSON Format](./Generating-command-responses-in-JSON-format)
   * [Creating commands using chained handlers](./Creating-commands-using-chained-handlers)
-  * [Logging](./Logging)
+  * [Configuring Logging](./Configuring-Logging)
   * [User Profiles](./User-Profiles)
     * [Secure Credential Storage](./Secure-Credential-Storage)
   * [REST Client](./REST-Client)
