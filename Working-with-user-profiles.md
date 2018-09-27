@@ -332,10 +332,10 @@ To use the profile validation infrastructure, build an object that corresponds t
 **Example:**    
 The following example illustrates how to provide a file name that contains a profile validation plan on your profile configuration:
 ```
-“profiles”: [
+"profiles": [
      {    
-                “type”: “banana”, 
-                “validationPlanModule”:   “lib/profiles/banana/ValidationPlan”
+                "type": "banana", 
+                "validationPlanModule":   "lib/profiles/banana/ValidationPlan"
 ```
 When you specify a `validationPlanModule` on the profile configuration, and you also let `profiles` commands generate automatically, a `profiles validate banana-profile` command is generated when you call `Imperative.init()`. CLI users can issue the validate profile command to generate a report that contain the results of the tasks listed in the validation plan.  Users can use the report to correct any problems with their profile and run the validation again to confirm the changes.
 
