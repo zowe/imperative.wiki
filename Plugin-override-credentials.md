@@ -1,12 +1,12 @@
-# Overriding the Imperative Credential Manager Component
+# Overriding the Default Credential Manager with a Plug-in 
 
-In addition to adding commands and profiles to a host CLI application, a plug-in can also provide a class that overrides a well-defined component within the Imperative framework.
+In addition to adding commands and profiles to an existing CLI application, a plug-in can also provide a class that overrides a well-defined component within the Imperative CLI Framework.
 
 Currently, the only component that can be overridden is the CredentialManager. A CredentialManager does the storage and retrieval of credentials (like user ID and password). When credentials are used in a profile, it is the CredentialManager that accesses the credentials.
 
 Imperative's default CredentialManager stores credentials in plain text. This makes for a simplified installation of Imperative and of its host CLI application. It also makes it easier to test a proof-of-concept application using easily confirmable credential values. However, storing credentials in plain text is inadequate for a production caliber application. A plug-in can provide a CredentialManager that stores encrypted credentials and can replace Imperative's default CredentialManager.
 
-To override the default CredentialManager with a plug-in, you perform the following steps.
+To override the default CredentialManager with a plug-in, perform the following steps.
 
 1. A plug-in provides a TypeScript module that adheres to the following guidelines:
 
