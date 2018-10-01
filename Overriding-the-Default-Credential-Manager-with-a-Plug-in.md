@@ -1,5 +1,3 @@
-# Overriding the Default Credential Manager with a Plug-in 
-
 In addition to adding commands and profiles to an existing CLI application, a plug-in can also provide a class that overrides a well-defined component within the Imperative CLI Framework.
 
 Currently, the only component that can be overridden is the CredentialManager. A CredentialManager does the storage and retrieval of credentials (like user ID and password). When credentials are used in a profile, it is the CredentialManager that accesses the credentials.
