@@ -13,5 +13,5 @@
   * [Consuming REST APIs Using the REST Client](./Consuming-REST-APIs-using-the-REST-client)
   * [Implementing Progress Bars](./implementing-progress-bars)
 * [Developing Plugins](./developing-plugins)
-* [Overriding the Default Credential Manager with a Plugin](./overriding-the-default-credential-manager-with-a-plugin)
+* [Overriding the Default Credential Manager with a Plugin](./Overriding-the-Default-Credential-Manager-with-a-Plugin)
 * [Managing Plugins](./Managing-Plugins)
