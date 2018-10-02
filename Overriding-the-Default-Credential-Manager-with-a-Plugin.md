@@ -8,7 +8,7 @@ To override the default CredentialManager with a plug-in, perform the following 
 
 1. A plug-in provides a TypeScript module that adheres to the following guidelines:
 
-    * It provides a class that extends Imperative's [AbstractCredentialManager](https://github.com/zowe/imperative/blob/enhancement/21/packages/security/src/abstract/AbstractCredentialManager.ts).
+    * It provides a class that extends Imperative's [AbstractCredentialManager](https://github.com/zowe/imperative/master/packages/security/src/abstract/AbstractCredentialManager.ts).
 
     * Details can be found in the link above, but as an overview, your class will implement the following methods.
 
