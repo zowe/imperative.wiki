@@ -55,9 +55,9 @@ To override the default CredentialManager with a plug-in, perform the following 
     }
 ```
 
-When the value of the `overrides.CredentialManager` property in `$ZOWE_CLI_HOME/settings/imperative.json` is `false`, Imperative's default Credential Manager will be used.
+When the value of the `overrides.CredentialManager` property in `$<envVariablePrefix>_CLI_HOME/settings/imperative.json` is `false`, Imperative's default Credential Manager will be used.
 
-Despite their similar names, the `overrides.CredentialManager` property in `$ZOWE_CLI_HOME/settings/imperative.json` is different than the property in the plug-in's Imperative configuration.
+Despite their similar names, the `overrides.CredentialManager` property in `$<envVariablePrefix>_CLI_HOME/settings/imperative.json` is different than the property in the plug-in's Imperative configuration.
 
 
 | Configuration Object                          | Property                        | Meaning                                                             |
