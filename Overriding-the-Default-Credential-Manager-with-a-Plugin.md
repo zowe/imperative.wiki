@@ -63,6 +63,6 @@ Despite their similar names, the `overrides.CredentialManager` property in `$ZOW
 | Configuration Object                          | Property                        | Meaning                                                             |
 | --------------------------------------------- | ------------------------------- | ------------------------------------------------------------------- |
 | Plug-in's Imperative <br>configuration object | overrides.<br>CredentialManager | Path to a program that implements a CredentialManager               |
-| $<envVariablePrefix>_CLI_HOME/settings/ <br>imperative.json  | same property                   | Name of the plug-in whose CredentialManager should be used on this system |
+| $\<envVariablePrefix\>_CLI_HOME/settings/ <br>imperative.json  | same property                   | Name of the plug-in whose CredentialManager should be used on this system |
 
 When Imperative encounters an error while trying to override the default CredentialManager with one from a plug-in, Imperative will instead use a special `InvalidCredentialManager`. The `InvalidCredentialManager` will purposely fail and display an error on the console each time the application attempts to access secured credentials, until you reconfigure `$<envVariablePrefix>_CLI_HOME/settings/imperative.json`.
