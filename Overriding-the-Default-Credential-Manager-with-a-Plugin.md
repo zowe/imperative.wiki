@@ -43,7 +43,7 @@ To override the default CredentialManager with a plug-in, perform the following 
 
    The mere existence of a plug-in which contains an override is insufficient for Imperative to know whether that plug-in should become the CredentialManager override for your system. For example, you may want to use Imperative's default CredentialManager. Alternatively, you may have installed multiple plug-ins that can override Imperative's default CredentialManager.
 
-   You select which plug-in should become the CredentialManager, by specifying the plug-in's name in a settings file named `$ZOWE_CLI_HOME/settings/imperative.json`.
+   You select which plug-in should become the CredentialManager, by specifying the plug-in's name in a settings file named `$<envVariablePrefix>_CLI_HOME/settings/imperative.json`.
 
    The settings file currently only contains an `overrides` property, which currently only contains a `CredentialManager` property. The value of the `CredentialManager` property is the name of the plug-in that will be used as the CredentialManager on your system.
 
@@ -63,6 +63,6 @@ Despite their similar names, the `overrides.CredentialManager` property in `$ZOW
 | Configuration Object                          | Property                        | Meaning                                                             |
 | --------------------------------------------- | ------------------------------- | ------------------------------------------------------------------- |
 | Plug-in's Imperative <br>configuration object | overrides.<br>CredentialManager | Path to a program that implements a CredentialManager               |
-| $ZOWE_CLI_HOME/settings/ <br>imperative.json  | same property                   | Name of the plug-in whose CredentialManager should be used on this system |
+| $<envVariablePrefix>_CLI_HOME/settings/ <br>imperative.json  | same property                   | Name of the plug-in whose CredentialManager should be used on this system |
 
-When Imperative encounters an error while trying to override the default CredentialManager with one from a plug-in, Imperative will instead use a special `InvalidCredentialManager`. The `InvalidCredentialManager` will purposely fail and display an error on the console each time the application attempts to access secured credentials, until you reconfigure `$ZOWE_CLI_HOME/settings/imperative.json`.
+When Imperative encounters an error while trying to override the default CredentialManager with one from a plug-in, Imperative will instead use a special `InvalidCredentialManager`. The `InvalidCredentialManager` will purposely fail and display an error on the console each time the application attempts to access secured credentials, until you reconfigure `$<envVariablePrefix>_CLI_HOME/settings/imperative.json`.
