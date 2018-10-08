@@ -19,7 +19,7 @@ export default class HandlerWithMessages implements ICommandHandler {
 ```
 
 ## Response data APIs
-When users request a JSON response (using `--response-format-json`), additional properties/data can be provided. For more information, see `IHandlerResponseDataApi`. A command handler can (optionally) set an API message (a short summary of the command execution/failure) and a data object (containing structured JSON data as a response). For example, a handler may output to stdout a prettified table for the user and place the raw JSON object used to create the table on the data property of the response. The data is not output to the console unless `--response-format-json` is specified. 
+When users request a JSON response (using `--response-format-json`), additional properties/data can be provided. For more information, see [`IHandlerResponseDataApi`](https://github.com/zowe/imperative/tree/master/packages/cmd/src/doc/response/api/handler/IHandlerResponseDataApi.ts). A command handler can (optionally) set an API message (a short summary of the command execution/failure) and a data object (containing structured JSON data as a response). For example, a handler may output to stdout a prettified table for the user and place the raw JSON object used to create the table on the data property of the response. The data is not output to the console unless `--response-format-json` is specified. 
 
 **Example:** The following example illustrates the syntax that lets handlers output data.
 
@@ -43,7 +43,6 @@ export default class WithDataObjectHandler implements ICommandHandler {
   }
 }
 ```
-
 ## Response progress APIs
-Handlers can create progress bars to display status/progress information to the user (see `IHandlerProgressApi` for full details). 
-See [Progress Bars](implementing-progress-bars) for details & examples of creating progress bars.
+Handlers can create progress bars to display status/progress information to the user. For more information, see [`IHandlerProgressApi`](https://github.com/zowe/imperative/tree/master/packages/cmd/src/doc/response/api/handler/IHandlerProgressApi.ts). 
+See [Implementing Progress Bars](implementing-progress-bars) for details and examples of creating progress bars.
