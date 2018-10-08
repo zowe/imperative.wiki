@@ -21,7 +21,7 @@ To override the default CredentialManager with a plug-in, perform the following 
 
 2. Within the `overrides.CredentialManager` property of your plug-in's Imperative configuration, specify the location of the module that implements your CredentialManager override class.
 
-    * Snippet of a plugin's imperative configuration
+    * Snippet of a plug-in's imperative configuration
     ```javascript
         {
            ...,
@@ -39,13 +39,13 @@ To override the default CredentialManager with a plug-in, perform the following 
         - `/YourProject/lib/index.js` is the compiled entry point of your project.
         - `/YourProject/lib/overrides/CredentialManager.override.js` is the compiled location of the CredentialManager implemented by the plug-in.
 
-3. Specify the name of which plug-in that Imperative should use as its CredentialManager.
+3. Specify the name of the plug-in that Imperative should use as its CredentialManager.
 
-   The existence of a plug-in that contains an override is insufficient for Imperative to know whether that plug-in should become the CredentialManager override for your system. For example, you may want to use Imperative's default CredentialManager. Alternatively, you might have installed multiple plug-ins that can override Imperative's default CredentialManager.
+   The existence of a plug-in that contains an override is insufficient for Imperative to know whether the plug-in should become the CredentialManager override for your system. For example, you might want to use Imperative's default CredentialManager. Alternatively, you might have installed multiple plug-ins that can override Imperative's default CredentialManager.
 
-   You select which plug-in should become the CredentialManager, by specifying the plug-in's name in a settings file that is named `$<envVariablePrefix>_CLI_HOME/settings/imperative.json`.
+   You define the plug-in that should become the CredentialManager by specifying the name of the plug-in in a settings file that is named `$<envVariablePrefix>_CLI_HOME/settings/imperative.json`.
 
-   The settings file currently contains only an `overrides` property, which currently only contains a `CredentialManager` property. The value of the `CredentialManager` property is the name of the plug-in that will be used as the CredentialManager on your system.
+   The settings file currently contains only an `overrides` property, which currently contains only a `CredentialManager` property. The value of the `CredentialManager` property is the name of the plug-in that you want to use as the CredentialManager on your system.
 
 ```javascript
     {
@@ -55,9 +55,9 @@ To override the default CredentialManager with a plug-in, perform the following 
     }
 ```
 
-When the value of the `overrides.CredentialManager` property in `$<envVariablePrefix>_CLI_HOME/settings/imperative.json` is `false`, Imperative's default Credential Manager will be used.
+When the value of the `overrides.CredentialManager` property in `$<envVariablePrefix>_CLI_HOME/settings/imperative.json` is `false`, Imperative's default Credential Manager is used.
 
-Despite their similar names, the `overrides.CredentialManager` property in `$<envVariablePrefix>_CLI_HOME/settings/imperative.json` is different than the property in the plug-in's Imperative configuration.
+Despite their similar names, the `overrides.CredentialManager` property in `$<envVariablePrefix>_CLI_HOME/settings/imperative.json` is different from the property in the plug-in's Imperative configuration.
 
 
 | Configuration Object                          | Property                        | Meaning                                                             |
