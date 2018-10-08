@@ -59,7 +59,7 @@ You can specify the following properties of a schema to further refine the funct
 - [optionDefinition](#expose-profile-options-with-optiondefinition-property)
 - [secure](#store-data-securely-with-the-secure-property)
 
-Refer to the code comments in the [IProfileProperty](https://github.com/gizafoundation/imperative/blob/master/packages/profiles/src/doc/definition/IProfileProperty.ts) interface for more information.
+Refer to the code comments in the [IProfileProperty](https://github.com/zowe/imperative/blob/master/packages/profiles/src/doc/definition/IProfileProperty.ts) interface for more information.
 
 ### Expose profile options with the optionDefinition property
 To expose a profile property to CLI users, you must specify an `optionDefinition` for the property. Define an optionDefiniton if users will need to provide input on that property. 
