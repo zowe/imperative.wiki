@@ -1,6 +1,6 @@
 Imperative CLI Framework lets you flag groups and commands as experimental when you develop applications ann plug-ins. You might want to specify commands as experimental when a command is not tested fully or when users might receive unexpected results when they issue the command.
 
-As a bes practice, We recommend that you define the term *experimental* for your application and plug-ins and describe your definition in the [experimental command help text](#define-the-help-text-for-experimental-commands). 
+As a bes practice, We recommend that you define the term *experimental* for your application and plug-ins and describe your definition in the [experimental command help text](#defining-the-help-text-for-experimental-commands). 
 
 **Note:** A *command* that you specify as experimental displays in the help text with the prefix **(experimental)**. When you define a *command group* as experimental, all commands in that group inherit the experimental flag. 
 
@@ -29,7 +29,7 @@ module.exports = definition;
 ```
 
 **More Information:**
-* For information about how to define commands for a new **application**, see [Command definition and processing](URL). 
+* For information about how to define commands for a new **application**, see [Command definition and processing](Command-Definition-&-Processing). 
 * For information about how to define commands for a **plug-in**, see [Develop plugins]. 
 
 ## Defining the help text for experimental commands
