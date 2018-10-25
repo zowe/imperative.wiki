@@ -1,6 +1,7 @@
 ## **_IMPERATIVE_**
 * [Home](https://github.com/zowe/imperative/wiki)
 * [Core Features](./Core-Features)
+  * [Imperative Configuration](./Imperative-Configuration)
   * [Command Definition & Processing](./Command-Definition-&-Processing)
   * [Working with Command Handler Responses](./working-with-command-handler-responses)
   * [Generating Help Automatically](./Generating-help-automatically)
