@@ -4,9 +4,6 @@ Imperative CLI Framework is a command processing system that enables developers 
 
 Within the imperative repository, we provide you with all the tools that you need to get started with building your own applications and plug-ins.
 
-## Getting started
-We provide developer tutorials and a sample plug-in that you can use to get started developing your own CLI plug-ins. See [Develop for Zowe CLI](https://zowe.github.io/docs-site/extender-guides/devTutorials.md) for more information. 
-
 ## Core Features
 Review the [Core Features](Core-Features) to understand the functionality provided by the framework.
 
