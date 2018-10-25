@@ -6,7 +6,6 @@
   * [Command Handlers](./Command-Handlers)
   * [Help Generator](./Help-Generator)
   * [Experimental Commands](./Experimental-Commands)
-  * [Generating Command Responses in JSON Format](./Generating-command-responses-in-JSON-format)
   * [Creating Commands Using Chained Handlers](./Creating-commands-using-chained-handlers)
   * [Configuring Logging](./Configuring-Logging)
   * [Working with User Profiles](./Working-With-User-Profiles)
