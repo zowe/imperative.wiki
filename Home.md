@@ -1,8 +1,6 @@
 ## Welcome to Imperative CLI Framework!
 
-Imperative CLI Framework is a command processing system that enables developers to quickly build customized command line tools. The framework lets them focus on adding features rather than creating infrastructure. 
-
-Within the imperative repository, we provide you with all the tools that you need to get started with building your own applications and plug-ins.
+Imperative CLI Framework is a command definition and processing framework that enables developers to quickly build customized command line tools. Imperative lets you focus on adding commands and features, rather than creating infrastructure. 
 
 ## Core Features
 Review the [Core Features](Core-Features) to understand the functionality provided by the framework.
