@@ -12,15 +12,3 @@ Review the [Core Features](Core-Features) to understand the functionality provid
 
 ## Contribution Guidelines 
 If you want to contribute code to Imperative CLI Framework, see our contribution guidelines posted [here](https://github.com/zowe/zowe-cli/CONTRIBUTING.md).
-
-## npm package requirements
-Plug-ins that you build using Imperative CLI Framework must include @types/yargs as a devDependency in the package.json file. The suggested version to use is 8.0.2.
-
-```
-package.json content:
-{
-  "devDependencies": {
-    "@types/yargs": "8.0.2"
-  }
-}
-```
