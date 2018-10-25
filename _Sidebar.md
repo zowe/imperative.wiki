@@ -4,7 +4,7 @@
   * [Imperative Configuration](./Imperative-Configuration)
   * [Defining Commands](./Defining-Commands)
   * [Command Handlers](./Command-Handlers)
-  * [Generating Help Automatically](./Generating-help-automatically)
+  * [Help Generator](./Help-Generator)
   * [Experimental Commands](./Experimental-Commands)
   * [Generating Command Responses in JSON Format](./Generating-command-responses-in-JSON-format)
   * [Creating Commands Using Chained Handlers](./Creating-commands-using-chained-handlers)
