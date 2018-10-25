@@ -18,7 +18,7 @@ Given the example above, if we assume the base CLI executable is `samp`, we can 
 samp hello
 ```
 
-The `handler` property, must contain a file path to a Node.js `require()`-able module that uses `export default` and implements the [ICommandHandler](https://github.com/zowe/imperative/blob/master/packages/cmd/src/doc/handler/ICommandHandler.ts) interface. 
+The `handler` property must contain a file path to a Node.js `require()`-able module that uses `export default` and implements the [ICommandHandler](https://github.com/zowe/imperative/blob/master/packages/cmd/src/doc/handler/ICommandHandler.ts) interface. 
 
 ### Using Module Globs
 You can choose to keep command definitions in separate `js` or `ts` files and use the `commandModuleGlobs` property. You can specify file glob patterns that imperative will use to "search" for command definition modules:
