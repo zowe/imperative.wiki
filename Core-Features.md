@@ -29,9 +29,6 @@ Imperative CLI framework contains a flexible extension framework that lets you a
 
 - [Working with plug-ins](Developing-plugins)
 
-## CLI reference markdown
-The framework lets you generate CLI reference markdown automatically.
-
 ## Utilities
 Imperative CLI Framework contains the following utilities that let you perform the following tasks:
 
