@@ -23,7 +23,7 @@ You can supply the entire static configuration document in your `package.json` u
 ```
 ## Supplying a Configuration Module
 You can supply the configuration document in a module and "point" to it using the `imperative` property in your `package.json`:
-```
+```json
 "imperative": {
     "configurationModule": "lib/imperative.js"
 }
