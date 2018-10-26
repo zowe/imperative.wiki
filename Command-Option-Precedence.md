@@ -21,7 +21,9 @@ In general, the [arguments](https://github.com/zowe/imperative/wiki/Command-Hand
 
 This concept is applied to profiles when Imperative is searching for an option value. 
 
-Assume we have an option definition with name `my-opt` (`--my-opt` on the command line). Imperative will attempt to extract it's value from both fields in the profile:
+Assume we have an option definition with name `my-opt` (`--my-opt` on the command line). 
+
+Imperative will attempt to extract it's value from both fields in the profile:
 ```
 myOpt: "the value 1"
 my-opt: "the value 2"
