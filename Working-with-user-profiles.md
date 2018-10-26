@@ -1,4 +1,5 @@
-Imperative CLI Framework provides application developers with a mechanism to define user profiles. Profiles are simple configuration documents (stored in YAML format) that are intended to persist user configuration properties. A common use case for user profiles is storing multiple sets of *connection details* (for example, host, port, and credentials) to a remote host (for example, sessions in Putty).
+# Overview
+Imperative provides a mechanism to define user configuration profiles. Profiles are simple configuration documents (stored in YAML format) that are intended to persist user configuration properties. A common use case for user profiles is storing multiple sets of *connection details* (for example, host, port, and credentials) to a remote host (for example, sessions in Putty).
 
 * [Defining profiles](#defining-profiles)
 * [Configure commands to load profiles](#configure-commands-to-load-profiles)
@@ -12,7 +13,7 @@ Imperative CLI Framework provides application developers with a mechanism to def
 For information about how to protect user information in your applications, see [Secure credential storage](./storing-user-credentials-securely). In the [Secure credential storage](./storing-user-credentials-securely) article, we describe how you can use [keytar](./storing-user-credentials-securely#keychain-manager---keytar) (Keychain Manager) to implement security, how the [default security implementation](./storing-user-credentials-securely#default-implementation) works, and how you can use a [custom credential manager](./storing-user-credentials-securely#implement-a-custom-credential-manager) to secure the user profiles for your applications. 
 
 ## Defining profiles
-To define profiles to your framework-based CLI, populate the `profiles` property on your Imperative configuration document. You can define as many profile *types* as you need. 
+To define profiles, populate the `profiles` property on your [Imperative configuration document](https://github.com/zowe/imperative/wiki/Imperative-Configuration). You can define as many profile *types* as you need. 
 
 **Example Configuration:**
  ```typescript
@@ -49,7 +50,7 @@ color: yellow
 The profile `type` property is a string identifier for the profile and its structure (schema). You use the `type` property to organize profiles on disk (placed in their respective `type` directories), build profile commands/options, and indicate the *types* of profiles that should be loaded for a command. 
 
 ### Schema property 
-The schema document describes the structure of the respective profile `type`. The profile schema follows the JSON Schema standard. You use the schema when saving, loading, and validating profiles to help ensure that the contents of a profile conforms to its `type` requirements. 
+The schema document describes the structure of the respective profile `type`. The profile schema follows the JSON Schema standard. Imperative uses the schema when saving, loading, and validating profiles to help ensure that the contents of a profile conforms to its `type` requirements. 
 
 **More information:**
 * For an in-depth look at schema, see [JSON Schema](http://json-schema.org/).
