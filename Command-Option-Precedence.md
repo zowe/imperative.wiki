@@ -1,13 +1,13 @@
 # Overview 
-Imperative provides a flexible "command option precedence" mechanism. When a command is issued, Imperative will "search", in order, for option values in the following locations:
-1. Values specified on the command (e.g. "--my-opt" or a positional)
-2. Values specified via environment variables (e.g. "CLI_OPT_MY_OPTION")
-3. Values specified in profiles (e.g. "myOption:" or "my-option:") 
-4. Default value for the option (e.g. "defaultValue:")
+Imperative provides a flexible "command option precedence" mechanism. When a command is issued, Imperative will "search" (in order) for option values in the following locations:
+1. Options specified on the command (e.g. "--my-opt" or a positional)
+2. Environment variables (e.g. "CLI_OPT_MY_OPTION")
+3. Loaded profiles (e.g. "myOption:" or "my-option:") 
+4. Default value on the command definition (e.g. "defaultValue:")
 
-This features allows Imperative based CLIs to be flexible for different environments:
+The command option precedence features allows Imperative based CLIs to be flexible for different situations:
 
-- A human user would not want to supply host, port, and credentials when issuing every command, therefore, it makes sense to persist those options in a configuration profile (which can be secured with Keytar).
+- As an example, a human user would not want to supply static non-changing configuration such as host, port, and credentials when issuing every command. Therefore, it makes sense to persist those options in a [configuration profile](https://github.com/zowe/imperative/wiki/Working-With-User-Profiles) (which can be secured with Keytar).
 - CI/CD tools normally provide a mechanism for securely storing configuration (e.g. credentials). In the case of Jenkins, you can use `withCredentials` to expose credentials as an ENV or Groovy variable. In this case, you won't need to duplicate those values in an Imperative profile, you can simply place them in the appropriate ENV variables before issuing commands. This of course assumes, that the profile is not marked as "required", but rather "optional", for the command. 
 
 Users of an Imperative based CLI can mix and match where they specify option values to suit their needs/preferences:
@@ -58,5 +58,5 @@ Assume we have the following profile definition on our [command definition docum
     }
 }
 ```
-When the `hello` command is issued, Imperative will "search" for option values in each profile loaded for types "fruits" and "vegetables" *in the order listed on the command definition document*. In other words, if field `tastiest` is supplied in both profiles the value from "fruits" is used. 
+When the `hello` command is issued, Imperative will "search" for option values in each profile loaded for types "fruits" and "vegetables" *in the order listed on the command definition document*. In other words, if field `tastiest` is supplied in both profiles, the value from "fruits" is used. 
 
