@@ -5,6 +5,7 @@
   * [Defining Commands](./Defining-Commands)
   * [Command Handlers](./Command-Handlers)
   * [Command Option Precedence](./Command-Option-Precedence)
+  * [Environment Variables](./Environment-Variables)
   * [Help Generator](./Help-Generator)
   * [Experimental Commands](./Experimental-Commands)
   * [Creating Commands Using Chained Handlers](./Creating-commands-using-chained-handlers)
