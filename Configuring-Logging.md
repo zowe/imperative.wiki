@@ -1,8 +1,8 @@
-Imperative CLI Framework uses [log4js](https://www.npmjs.com/package/log4js) as a framework for logging. Applications that you build using the framework create an instance of log4js that you can use after you call `Imperative.init()`.
+Imperative CLI Framework uses [log4js](https://www.npmjs.com/package/log4js) as a framework for logging. Logging is available after `Imperative.init()` and in your command handlers.
 
-Applications that use the framework and the logging API can direct their logs to be written to the same log file that is used by Imperative CLI Framework or to a custom log file that contains information that is relevant to the application and is isolated from the imperative log files. You can control the log file names to use, the level of logging, and to which log files the data is written using the logging configuration. The level of logging (for example, `TRACE`, `DEBUG`, `INFO`, and so on) are also controllable programmatically.
+You can direct logs to be written to the same log file that is used by Imperative CLI Framework or to a custom log file that contains information that is relevant to the application and is isolated from the imperative log files. You can control the log file names to use, the level of logging, and to which log files the data is written using the logging configuration. The level of logging (for example, `TRACE`, `DEBUG`, `INFO`, and so on) are also controllable programmatically.
 
-The initial Imperative CLI Framework configuration document, named `IImperativeConfig`, contains fields named logging of type `IImperativeLogsConfig`. `IImperativeLogsConfig` contains fields to configure `imperativeLogging`, `appLogging`, `consoleLogging`, and `additionalLogging` that are populated by the logging configuration. When you do not specify values for `imperativeLogging`, `appLogging`, or `consoleLogging`. the default values for the fields are used.
+The [Imperative configuration document](https://github.com/zowe/imperative/wiki/Imperative-Configuration) allows you to configure logging via the `logging` property. See the [IImperativeLogsConfig](https://github.com/zowe/imperative/blob/master/packages/imperative/src/doc/IImperativeLogsConfig.ts) interface for full typedoc.
 
 - [Setting up logging](#setting-up-logging)
 - [Logging using the logging API](#logging-using-the-logging-api)
