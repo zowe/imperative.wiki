@@ -1,5 +1,5 @@
 # Overview 
-Imperative provides a flexible "command option precedence" mechanism. When a command is issued, Imperative will "search" for option values in the following order:
+Imperative provides a flexible "command option precedence" mechanism. When a command is issued, Imperative will "search", in order, for option values in the following locations:
 1. Values specified on the command (e.g. "--my-opt" or a positional)
 2. Values specified via environment variables (e.g. "CLI_OPT_MY_OPTION")
 3. Values specified in profiles (e.g. "myOption:" or "my-option:") 
@@ -38,4 +38,25 @@ If both are present (as in the example above), Imperative uses the profile field
 }
 ```
 In other words, kebab and camel case are treated as the same specification in a profile. 
+### Profile Order
+Imperative allows for more than one [profile `type`](https://github.com/zowe/imperative/wiki/Working-With-User-Profiles) to be defined and used on a command. 
+
+Assume we have the following profile definition on our [command definition document](https://github.com/zowe/imperative/wiki/Defining-Commands#definitions):
+```json
+{
+    "name": "hello",
+    "description": "A sample command",
+    "type": "command",
+    "handler": "/path/to/handler",
+    "options": [{
+         "name": "tastiest",
+         "description": "My option",
+         "type": "string"
+    }],
+    "profile": {
+        "optional": ["fruits", "vegetables"],
+    }
+}
+```
+When the `hello` command is issued, Imperative will "search" for option values in each profile loaded for types "fruits" and "vegetables" *in the order listed on the command definition document*. In other words, if field `tastiest` is supplied in both profiles the value from "fruits" is used. 
 
