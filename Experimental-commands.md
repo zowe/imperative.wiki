@@ -30,8 +30,7 @@ module.exports = definition;
 
 **More Information:**
 * For information about how to define commands for a new **application**, see [Command definition and processing](Command-Definition-&-Processing). 
-* For information about how to define commands for a **plug-in**, see [Develop plugins]. 
-
+* For information about how to define commands for a **plug-in**, see [Develop plugins](https://github.com/zowe/imperative/wiki/developing-plugins)
 ## Defining the help text for experimental commands
  You can define the global help text that displays on experimental commands. Specify your text on the `experimentalCommandDescription` parameter in your Imperative CLI Framework configuration.
 
