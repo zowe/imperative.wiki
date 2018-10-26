@@ -53,7 +53,15 @@ export default class Handler implements ICommandHandler {
     }
 }
 ```
-Notice that the option was transformed from kebab case to camel case. This is for programmer convenience, but the `my-opt` property is also present on the arguments object.  
+Notice that the option was transformed from kebab case to camel case. This is for programmer convenience, but the `my-opt` property is also present on the arguments object:
+```json
+{
+    "$0": "main.js",
+    "_": ["hello"],
+    "myOpt": "the value supplied by the user",
+    "my-opt": "the value supplied by the user"
+}
+```
 ## Producing Responses
 If we look at our example handler: 
 ``` typescript
