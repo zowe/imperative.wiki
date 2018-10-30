@@ -1,4 +1,4 @@
-This section explains how to install, configure, and manage plug-ins for an application that is built on the Imperative CLI Framework. 
+This section explains how to install, configure, and manage plug-ins for an application that is built on the Imperative CLI Framework.
 
 Your CLI application must have plug-ins enabled at the time of initialization if you want to install, configure, and manage plugins with the commands in this section. For more information about how a CLI developer can enable or disable plug-ins, see [Enable Plug-ins].
 
@@ -21,7 +21,7 @@ Use commands in the [plugins command group](#plugins-command-group) to register 
 
 Before you install a plug-in, understand how the PMF verifies that the plug-in integrates with the application. 
 
-1. You issue a `cli plugins install ` command to install the plug-in to an application.
+1. You issue a `cli plugins install` command to install the plug-in to an application.
 2. The PMF registers the plug-in in `plugins.json`.
 3. A user issues a command from the command line that initializes the application.
 4. The PMF verifies that the structure of each plug-in is correct and that plug-in commands do not conflict with existing functionality or with other plug-ins. The PMF presents error messages during validation when a plug-in does not integrate with existing functionality. 
