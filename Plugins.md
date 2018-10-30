@@ -65,7 +65,7 @@ Suppose you have this IBC structure:
 }
 ```
 
-#### PIIBC
+#### PIIBC Setup
 
 The PIIBC could have this structure:
 
