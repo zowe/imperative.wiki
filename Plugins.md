@@ -4,12 +4,6 @@ The Imperative CLI Framework contains features and components that let you devel
 * [Overriding the Default Credential Manager with a Plugin](./Overriding-the-Default-Credential-Manager-with-a-Plugin)
 * [Managing Plugins](./Managing-Plugins)
 
----
-
-Brandon/Jim not sure where this goes but this should be from the developer of an imperative cli based application. (and possibly someone who takes an imperative based cli application and calls the apis directly. So like the vscode extension would be an example.)
-
-It also might be useful information to a developer of a plugin for an imperative cli so have fun figuring out where this goes.
-
 ## Imperative Plug-in Module Loader
 
 When you enable plug-ins in Imperative Based CLIs, the Plugin Management Facility (PMF) initializes the Module Loader. The Module Loader provides the correct versions of the Imperative Framework and the Imperative-based CLI to the plug-in that you installed in your Imperative-based CLI.
