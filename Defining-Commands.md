@@ -60,3 +60,37 @@ Imperative tries to guide users through the CLI by offering help if a partial co
 samp hello
 ```
 Imperative would display the help for the `hello` group, which includes the description and the available commands.
+
+## "Passing On" Attributes 
+At times, you may have a set of `ICommandDefinition` properties that you wish to apply to all children of a group. For example, you may want to expose the same set of "connection" options to all commands (host, port). You can use the `passOn` property of the `ICommandDefinition` to apply the options to all (or some) children.
+
+```typescript
+export const definition: ICommandDefinition = {
+    name: "my-group",
+    type: "group",
+    description: "A sample group",
+    children: [
+        Cmd1Definition,
+        Cmd2Definition,
+        Cmd3Definition
+    ],
+    passOn: [
+        {
+            property: "options",
+            value: [{
+                name: "common-option",
+                description: "A common option applied to all children",
+                type: "string"
+            }],
+            merge: true,
+            ignoreNodes: [
+                {type: "group"}
+            ]
+        }
+    ]
+};
+``` 
+In the above example, the `options` property is passed on and "merged" with the `options` property of all children in the "my-group" group. The effect being, "common-option" is now an option on "Cmd1Definition", "Cmd2Definition", and "Cmd3Definition", assuming they are NOT of type "group" (notice the `ignoreNodes` specification). 
+
+See the [ICommandDefinition](https://github.com/zowe/imperative/blob/master/packages/cmd/src/doc/ICommandDefinition.ts) interface typedoc for details.
+
