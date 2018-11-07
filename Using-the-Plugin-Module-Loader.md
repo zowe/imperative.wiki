@@ -9,6 +9,7 @@ After the Module Loader initializes, all further `require` calls undergo the fol
 
 1. `require` is intercepted by the Module Loader custom function.
 2. The custom function checks if the require is for the Imperative-based CLI module or the Imperative module.
+   
    **Note:** When the require is for the Imperative-based CLI module or the Imperative module, the Module Loader remaps the require to the Imperative-based CLI module or the imperative module that is present in the `node_modules` of the Imperative-based CLI (injected modules).
 3. The `originalRequire` method is called and returned. Calling (and returning) the method helps to ensure that `require` returns the proper module information to the caller.
 
