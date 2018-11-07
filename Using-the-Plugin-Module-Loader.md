@@ -21,7 +21,7 @@ The following example illustrates the structures and properties of an Imperative
 #### Imperative-based CLI Setup
 
 Consider the following structure of an Imperative-based CLI:
-
+```
 * /root
   * /node_modules
     * /@brightside/imperative
@@ -30,6 +30,7 @@ Consider the following structure of an Imperative-based CLI:
   * /lib
     * main.js
     * index.js
+```
 
 * Where plugins are enabled.
 * Where `/root/lib/index.js` is the application code.
