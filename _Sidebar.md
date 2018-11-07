@@ -18,4 +18,5 @@
   * [Enabling Plugins in a CLI Application](./enabling-plugins)
   * [Developing Plugins](./developing-plugins)
   * [Overriding the Default Credential Manager with a Plugin](./Overriding-the-Default-Credential-Manager-with-a-Plugin)
+  * [Using the Plug-in Module Loader](./using-the-plugin-module-loader)
   * [Managing Plugins](./Managing-Plugins)
