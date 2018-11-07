@@ -54,15 +54,15 @@ Consider the following structure of an Imperative-based CLI:
 #### Your plug-in Setup
 
 Consider the following structure for your plug-in:
-
-* /plugin-root
-  * /node_modules
-    * /test-pkg
-    * /@brightside/imperative
-    * /some-package-name
-  * package.json
-  * index.js
-
+```
+- /plugin-root
+  - /node_modules
+    - /test-pkg
+    - /@brightside/imperative
+    - /some-package-name
+  - package.json
+  - index.js
+```
 * Where `/plugin-root/package.json` contains:
 
 ```JSON
