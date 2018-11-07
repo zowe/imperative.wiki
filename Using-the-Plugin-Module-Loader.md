@@ -22,14 +22,14 @@ The following example illustrates the structures and properties of an Imperative
 
 Consider the following structure of an Imperative-based CLI:
 ```
-* /root
-  * /node_modules
-    * /@brightside/imperative
-    * /test-pkg
-  * package.json
-  * /lib
-    * main.js
-    * index.js
+- /root
+  - /node_modules
+    - /@brightside/imperative
+    - /test-pkg
+  - package.json
+  - /lib
+    - main.js
+    - index.js
 ```
 
 * Where plugins are enabled.
