@@ -9,7 +9,7 @@ After the Module Loader initializes, all further `require` calls undergo the fol
 
 1. `require` is intercepted by the Module Loader custom function.
 2. The custom function checks if the require is for the Imperative-based CLI module or the Imperative module.
-   * __Note:__ When the require is for the Imperative-based CLI module or the Imperative module, the Module Loader remaps the require to the Imperative-based CLI module or the imperative module that is present in the `node_modules` of the Imperative-based CLI (injected modules).
+   **Note:** When the require is for the Imperative-based CLI module or the Imperative module, the Module Loader remaps the require to the Imperative-based CLI module or the imperative module that is present in the `node_modules` of the Imperative-based CLI (injected modules).
 3. The `originalRequire` method is called and returned. Calling (and returning) the method helps to ensure that `require` returns the proper module information to the caller.
 
 The above logic lets your plug-in get the injected modules from the runtime location rather than specifying them as a dependency. When you specify the modules as a dependency, the Module Loader never uses them, however, the Module Loader provides them as injected modules. As a best practice, we recommend that you specify the injected modules as a `devDependency` only when you plan to use them.
