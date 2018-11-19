@@ -17,7 +17,7 @@ An array of objects that correspond with the `IChainedHandlerArgumentMapping` in
 
 By default, the mappings are assumed to refer to the command response. You can apply the mappings to the current handler in the chain, and any number of future handlers. When you want to map fields of the response object to arguments, the handler must call `commandParameters.response.data.setObj(<an object here>)`. 
 
-**Note:** You cannot map fields from the command response to arguments of the current handler in the chain, because the command response is not available until after the handler is invoked. 
+>**Note:** You cannot map fields from the command response to arguments of the current handler in the chain, because the command response is not available until after the handler is invoked. 
 
 **Example:**
 
@@ -125,4 +125,4 @@ chainedHandlers: [
 
 For more information, see the [`IChainedHandlerEntry`](https://github.com/zowe/imperative/tree/master/packages/cmd/src/doc/handler/IChainedHandlerEntry.ts) and the [`IChainedHandlerArgumentMapping`](https://github.com/zowe/imperative/tree/master/packages/cmd/src/doc/handler/IChainedHandlerArgumentMapping.ts) interfaces in the source code. 
 
-***Important!*** Imperative CLI Framework validates the syntax for only the options that are associated with *the commands* that contain chained handlers. The framework does not validate the syntax for the options that are associated with the individual, chained handlers. Imperative CLI Framework behaves in this manner because you do not provide the original command definitions for the handlers.
+>***Important!*** Imperative CLI Framework validates the syntax for only the options that are associated with *the commands* that contain chained handlers. The framework does not validate the syntax for the options that are associated with the individual, chained handlers. Imperative CLI Framework behaves in this manner because you do not provide the original command definitions for the handlers.
