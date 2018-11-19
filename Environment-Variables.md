@@ -12,7 +12,7 @@ Imperative generates environment variables using the following format:
 
 You can override the default prefix on the [Imperative configuration document](https://github.com/zowe/imperative/wiki/Imperative-Configuration) `envVarPrefix` property. 
 
-**Note:** When you allow Imperative to default to using your CLI name as the prefix, ensure that you use characters in the name of your CLI that are valid characters for environment variables. This stipulation also applies to using the prefix property. No transformation/validation will be performed.
+>**Note:** When you allow Imperative to default to using your CLI name as the prefix, ensure that you use characters in the name of your CLI that are valid characters for environment variables. This stipulation also applies to using the prefix property. No transformation/validation will be performed.
 
 ## List of Generated Environment Variables
 Env Variable | Description | Values | Default
