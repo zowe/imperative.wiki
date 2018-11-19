@@ -15,7 +15,7 @@ Users of an Imperative based CLI can mix-and-match where they specify option val
 SAMP_OPT_OPTION="Value for option" samp hello --another-option "Value for another option"
 ```
 
-**Note:** If you want to enable users of your Imperative based CLI to specify values in profiles, you must define a profile type on the [Imperative configuration document](https://github.com/zowe/imperative/wiki/Imperative-Configuration) and list that type in the `profile` property of your command definition.
+> **Note:** If you want to enable users of your Imperative based CLI to specify values in profiles, you must define a profile type on the [Imperative configuration document](https://github.com/zowe/imperative/wiki/Imperative-Configuration) and list that type in the `profile` property of your command definition.
 
 ## Option Mapping
 In general, the [arguments](https://github.com/zowe/imperative/wiki/Command-Handlers#Accessing-Arguments) object passed to command handlers contains both "camel" and "kebab" case properties for options that were supplied to the handler. However, if an option does not contain hyphens or mixed case it will appear only once on the object.
