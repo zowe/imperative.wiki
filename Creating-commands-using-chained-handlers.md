@@ -13,7 +13,7 @@ The `IChainedHandlerEntry` interface contains the following fields:
 The path to a command handler. The path represents one of the handlers in the chain. Your command invokes the handlers in the order in which you specify them in the array of the `IChainedHandlerEntry` objects. 
 
 ### mapping 
-An array of objects that correspond with the `IChainedHandlerArgumentMapping` interface. Because it is likely that one or more of the handlers in your chain requires command line arguments, you need a mechanism to specify the arguments. You use the `mapping` field to map either the arguments from the command that contains chained handlers (for example, `--customer-name` from the [example](#example-configuring-chained-handlers-for-a-command) at the bottom of this page) or the fields from the `data` field of the [command response](working-with-command-handler-responses). 
+An array of objects that correspond with the `IChainedHandlerArgumentMapping` interface. Because it is likely that one or more of the handlers in your chain requires command line arguments, you need a mechanism to specify the arguments. You use the `mapping` field to map either the arguments from the command that contains chained handlers (for example, `--customer-name` from the [example](#example-configuring-chained-handlers-for-a-command) at the bottom of this page) or the fields from the `data` field of the [command response](../command-handlers#producing-responses). 
 
 By default, the mappings are assumed to refer to the command response. You can apply the mappings to the current handler in the chain, and any number of future handlers. When you want to map fields of the response object to arguments, the handler must call `commandParameters.response.data.setObj(<an object here>)`. 
 
