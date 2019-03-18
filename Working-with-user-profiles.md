@@ -115,7 +115,7 @@ myParent: {
 
 
 
-For more information about how the secure profile manager works, and how to override the manager with your own secure storage mechanism, see [Secure Credential Manager](storing-user-credentials-securely).
+For more information about how the secure profile manager works, and how to override the manager with your own secure storage mechanism, see [Storing user credentials securely](storing-user-credentials-securely).
 
 ## Configure commands to load profiles
 After you define the profile `types` on your configuration document, you specify the profile `type` (or types) that you want the command to load in the `profiles` property in the command definition document.
