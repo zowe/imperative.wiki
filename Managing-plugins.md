@@ -5,7 +5,7 @@ Your CLI application must have plug-ins enabled at the time of initialization if
  - [How Plug-ins Work](#how-plug-ins-work)
  - [Plugins Command Group](#plugins-command-group)
 
-# How Plug-ins Work
+## How Plug-ins Work
 
 The Plugin Management Facility (PMF) maintains plug-ins implemented under Imperative CLI Framework. The developer of your CLI application must enable the PMF.
 
@@ -33,7 +33,7 @@ After you install a plug-in to a CLI application, you can issue the following co
 
 The command response provides you with details or error messages about how a plug-in integrates with the application.
 
-# Plugins Command Group
+## Plugins Command Group
 
 When your CLI has plug-ins enabled, a command group named `plugin` is added to the base CLI by the Imperative CLI Framework. The plugins command group lets you to manage plug-in packages for your application. 
 
@@ -139,9 +139,3 @@ where:
 
 [npm semver]: https://docs.npmjs.com/misc/semver
 [npm save prefix]: https://docs.npmjs.com/misc/config#save-prefix
-
-
-
-
-
-
