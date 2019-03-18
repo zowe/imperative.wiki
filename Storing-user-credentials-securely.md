@@ -52,4 +52,4 @@ Linux users must provide additional configuration with the `libsecret` Node modu
 
 
 ## Implementing custom credential managers
-Base CLIs and plugins can override the default credential manager. See [Overriding the Default Credential Manager](https://github.com/zowe/imperative/wiki/Overriding-the-Default-Credential-Manager-with-a-Plugin).
+Base CLIs and plugins can override the default credential manager. See [Overriding the Default Credential Manager with a Plugin](https://github.com/zowe/imperative/wiki/Overriding-the-Default-Credential-Manager-with-a-Plugin).
