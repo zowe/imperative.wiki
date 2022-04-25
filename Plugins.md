@@ -2,6 +2,5 @@ The Imperative CLI Framework contains features and components that let you devel
 
 * [Enabling Plugins in a CLI Application](./enabling-plugins)
 * [Developing Plugins](./developing-plugins)
-* [Overriding the Default Credential Manager with a Plugin](./Overriding-the-Default-Credential-Manager-with-a-Plugin)
 * [Using the plug-in Module Loader](./using-the-plugin-module-loader)
 * [Managing Plugins](./Managing-Plugins)
