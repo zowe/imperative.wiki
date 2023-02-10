@@ -201,5 +201,5 @@ You may want to access the user's profiles from apps other than command-line app
 
 An introductory article on the ProfileInfo API is located on medium.com : [An API to simplify retrieval of Zowe Profile Information](https://medium.com/zowe/an-api-to-simplify-retrieval-of-zowe-profile-information-a1293656de21).
 
-Detailed documentation for the entire Zowe CLI SDK is available on-line. For this topic, you should start with [Class ProfileInfo](https://wash.zowe.org:8443/job/Zowe%20CLI%20Bundle/job/next/zowe-nodejs-sdk-typedoc/classes/_zowe_imperative.profileinfo.html).
+Detailed documentation for the entire Zowe CLI SDK is available on-line. For this topic, you should start with [Class ProfileInfo](https://docs.zowe.org/stable/typedoc/classes/_zowe_imperative.profileinfo.html).
 
